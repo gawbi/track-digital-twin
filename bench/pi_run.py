@@ -367,7 +367,7 @@ def describe_start(args, track, hint):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--controller", default="hyb2m")
+    ap.add_argument("--controller", default="hyb2m", help="mission controller: hyb2m (A5b) or hyb2m-direct-v2")
     ap.add_argument("--direction", choices=["cw", "ccw"], help="required for real driving; dry/sim default: cw")
     placement = ap.add_mutually_exclusive_group()
     placement.add_argument("--pose", nargs=3, type=float, help="start x y yaw_deg (yaw 0 = +y / north, + = clockwise)")
@@ -385,9 +385,8 @@ def main():
     ap.add_argument("--stop-lead", type=float, help="stop this many seconds of travel early at junction stop points (default 0.12)")
     ap.add_argument("--creep-duty", type=float, help="split turn's short straight move duty (default 0.36)")
     ap.add_argument("--sim-alias-at", type=float, help="--sim test: at this time put the map one road behind")
-    ap.add_argument("--cnn-mixer", choices=["team", "v4", "dither"], default="team",
-                    help="CNN command -> wheels: the team mixer (default) or the v4 allocator (keeps the "
-                         "CNN's curvature when the inner wheel would fall below the start duty)")
+    ap.add_argument("--cnn-mixer", choices=["team", "v4", "dither", "direct"],
+                    help="A5b wheel mixer: team (default), v4 or dither. hyb2m-direct-v2 selects direct automatically.")
     ap.add_argument("--turn-duty", type=float, help="override the slow mean duty used near junctions (default 0.34)")
     ap.add_argument("--inline-map", action="store_true", help="v4 map in the control loop (default: own process)")
     ap.add_argument("--script", help="scripted signs / lights from the car's map pose: a preset name "
@@ -418,6 +417,14 @@ def main():
         ap.error("--drive and --sim are exclusive")
     if args.drive and args.direction is None:
         ap.error("--drive requires --direction cw or --direction ccw to match vehicle placement")
+    if args.controller == "hyb2m-direct-v2":
+        if args.cnn_mixer not in (None, "direct"):
+            ap.error("hyb2m-direct-v2 requires the direct mixer")
+        args.cnn_mixer = "direct"
+    elif args.cnn_mixer == "direct":
+        ap.error("the direct mixer requires --controller hyb2m-direct-v2")
+    else:
+        args.cnn_mixer = args.cnn_mixer or "team"
     args.direction = args.direction or "cw"
     os.environ.setdefault("BENCH_CNN_SPEED", "1.0")
 
@@ -480,6 +487,8 @@ def main():
         start_hint=hint.tolist(), args=vars(args), pivot_duty=getattr(ctrl, "PIVOT_DUTY", None),
         turn_duty=getattr(ctrl, "TURN_DUTY", None), stop_lead_s=getattr(ctrl, "STOP_LEAD_S", None),
         cnn_mixer=getattr(ctrl, "CNN_MIXER", None),
+        lane_model=getattr(getattr(ctrl, "cnn", ctrl), "model", None),
+        lane_model_sha256=getattr(getattr(ctrl, "cnn", ctrl), "sha256", None),
         creep_duty=getattr(ctrl, "CREEP_DUTY", None),
         stop_policy="ctrl_c / sigterm / ssh_hangup / board_button / quit command / max_seconds"
                     + (" / returned_to_start" if return_stop else "")), indent=2, default=float))

@@ -17,7 +17,7 @@ from collections import Counter, deque
 
 import numpy as np
 
-from .controllers import AUTOMOBILE, CONTROLLERS, HybridCNN, VENDOR_V4
+from .controllers import AUTOMOBILE, CONTROLLERS, DirectV2, HybridCNN, VENDOR_V4
 from .controllers_junction import HybridJunction
 
 
@@ -314,4 +314,24 @@ class HybridMission(HybridJunction):
                     queue=[c["move"] for c in self.policy.queue])
 
 
+class DirectV2Mission(HybridMission):
+    LANE_CNN = DirectV2
+    LANE_LABEL = "direct_v2"
+    CNN_MIXER = "direct"
+
+    def _lane_command(self, image, capture_s, done_s):
+        duty_output, curvature_output = self.cnn.predict(image)
+        mean = 0.66 * float(np.clip(duty_output, 0.0, 1.0))
+        # Network curvature is positive left. The motor allocator is positive right.
+        curvature = float(np.clip(-0.095 * float(curvature_output), -0.085, 0.085))
+        info = dict(direct_mean_duty=mean, direct_curvature=curvature)
+        if mean < 0.05:
+            return np.zeros(2), info
+        motor, alloc = self.driver.motor, self.cnn_alloc
+        alloc.gain_left, alloc.gain_right, alloc.floor_raise = motor.gain_left, motor.gain_right, motor.floor_raise
+        pwm, _ = alloc.mix(mean, curvature, self.CNN_TOP)
+        return np.asarray(pwm, float), info
+
+
 CONTROLLERS["hyb2m"] = HybridMission
+CONTROLLERS["hyb2m-direct-v2"] = DirectV2Mission

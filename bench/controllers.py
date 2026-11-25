@@ -73,7 +73,53 @@ class V3R:
 VENDOR_CNN = HERE / "_vendor" / "tdt_models_2026-11-01"
 
 
-class TeamCNN:
+class LaneNetwork:
+    """Inference shared by lane policies trained on the same upright camera input."""
+    model_root = VENDOR_CNN / "models"
+
+    def __init__(self, direction, start_hint, timing):
+        import hashlib
+        import json
+        import cv2
+        self.cv2 = cv2
+        folder = self.model_root / self.model
+        self.meta = json.loads((folder / "policy.json").read_text(encoding="utf-8"))
+        if self.meta["preprocess"] != "rgb_bottom_half_yuv_blur3_200x66_chw_div255":
+            raise ValueError("unsupported preprocessing")
+        # read bytes first: OpenCV cannot open paths with non-ASCII characters (Korean user folder)
+        data = (folder / "policy.onnx").read_bytes()
+        self.sha256 = hashlib.sha256(data).hexdigest()
+        self.net = cv2.dnn.readNetFromONNX(np.frombuffer(data, np.uint8))
+
+    def _preprocess(self, rgb):
+        cv2 = self.cv2
+        image = rgb[rgb.shape[0] // 2:]
+        image = cv2.cvtColor(image, cv2.COLOR_RGB2YUV)
+        image = cv2.GaussianBlur(image, (3, 3), 0)
+        image = cv2.resize(image, (200, 66))
+        return np.ascontiguousarray(image.transpose(2, 0, 1), dtype=np.float32)[None] / 255.0
+
+    def predict(self, image):
+        rgb = self.cv2.cvtColor(image, self.cv2.COLOR_BGR2RGB)
+        self.net.setInput(self._preprocess(rgb))
+        return self.net.forward()[0]
+
+
+class DirectV2(LaneNetwork):
+    model_root = AUTOMOBILE / "models"
+    model = "direct_v2"
+
+    def __init__(self, direction, start_hint, timing):
+        super().__init__(direction, start_hint, timing)
+        if self.sha256 != self.meta["sha256"]:
+            raise ValueError("direct_v2 ONNX checksum mismatch")
+        if (self.meta["required_mixer"] != "direct"
+                or self.meta["output"] != ["mean_duty/0.66", "left_positive_curvature/0.095"]
+                or self.meta["curvature_cap"] != 0.085):
+            raise ValueError("unsupported direct_v2 output contract")
+
+
+class TeamCNN(LaneNetwork):
     """Team CNN lane policy (gawbi/track-digital-twin, Release models-2026-11-01).
 
     Same contract as its run_vehicle.py: the raw 640x480 camera frame (upright after
@@ -92,25 +138,10 @@ class TeamCNN:
 
     def __init__(self, direction, start_hint, timing):
         import json
-        import cv2
-        self.cv2 = cv2
-        folder = VENDOR_CNN / "models" / self.model
-        self.meta = json.loads((folder / "policy.json").read_text(encoding="utf-8"))
-        if self.meta["preprocess"] != "rgb_bottom_half_yuv_blur3_200x66_chw_div255":
-            raise ValueError("unsupported preprocessing")
-        # read bytes first: OpenCV cannot open paths with non-ASCII characters (Korean user folder)
-        self.net = cv2.dnn.readNetFromONNX(np.frombuffer((folder / "policy.onnx").read_bytes(), np.uint8))
+        super().__init__(direction, start_hint, timing)
         mix = json.loads((VENDOR_CNN / "configs" / "real_car.json").read_text(encoding="utf-8"))["duty_mixer"]
         self.mix = mix
         self.source = f"team CNN {self.model} (track-digital-twin models-2026-11-01), speed_scale {self.speed_scale}"
-
-    def _preprocess(self, rgb):
-        cv2 = self.cv2
-        image = rgb[rgb.shape[0] // 2:]
-        image = cv2.cvtColor(image, cv2.COLOR_RGB2YUV)
-        image = cv2.GaussianBlur(image, (3, 3), 0)
-        image = cv2.resize(image, (200, 66))
-        return np.ascontiguousarray(image.transpose(2, 0, 1), dtype=np.float32)[None] / 255.0
 
     def _side(self, value, trim):
         m = self.mix
@@ -121,9 +152,7 @@ class TeamCNN:
         return max(-1.0, min(1.0, float(np.copysign(magnitude, value)) * trim))
 
     def step(self, image, capture_s, done_s):
-        rgb = self.cv2.cvtColor(image, self.cv2.COLOR_BGR2RGB)
-        self.net.setInput(self._preprocess(rgb))
-        out = self.net.forward()[0]
+        out = self.predict(image)
         linear, angular = (float(np.clip(out[0], -1, 1)) * self.speed_scale,
                            float(np.clip(out[1], -1, 1)) * self.speed_scale)
         left, right = linear - self.mix["turn_mix"] * angular, linear + self.mix["turn_mix"] * angular
@@ -163,6 +192,8 @@ class HybridCNN:
     MAP_EVERY = 3            # 30 fps camera -> map at 10 Hz
     CNN_MIXER = "team"       # "team": the CNN's own duty mixer; "v4": through the v4 allocator;
                              # "dither": outer wheel as the CNN asked, inner wheel 0 / floor alternately
+    LANE_CNN = CONTROLLERS["cnnA5b"]
+    LANE_LABEL = "A5b"
     CNN_TOP = 0.66           # the team mixer's max duty (keep its speed range)
     MAP_LATENCY_S = 0.070    # v4 sensor->result median on the Pi (live 2026-11-10)
     FLAT_STD = 8.0           # grey-level std of the floor half below this = no picture ...
@@ -173,8 +204,9 @@ class HybridCNN:
     def __init__(self, direction, start_hint, timing):
         sys.path.insert(0, str(VENDOR_V4))
         from drive_v4.core import Driver, load_config
-        self.cnn = CONTROLLERS["cnnA5b"](direction, start_hint, timing)
-        self.cnn.speed_scale = 1.0     # as in all hyb2 results; independent of BENCH_CNN_SPEED
+        self.cnn = self.LANE_CNN(direction, start_hint, timing)
+        if isinstance(self.cnn, TeamCNN):
+            self.cnn.speed_scale = 1.0  # as in all hyb2 results; independent of BENCH_CNN_SPEED
         self.driver = Driver(load_config(), direction=direction, pose=np.asarray(start_hint, float), clock="bench")
         self.cfg = self.driver.cfg
         self.n = 0
@@ -196,7 +228,7 @@ class HybridCNN:
         # The departure guard's clearance grid is built lazily on first use: ~0.6 s on the
         # Pi, which landed in the middle of a junction approach. Build it now.
         self.driver.track.clearance_fast(np.zeros((1, 2)))
-        self.source = f"CNN A5b + v4 map on demand ({VENDOR_V4.name}), map every {self.MAP_EVERY} frames"
+        self.source = f"CNN {self.LANE_LABEL} + v4 map on demand ({VENDOR_V4.name}), map every {self.MAP_EVERY} frames"
 
     def _remap_cnn(self, pwm):
         """Same curvature and mean duty as the team mixer's command, realised by the v4
@@ -276,16 +308,20 @@ class HybridCNN:
             return None, None, 0.0
         return pose, (adv, info), w
 
-    def step(self, image, capture_s, done_s):
-        import time
-        t0 = time.perf_counter()
-        d, cm = self.driver, self.cfg["motor"]
+    def _lane_command(self, image, capture_s, done_s):
         pwm_cnn, cinfo = self.cnn.step(image, capture_s, done_s)
         pwm_team = np.asarray(pwm_cnn, float)
         if self.CNN_MIXER == "v4":
             pwm_cnn = self._remap_cnn(pwm_team)
         elif self.CNN_MIXER == "dither":
             pwm_cnn = self._dither_cnn(pwm_team)
+        return pwm_cnn, dict(linear=cinfo["linear"], angular=cinfo["angular"], cnn_pwm_team=pwm_team.tolist())
+
+    def step(self, image, capture_s, done_s):
+        import time
+        t0 = time.perf_counter()
+        d, cm = self.driver, self.cfg["motor"]
+        pwm_cnn, cinfo = self._lane_command(image, capture_s, done_s)
         t1 = time.perf_counter()
         map_ms = 0.0
         if self.worker is not None:                           # Pi: map in its own process
@@ -344,9 +380,8 @@ class HybridCNN:
         if not self.defer_apply:          # bench: the command is applied as proposed
             d.applied(done_s, out)
         est = d.map.pose_at(done_s)
-        return out, dict(reason=mode, w_map=w, push=push, flat=flat, linear=cinfo.get("linear"),
-                         angular=cinfo.get("angular"), cnn_pwm=np.asarray(pwm_cnn).tolist(),
-                         cnn_pwm_team=pwm_team.tolist(), cnn_mixer=self.CNN_MIXER,
+        return out, dict(reason=mode, w_map=w, push=push, flat=flat, **cinfo,
+                         cnn_pwm=np.asarray(pwm_cnn).tolist(), cnn_mixer=self.CNN_MIXER,
                          est=[float(v) for v in est], ms=(time.perf_counter() - t0) * 1e3,
                          ms_cnn_path=(time.perf_counter() - t0) * 1e3 - map_ms, ms_cnn=(t1 - t0) * 1e3, ms_map=map_ms,
                          ms_map_worker=self.worker_ms,

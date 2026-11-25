@@ -387,6 +387,8 @@ def main():
     ap.add_argument("--sim-alias-at", type=float, help="--sim test: at this time put the map one road behind")
     ap.add_argument("--cnn-mixer", choices=["team", "v4", "dither", "direct"],
                     help="A5b wheel mixer: team (default), v4 or dither. hyb2m-direct-v2 selects direct automatically.")
+    ap.add_argument("--west-early-pivot", action="store_true",
+                    help="west inner-road left merge only: one 90-degree pivot 2 cm before the reverse entry pivot")
     ap.add_argument("--turn-duty", type=float, help="override the slow mean duty used near junctions (default 0.34)")
     ap.add_argument("--inline-map", action="store_true", help="v4 map in the control loop (default: own process)")
     ap.add_argument("--script", help="scripted signs / lights from the car's map pose: a preset name "
@@ -425,6 +427,8 @@ def main():
         ap.error("the direct mixer requires --controller hyb2m-direct-v2")
     else:
         args.cnn_mixer = args.cnn_mixer or "team"
+    if args.west_early_pivot and args.controller not in ("hyb2m", "hyb2m-direct-v2"):
+        ap.error("--west-early-pivot requires a mission controller")
     args.direction = args.direction or "cw"
     os.environ.setdefault("BENCH_CNN_SPEED", "1.0")
 
@@ -455,6 +459,8 @@ def main():
         hint = rig.hint
     print("preparing controller (motors untouched)...", flush=True)
     ctrl = CONTROLLERS[args.controller](args.direction, hint, timing_profile("cnn_pi"))
+    if args.west_early_pivot:
+        ctrl.enable_west_early_pivot()
     return_stop, previous_speed = None, 0.0
     if args.stop_on_return:
         from .return_stop import ReturnStop

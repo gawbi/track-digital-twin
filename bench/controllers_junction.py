@@ -281,6 +281,7 @@ class HybridJunction(HybridCNN):
             self.corr = 0.0
         self.last_out = np.asarray(out, float).copy()
         info.update(reason=reason, phase=self.phase, sub=self.sub, route_arc=arc, sxy_now=sxy,
+                    turn_plan=self.choice["kind"] if self.choice else None,
                     est=[float(v) for v in pose])
         return np.asarray(out, float), info
 

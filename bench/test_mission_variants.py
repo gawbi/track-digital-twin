@@ -29,6 +29,23 @@ class MissionVariantsTests(unittest.TestCase):
             pwm, _ = ctrl._lane_command(None, 0, 0)
             np.testing.assert_array_equal(pwm, [0, 0])
 
+    def test_west_early_pivot_only_changes_the_west_inner_left_merge(self):
+        ctrl = self.ctrl
+        key = ("west", "E", "left")
+        original = ctrl.plan_cache.copy()
+        with patch.dict(ctrl.plan_cache):
+            ctrl.begin(*ctrl._plans(*key))
+            ctrl._choose()
+            self.assertEqual(ctrl.choice["kind"], "split")
+            ctrl.enable_west_early_pivot()
+            changed = [k for k, v in ctrl.plan_cache.items() if v is not original[k]]
+            self.assertEqual(changed, [key])
+            ctrl.begin(*ctrl._plans(*key))
+            ctrl._choose()
+            self.assertEqual(ctrl.choice["kind"], "pivot")
+            np.testing.assert_allclose(ctrl.choice["P"], [-82.25, 0.0])
+            self.assertEqual([step[0] for step in ctrl.steps], ["rotate"])
+
     def test_incompatible_model_and_mixer_fail_at_argument_parsing(self):
         from .pi_run import main
         for model, mixer in (("hyb2m", "direct"), ("hyb2m-direct-v2", "team"), ("hyb2m-direct-v2", "v4")):

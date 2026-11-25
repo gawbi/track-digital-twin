@@ -103,6 +103,19 @@ class HybridMission(HybridJunction):
             self.plan_cache[key] = (route, turn_plans(j, arm, move, self.rim))
         return self.plan_cache[key]
 
+    def enable_west_early_pivot(self):
+        """Replace only the west inner-road left merge plan for this run."""
+        from .junction import movement, pivot_plan
+        from .world import Track
+        key = ("west", "E", "left")
+        route, plans = self._plans(*key)
+        _, entry = self._plans("west", "S", "right")
+        track = Track()
+        _, incoming, _, _ = movement(*key, track)
+        point = np.asarray(entry["pivot"]["P"]) - 2.0 * incoming
+        pivot = pivot_plan(*key, self.rim, track, fixed_point=point)
+        self.plan_cache[key] = (route, dict(plans, pivot=pivot, split=None, arcs=[]))
+
     def _arrival(self, pose, sxy, max_distance=None):
         distance = self.ENTER_CM if max_distance is None else max_distance
         if sxy > self.ARRIVE_SXY:

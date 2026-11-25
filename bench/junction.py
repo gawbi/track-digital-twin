@@ -117,28 +117,28 @@ def make_route(junction, came_from, exit_kind, rim, track=None, radius=None):
                      offset_in_cm=float(off_in), offset_out_cm=float(off_out), nominal_min_margin_cm=score)
 
 
-def pivot_plan(junction, came_from, exit_kind, rim, track=None):
+def pivot_plan(junction, came_from, exit_kind, rim, track=None, fixed_point=None):
     """Turn in place: drive the incoming centre line to a pivot point P, rotate about the
     axle midpoint (inner wheel backwards) to the exit heading, drive out. P is searched
-    near the junction centre for the largest whole-body margin over the entire sweep."""
+    near the junction centre for the largest whole-body margin over the entire sweep, or evaluated at fixed_point when supplied."""
     track = track or Track()
     c, d_in, d_out, exit_arm = movement(junction, came_from, exit_kind, track)
     h_in, h_out = heading_of(d_in), heading_of(d_out)
     sweep = h_in + np.linspace(0, 1, 46) * wrap(h_out - h_in)
     best = None
-    for a in np.arange(-4.0, 4.1, 1.0):            # along the incoming road (+ = further in)
-        for b in np.arange(-4.0, 4.1, 1.0):        # along the exit road
-            P = c + a * d_in + b * d_out
-            m = min(float(track.clearance(to_world(rim, [*P, h])).min()) for h in sweep)
-            # the drive in and out runs on the lines through P: a P off the road centre
-            # costs margin there (K_junction 124: P 1 cm off -> 0.25 cm on 18.5 cm roads)
-            p_in = np.linspace(c - ENTRY_CM * d_in, P, int(np.linalg.norm(P - (c - ENTRY_CM * d_in))) + 1)
-            end = P + (EXIT_CM + (c - P) @ d_out) * d_out
-            p_out = np.linspace(P, end, int(np.linalg.norm(end - P)) + 1)
-            m_lines = min(route_clearance(p_in, rim, track), route_clearance(p_out, rim, track))
-            score = min(m, m_lines)
-            if best is None or score > best[0]:
-                best = (score, m, m_lines, P, p_in, p_out)
+    offsets = np.arange(-4.0, 4.1, 1.0)
+    candidates = (c + a * d_in + b * d_out for a in offsets for b in offsets)
+    for P in candidates if fixed_point is None else [np.asarray(fixed_point, float)]:
+        m = min(float(track.clearance(to_world(rim, [*P, h])).min()) for h in sweep)
+        # the drive in and out runs on the lines through P: a P off the road centre
+        # costs margin there (K_junction 124: P 1 cm off -> 0.25 cm on 18.5 cm roads)
+        p_in = np.linspace(c - ENTRY_CM * d_in, P, int(np.linalg.norm(P - (c - ENTRY_CM * d_in))) + 1)
+        end = P + (EXIT_CM + (c - P) @ d_out) * d_out
+        p_out = np.linspace(P, end, int(np.linalg.norm(end - P)) + 1)
+        m_lines = min(route_clearance(p_in, rim, track), route_clearance(p_out, rim, track))
+        score = min(m, m_lines)
+        if best is None or score > best[0]:
+            best = (score, m, m_lines, P, p_in, p_out)
     score, m, m_lines, P, p_in, p_out = best
     return dict(P=P.tolist(), margin_cm=score, sweep_margin_cm=m, lines_margin_cm=m_lines, h_in=h_in, h_out=h_out,
                 pts_in=p_in, pts_out=p_out)

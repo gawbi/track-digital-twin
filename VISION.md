@@ -72,7 +72,7 @@ cp ~/yolo_real/new_model/model.ncnn.param ~/yolo_real/new_model/model.ncnn.bin m
 
 - `--script`와 함께 쓰지 않는다(같은 표지판이 두 번 동작한다).
 - 탐지 기록: `pi_runs/<실행>/vision.jsonl` (프레임마다 검출 결과, 보낸 명령)
-- `--stop-on-return`은 출발 구역을 벗어난 뒤 적용 PWM 기반 추정 이동거리가 300 cm를 넘고, 출발 방향으로 구역 안에서 신뢰 가능한 위치 추정이 0.3초 지속되면 모터 출력을 0으로 쓰고 종료한다. 종료 사유는 `returned_to_start`로 기록한다.
+- `--stop-on-return`은 출발 구역을 벗어난 뒤 적용 PWM 기반 추정 이동거리가 300 cm를 넘고, 현재 주회 방향으로 구역 안에서 신뢰 가능한 위치 추정이 0.3초 지속되면 모터 출력을 0으로 쓰고 종료한다. 합류로 주회 방향이 바뀌면 복귀 기준 방향도 갱신된다. 마지막 프레임에 `return_direction`, 종료 사유에 `returned_to_start`가 기록된다.
 - `--controller hyb2m-direct-v2`는 일반 주행과 삼거리 진입·이탈의 차선 추종에 학습된 direct_v2를 사용한다. 삼거리 방향 결정, 제자리 회전, 표지판 정지, 출발점 복귀 조건은 hyb2m과 같다.
 - `--west-early-pivot`은 서쪽 삼거리의 동쪽 안길에서 남쪽으로 나가는 좌회전에 적용한다. 반대 경로로 진입할 때 쓰는 회전점보다 2cm 앞에서 멈춰 출구 방향까지 한 번 제자리회전한다. 옵션을 생략하면 기존 회전 계획을 사용한다. `steps.jsonl`에서 이 구간의 `turn_plan`은 단일 회전이면 `pivot`, 분할 회전이면 `split`이다.
 - 비교 주행은 기본 명령(A5b + team), 기본 명령에 `--cnn-mixer v4` 추가(A5b + v4), 위 direct_v2 명령 순서로 실행할 수 있다. direct_v2는 전용 출력 해석을 자동 선택한다. 각 실행의 `manifest.json`에 `lane_model`, `lane_model_sha256`, `cnn_mixer`가 기록된다.

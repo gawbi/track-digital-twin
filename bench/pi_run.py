@@ -374,7 +374,7 @@ def main():
     placement.add_argument("--start", help="junction:arm:cm, e.g. center:S:60 (60 cm south of the crossroad, facing it)")
     ap.add_argument("--stop-after-junctions", type=int, help="end the run once this many junctions are passed")
     ap.add_argument("--stop-on-return", action="store_true",
-                    help="stop on returning to the right red start zone facing the starting direction (hyb2m)")
+                    help="stop on returning to the right red start zone facing the current lap direction (hyb2m)")
     ap.add_argument("--drive", action="store_true", help="enable motor output (Pi only)")
     ap.add_argument("--sim", action="store_true", help="software stand-in for camera and motors")
     ap.add_argument("--scenario", default="lap_defaults", help="--sim: scripted orchestrator (bench.mission SCENARIOS)")
@@ -464,7 +464,9 @@ def main():
     return_stop, previous_speed = None, 0.0
     if args.stop_on_return:
         from .return_stop import ReturnStop
-        return_stop = ReturnStop((rig.track if rig else track).start_zone(args.direction))
+        return_track = rig.track if rig else track
+        return_direction = args.direction
+        return_stop = ReturnStop(return_track.start_zone(return_direction))
         if not hasattr(ctrl, "_signed_velocity") or not return_stop.in_zone(hint):
             ap.error("--stop-on-return requires a junction controller starting in the right red zone facing the lap direction")
     # The controller's motion model must integrate the PWM really written (dry run: zero;
@@ -624,10 +626,13 @@ def main():
                 except Exception as exc:                       # one bad frame is not a stop condition
                     pwm, info = np.zeros(2), {"reason": "frame_error", "error": f"{type(exc).__name__}: {exc}"}
                 step_ms = (time.perf_counter() - tic) * 1e3
+                if return_stop and getattr(ctrl, "lap_dir", return_direction) != return_direction:
+                    return_direction = ctrl.lap_dir
+                    return_stop.set_heading(return_track.start_zone(return_direction)[2])
                 if return_stop and return_stop.sample(capture, info, previous_speed):
                     stop.set("returned_to_start")
                     pwm = np.zeros(2)
-                    info.update(reason="returned_to_start", return_travel_cm=return_stop.travel_cm)
+                    info.update(reason="returned_to_start", return_travel_cm=return_stop.travel_cm, return_direction=return_direction)
                 if speed_scale < 1.0 and str(info.get("reason", "")).startswith("cnn"):
                     pwm = slow_pwm(pwm, speed_scale)            # lane following only, not junction moves
                     info["slow"] = speed_scale

@@ -10,6 +10,11 @@ class ReturnStop:
         self.last_t = None
         self.inside_since = None
 
+    def set_heading(self, yaw):
+        """A confirmed lap reversal changes the required heading, preserving trip distance."""
+        self.yaw = yaw
+        self.inside_since = None
+
     def in_zone(self, pose):
         x, y, yaw = pose
         return (self.x[0] < x < self.x[1] and self.y[0] < y < self.y[1]

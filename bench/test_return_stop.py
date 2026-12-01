@@ -36,3 +36,14 @@ class ReturnStopTest(unittest.TestCase):
             self.assertFalse(self.frame())
             self.assertFalse(self.frame(**invalid))
         self.assertTrue(any(self.frame() for _ in range(6)))
+
+    def test_new_lap_heading_preserves_arming_and_restarts_dwell(self):
+        self.travel(x=25)
+        self.assertFalse(self.frame())
+        self.assertFalse(self.frame())
+        self.stop.set_heading(math.pi)
+        self.assertFalse(self.frame(yaw=math.pi))
+        self.assertFalse(self.frame(yaw=math.pi))
+        for _ in range(6):
+            self.assertFalse(self.frame(yaw=0))
+        self.assertTrue(any(self.frame(yaw=math.pi) for _ in range(6)))

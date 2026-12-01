@@ -10,7 +10,9 @@ A command is a dict; "cmd" commands go to bench.pi_run over UDP, "local" ones
 (horn) are carried out by the vision process itself.
 
 Rules (user, 2026-11-14):
-  * slow / horn / stop sign: seen -> the action starts 2 s later, lasts 3 s, then ends.
+  * Slow, horn and stop actions start 2 s after confirmation. Slow and stop last
+    3 s, horn lasts 1 s. Horn needs a simultaneous dashline. A confirmed close
+    STOP waits up to 4 s from its last close sighting for a confirmed dashline ahead.
       slow : {"cmd": "speed", "scale": SLOW_SCALE}   ...  {"cmd": "speed", "scale": 1.0}
       horn : {"local": "horn", "on": True}           ...  {"local": "horn", "on": False}
       stop : {"cmd": "stop", "reason": "stop_sign"}  ...  {"cmd": "resume", "reason": "stop_sign"}
@@ -91,6 +93,10 @@ ARROW_EDGE_PX = 3           # an arrow box touching the left/right frame edge is
                             # does not vote (field 2026-11-14: the start "straight" sign read
                             # "right" in the 4 frames where it was sliding out on the right)
 FRAME_W = 640
+STOP_MIN_HEIGHT_PX = 60
+STOP_MEMORY_S = 4.0
+STOP_DASH_MIN_WIDTH_PX = 160
+STOP_DASH_MIN_CENTER_Y_PX = 180
 
 
 def _on_off(name):
@@ -117,6 +123,8 @@ class Rules:
         self.log = []               # (t, text) for the run log
         self.last_seen = {}         # raw detections (no confirmation), for re-arming
         self.armed = {}             # REARM_SIGNS: False after firing until out of view
+        self.stop_close_frames = 0
+        self.stop_wait_until = -math.inf
         self.arrow_votes = {}       # class -> frames, for the arrow sign now in view
         self.arrow_last = None      # last time an arrow was seen
 
@@ -139,6 +147,21 @@ class Rules:
         bottoms = [d["box"][1] + d["box"][3] for d in dets if d["name"] in LINE_CLASSES]
         return bool(bottoms) and max(bottoms) >= LINE_MID_RATIO * self.frame_h
 
+    def _stop_dash_ahead(self, t, dets):
+        close = any(d["name"] == "stop" and d["box"][3] >= STOP_MIN_HEIGHT_PX for d in dets)
+        self.stop_close_frames = self.stop_close_frames + 1 if close else 0
+        if self.stop_close_frames >= CONFIRM_FRAMES and self.armed.get("stop", True):
+            self.stop_wait_until = t + STOP_MEMORY_S
+        if t > self.stop_wait_until:
+            return False
+        for d in dets:
+            if d["name"] == "dashline":
+                x, y, w, h = d["box"]
+                if (x <= FRAME_W / 2 <= x + w and w >= STOP_DASH_MIN_WIDTH_PX
+                        and y + h / 2 >= STOP_DASH_MIN_CENTER_Y_PX):
+                    return True
+        return False
+
     # ---- per detector frame ----------------------------------------------------------
     def update(self, t, dets, frame=None, signal_eligible=None):
         if t < self.blind_until:
@@ -152,6 +175,8 @@ class Rules:
                 self.armed[n] = True
         if self._line_at_mid(dets):
             names.add("_line_mid")
+        if self._stop_dash_ahead(t, dets):
+            names.add("_stop_dash")
         if signal_eligible is not False and {"red", "cross"} <= names:
             names.add("_red_cross")
         for n in set(self.streak) | names:
@@ -159,10 +184,13 @@ class Rules:
         seen = {n for n in names if self.streak[n] >= CONFIRM_FRAMES}
 
         for n in TIMED_SIGNS:
-            if n in ("stop", "horn") and "dashline" not in names:
+            if n == "horn" and "dashline" not in names:
                 continue
-            if n in seen and self._ready(n, t):
+            trigger = "_stop_dash" if n == "stop" else n
+            if trigger in seen and self._ready(n, t):
                 self._fire(n, t)
+                if n == "stop":
+                    self.stop_wait_until = -math.inf
                 duration = HORN_ACTION_S if n == "horn" else ACTION_S
                 on, off = _on_off(n)
                 self.timers.append((t + SIGN_DELAY_S, on))
@@ -184,6 +212,9 @@ class Rules:
         if "_red_cross" in seen and t >= self.line_free_at:
             self.red_seen_at = None
             self.blind_until = t + 5.0
+            self.stop_close_frames = 0
+            self.streak["_stop_dash"] = 0
+            self.stop_wait_until = -math.inf
             self.line_free_at = t + LINE_COOLDOWN_S
             self._fire("traffic_light", t)
             self.timers.append((t + 4.0, {"cmd": "stop", "reason": "red_light"}))

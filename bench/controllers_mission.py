@@ -31,6 +31,9 @@ def _load_policy():
 
 
 class HybridMission(HybridJunction):
+    # The outer T and incoming arm reached from each exit of the central crossroad.
+    CENTER_EXIT_MERGE = {"E": ("east", "W"), "W": ("west", "E"),
+                         "N": ("north", "S"), "S": ("south", "N")}
     ENTER_CM = 34.0          # decide here: = hyb2j's commit point (route starts 45 cm out, TRAVERSE at 12)
     ARRIVE_LAT_CM, ARRIVE_HEAD_DEG, ARRIVE_SXY = 9.0, 35.0, 2.0
     LEAVE_CM = 40.0          # movement done once the car is this far out along the exit arm
@@ -131,13 +134,29 @@ class HybridMission(HybridJunction):
                     return j, arm
         return None
 
+    def _center_exit_merge(self):
+        if self.visit and self.visit[0] == "center" and self.phase == "EXIT":
+            return self.CENTER_EXIT_MERGE[self.decision.exit_arm]
+        return None
+
     def remember_arrow_frame(self, frame, capture, pose, sxy):
         # Only frames handed to the vision worker can produce a vote. Keep a short
         # history for the asynchronous result, with the approach at image acquisition.
         self.arrow_frames = {i: v for i, v in self.arrow_frames.items() if capture - v[0] <= 1.0}
-        if pose is None or sxy is None or self.active:
+        if pose is None or sxy is None:
             return
-        target = self._arrival(np.asarray(pose), sxy, max_distance=70.0)
+        distance = 70.0
+        expected = None
+        if self.active:
+            expected = self._center_exit_merge()
+            if expected is None:
+                return
+            # A merge sign can leave view before the car clears the center visit.
+            origin = np.asarray(self.junctions["center"]["xy"])
+            distance = np.linalg.norm(self.junctions[expected[0]]["xy"] - origin)
+        target = self._arrival(np.asarray(pose), sxy, max_distance=distance)
+        if expected and target != expected:
+            return
         if target and target != self.visit and target[0] != "center":
             self.arrow_frames[frame] = (capture, target)
 
@@ -146,7 +165,8 @@ class HybridMission(HybridJunction):
         if item is None:
             return None
         capture, target = item
-        if now - capture > 1.0 or self.active or target == self.visit:
+        if (now - capture > 1.0 or target == self.visit
+                or (self.active and target != self._center_exit_merge())):
             return None
         self.arrow_votes.append((capture, target, move))
         return target
@@ -161,6 +181,11 @@ class HybridMission(HybridJunction):
         move, n = votes.most_common(1)[0]
         total = sum(votes.values())
         options = self.policy.options(*hit)
+        if self.policy.kind(*hit) == "inner_T":
+            if move not in options or n < ARROW_MIN_VOTES or n / total < ARROW_MAJORITY:
+                return None
+            return dict(t=now, move=move, source="vision_approach", junction=hit[0], arm=hit[1],
+                        votes=dict(votes), interpretation="merge_direction")
         turns = [m for m in options if m in ("left", "right")]
         turn_votes = votes["left"] + votes["right"]
         if ("straight" in options and len(turns) == 1 and turn_votes >= ARROW_MIN_VOTES

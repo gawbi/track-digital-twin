@@ -2,6 +2,7 @@ import json
 import unittest
 from collections import deque
 from math import pi
+from types import SimpleNamespace
 
 from .controllers import HybridMission
 from .controllers_mission import _load_policy
@@ -20,9 +21,9 @@ class ApproachArrowTests(unittest.TestCase):
         self.ctrl.arrow_frames, self.ctrl.arrow_votes = {}, deque(maxlen=128)
         self.rules = Rules()
 
-    def vote(self, index, move="left"):
+    def vote(self, index, move="left", pose=None):
         t = 0.12 * index
-        self.ctrl.remember_arrow_frame(index, t, [-87, 48, pi], 0.5)
+        self.ctrl.remember_arrow_frame(index, t, [-87, 48, pi] if pose is None else pose, 0.5)
         cmd, = self.rules.update(t, [dict(name=move, score=.9, box=[60, 20, 50, 50])], frame=index)
         parsed = parse_command(json.dumps(cmd).encode())
         return self.ctrl.accept_arrow_vote(t + .05, *parsed["arg"])
@@ -64,6 +65,36 @@ class ApproachArrowTests(unittest.TestCase):
         self.assertIsNone(self.ctrl.accept_arrow_vote(3, 1, "left"))
         self.ctrl.visit = ("west", "N")
         self.assertIsNone(self.vote(2))
+
+    def test_center_exit_sign_selects_each_merge_in_both_directions(self):
+        self.ctrl.visit, self.ctrl.active, self.ctrl.phase = ("center", "S"), True, "EXIT"
+        for arm, pose, target in (("E", [5, 0, pi/2], ("east", "W")),
+                                  ("W", [-5, 0, -pi/2], ("west", "E")),
+                                  ("N", [0, 5, 0], ("north", "S")),
+                                  ("S", [0, -5, pi], ("south", "N"))):
+            self.ctrl.decision = SimpleNamespace(exit_arm=arm)
+            for move in ("left", "right"):
+                for i in range(3):
+                    self.assertEqual(self.vote(i, move, pose), target)
+                decision = self.decide(target)
+                self.assertEqual((decision.move, decision.source), (move, "command"))
+
+    def test_merge_rejects_unrelated_frames_and_falls_back(self):
+        pose, target = [5, 0, pi/2], ("east", "W")
+        self.ctrl.visit, self.ctrl.active = ("center", "S"), True
+        self.ctrl.decision = SimpleNamespace(exit_arm="E")
+        self.ctrl.phase = "TRAVERSE"
+        self.assertIsNone(self.vote(0, "right", pose))
+        self.ctrl.phase = "EXIT"
+        self.assertIsNone(self.vote(0, "right", [-5, 0, -pi/2]))
+        for lap, default in (("cw", "right"), ("ccw", "left")):
+            self.ctrl.policy.lap_direction = lap
+            for moves in ([], ["left", "right"], ["right", "right", "left"],
+                          ["left", "right"] * 3, ["straight"] * 4):
+                for i, move in enumerate(moves):
+                    self.vote(i, move, pose)
+                decision = self.decide(target)
+                self.assertEqual((decision.move, decision.source), (default, "default"))
 
     def test_policy_rejects_vote_from_another_arm_or_junction(self):
         arrow = dict(move="left", source="vision_approach", junction="north", arm="E")

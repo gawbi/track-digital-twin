@@ -186,7 +186,8 @@ class HybridJunction(HybridCNN):
                 d_in = rt.points[-1] - rt.points[0]
                 d_in = d_in / np.linalg.norm(d_in)
                 v_now = self._signed_velocity(self.last_out)[0]
-                if (P - pose[:2]) @ d_in <= 0.5 + max(v_now, 0.0) * self.STOP_LEAD_S:
+                stop_lead = 0.5 + max(v_now, 0.0) * self.STOP_LEAD_S + self.plans.get("stop_advance_cm", 0.0)
+                if (P - pose[:2]) @ d_in <= stop_lead:
                     self.sub, self.sub_since, out, reason = "SETTLE", done_s, np.zeros(2), "pivot_settle"
                 else:
                     reason = "pivot_in_cnn"                         # out = hyb2 (CNN) command

@@ -71,9 +71,25 @@ class MissionVariantsTests(unittest.TestCase):
         with patch.dict(ctrl.plan_cache):
             ctrl.enable_south_early_pivot()
             self.assertEqual([k for k, v in ctrl.plan_cache.items() if v is not original[k]], [key])
-            plan = ctrl.plan_cache[key][1]["pivot"]
-            np.testing.assert_allclose(plan["P"], np.asarray(original[key][1]["pivot"]["P"]) + [1, 0])
-            self.assertGreater(plan["margin_cm"], 0)
+            self.assertIs(ctrl.plan_cache[key][1]["pivot"], original[key][1]["pivot"])
+            for advance, x, expected in ((False, 2.5, "IN"), (True, 2.51, "IN"), (True, 2.5, "SETTLE")):
+                route, plans = ctrl.plan_cache[key] if advance else original[key]
+                ctrl.begin(route, plans)
+                ctrl._choose()
+                ctrl.phase = "TRAVERSE"
+                ctrl.last_out = np.zeros(2)
+                pose = np.array([x, plans["pivot"]["P"][1], plans["pivot"]["h_in"]])
+                with patch.object(ctrl, "_gated_pose", return_value=(pose, False)), \
+                     patch.object(ctrl.driver.map, "weight", return_value=(1, 0)), patch.object(ctrl, "_apply"):
+                    ctrl._movement(np.ones(2), {"reason": "cnn"}, 1.0, 0.03)
+                self.assertEqual(ctrl.sub, expected)
+
+    def test_south_brake_defaults_for_normal_and_demo_driving(self):
+        from .pi_run import mission_args
+        for extra in ([], ["--south-demo-route"]):
+            flags = ["--drive", "--direction", "cw", *extra]
+            self.assertTrue(mission_args(flags)[1].south_early_pivot)
+            self.assertFalse(mission_args(flags + ["--no-south-early-pivot"])[1].south_early_pivot)
 
     def test_incompatible_model_and_mixer_fail_at_argument_parsing(self):
         from .pi_run import main

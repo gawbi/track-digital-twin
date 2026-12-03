@@ -123,19 +123,10 @@ class HybridMission(HybridJunction):
         self.plan_cache[key] = (route, dict(plans, pivot=pivot, split=None, arcs=[]))
 
     def enable_south_early_pivot(self):
-        """Stop 1 cm earlier for the clockwise outer-to-inner south entry."""
-        from .junction import movement, pivot_plan
-        from .world import Track
+        """End the approach 2 cm earlier to compensate for observed field overshoot."""
         key = ("south", "E", "right")
         route, plans = self._plans(*key)
-        track = Track()
-        _, incoming, _, _ = movement(*key, track)
-        center = np.asarray(self.junctions["south"]["xy"])
-        original = np.asarray(plans["pivot"]["P"])
-        # Anchor the along-road offset to the junction for repeated setup.
-        point = original - ((original - center) @ incoming + 1.0) * incoming
-        pivot = pivot_plan(*key, self.rim, track, fixed_point=point)
-        self.plan_cache[key] = (route, dict(plans, pivot=pivot, split=None, arcs=[]))
+        self.plan_cache[key] = (route, dict(plans, stop_advance_cm=2.0))
 
     def _arrival(self, pose, sxy, max_distance=None):
         distance = self.ENTER_CM if max_distance is None else max_distance
@@ -363,6 +354,7 @@ class HybridMission(HybridJunction):
                 if dec.move != "straight":
                     route, plans = self._plans(dec.junction, dec.came_from, dec.move)
                     record.update(turn_plan="pivot", pivot_xy=plans["pivot"]["P"],
+                                  stop_advance_cm=plans.get("stop_advance_cm", 0.0),
                                   target_yaw_rad=plans["pivot"]["h_out"])
                     self.begin(route, plans)
         ms_pre = (_t.perf_counter() - tic) * 1e3

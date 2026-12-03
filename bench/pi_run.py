@@ -393,8 +393,8 @@ def mission_args(argv=None):
                     help="west inner-road left merge only: one 90-degree pivot 2 cm before the reverse entry pivot")
     ap.add_argument("--first-south-entry", action="store_true",
                     help="enter the south T once if it follows the first outer corner")
-    ap.add_argument("--south-early-pivot", action="store_true",
-                    help="start the clockwise south T entry pivot 1 cm before the junction center")
+    ap.add_argument("--south-early-pivot", action=argparse.BooleanOptionalAction,
+                    help="brake 2 cm earlier for the clockwise south T entry (default on for mission driving)")
     ap.add_argument("--merge-pivot-90", action="store_true",
                     help="compatibility flag; all junction turns already use one 90-degree pivot")
     ap.add_argument("--outer-corner-guard", action="store_true",
@@ -428,6 +428,8 @@ def mission_args(argv=None):
         use_direct = args.drive and args.cnn_mixer in (None, "direct")
         args.controller = "hyb2m-direct-v2" if use_direct else "hyb2m"
     field = args.drive and args.controller in ("hyb2m", "hyb2m-direct-v2")
+    if args.south_early_pivot is None:
+        args.south_early_pivot = field
     if args.vision is None:
         args.vision = field and not args.script
     if args.stop_on_return is None:

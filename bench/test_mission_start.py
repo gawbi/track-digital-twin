@@ -3,7 +3,7 @@ import sys
 import unittest
 from types import SimpleNamespace
 
-from .pi_run import describe_start, start_pose
+from .pi_run import describe_start, mission_args, start_pose
 from .vehicle import PRESETS
 from .vision_rules import Rules, SignalMap
 from .world import Track
@@ -34,6 +34,21 @@ class MissionStartTests(unittest.TestCase):
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 2)
         self.assertIn("--drive requires --direction", result.stderr)
+
+    def test_field_defaults_and_overrides(self):
+        def settings(*argv):
+            _, a = mission_args(argv)
+            return a.controller, a.vision, a.horn_pin, a.stop_on_return
+        for direction in ("cw", "ccw"):
+            self.assertEqual(settings("--drive", "--direction", direction), ("hyb2m-direct-v2", True, 12, True))
+        self.assertEqual(settings("--drive", "--no-vision", "--no-stop-on-return", "--direction", "cw"),
+                         ("hyb2m-direct-v2", False, None, False))
+        self.assertEqual(settings("--drive", "--cnn-mixer", "v4", "--no-horn", "--direction", "cw"),
+                         ("hyb2m", True, None, True))
+        self.assertEqual(settings("--drive", "--start", "south:E:60", "--script", "inner_loop", "--direction", "cw"),
+                         ("hyb2m-direct-v2", False, None, False))
+        self.assertEqual(settings("--sim"), ("hyb2m", False, None, False))
+        self.assertEqual(settings(), ("hyb2m", False, None, False))
 
     def test_lights_and_arrows(self):
         def detection(name):

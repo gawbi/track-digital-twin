@@ -57,27 +57,21 @@ cp ~/yolo_real/new_model/model.ncnn.param ~/yolo_real/new_model/model.ncnn.bin m
 # 3) 탐지 화면 보기: 노트북 브라우저에서 http://<Pi 주소>:5000 (주소는 시작할 때 출력됨)
 ./run_mission.sh --vision --vision-view
 
-# 4) 오른쪽 빨간 출발 구역에서 남쪽을 보는 시계 방향 출발. 북쪽을 보면 --direction ccw 사용.
-./run_mission.sh --drive --direction cw --vision
-./run_mission.sh --drive --direction cw --vision --horn-pin 18     # 부저가 GPIO18(BCM)에 있을 때
+# 4) 실차 일반 주행. 빨간 출발 구역에서 남쪽을 보면 cw, 북쪽을 보면 ccw
+./drive.sh --direction cw
+./drive.sh --direction ccw
 
-# 5) 빨간 출발 구역으로 돌아오면 정지 (반시계 방향)
-./run_mission.sh --drive --direction ccw --vision --horn-pin 12 --stop-on-return
-
-# direct_v2 차선 주행 + 동일한 표지판·삼거리·복귀 미션
-./run_mission.sh --drive --controller hyb2m-direct-v2 --direction ccw --vision --horn-pin 12 --stop-on-return
-
-# 서쪽 안길에서 남쪽으로 좌회전할 때 회전 위치를 앞당기는 선택 설정
-./run_mission.sh --drive --controller hyb2m-direct-v2 --direction ccw --vision --horn-pin 12 --stop-on-return --west-early-pivot
+# 서쪽 안길 좌회전의 회전 위치를 앞당기는 경우
+./drive.sh --west-early-pivot --direction ccw
 ```
 
-- `--script`와 함께 쓰지 않는다(같은 표지판이 두 번 동작한다).
+- `./drive.sh`는 `./run_mission.sh --drive`의 단축 명령이다. 실차 일반 주행 기본값은 direct_v2, 표지판 비전, 경적 BCM 12, 출발점 복귀 정지다. `--no-vision`, `--no-horn`, `--no-stop-on-return` 또는 `--horn-pin 번호`를 방향 앞에 붙여 변경할 수 있다. 스크립트 주행에서는 비전을, 별도 출발 자세에서는 복귀 정지를 명시적으로 켤 수 있다.
 - 탐지 기록: `pi_runs/<실행>/vision.jsonl` (프레임마다 검출 결과, 보낸 명령)
 - `--stop-on-return`은 출발 구역을 벗어난 뒤 적용 PWM 기반 추정 이동거리가 300 cm를 넘고, 현재 주회 방향으로 구역 안에서 신뢰 가능한 위치 추정이 0.3초 지속되면 모터 출력을 0으로 쓰고 종료한다. 합류로 주회 방향이 바뀌면 복귀 기준 방향도 갱신된다. 마지막 프레임에 `return_direction`, 종료 사유에 `returned_to_start`가 기록된다.
 - `--controller hyb2m-direct-v2`는 일반 주행과 삼거리 진입·이탈의 차선 추종에 학습된 direct_v2를 사용한다. 삼거리 방향 결정, 제자리 회전, 표지판 정지, 출발점 복귀 조건은 hyb2m과 같다.
 - 삼거리 진입·합류와 중앙 사거리의 모든 좌우회전은 기본으로 표준 회전점에서 90도 제자리회전 한 번을 사용한다. `--merge-pivot-90`은 예전 명령과의 호환용이다. `--west-early-pivot`은 서쪽 안길 좌회전의 회전 위치만 앞당긴다. 외곽 도로의 일반 코너는 CNN으로 주행한다.
 - 표지 방향을 시험할 때는 일반판에서 `--vision`을 사용한다. `--south-demo-route`는 방향을 고정하고, `--first-south-entry`는 첫 코너 뒤 남쪽 진입을 강제한다.
 - 결정 원인은 `summary.json`의 `decisions`에서 `arrow_evidence`(표 수와 채택·기각 사유), `source`(최종 결정 주체), `pivot_xy`(회전점)를 확인한다. 개별 표는 `vision.jsonl`과 `steps.jsonl`에서 같은 프레임 번호로 추적한다.
-- 비교 주행은 기본 명령(A5b + team), 기본 명령에 `--cnn-mixer v4` 추가(A5b + v4), 위 direct_v2 명령 순서로 실행할 수 있다. direct_v2는 전용 출력 해석을 자동 선택한다. 각 실행의 `manifest.json`에 `lane_model`, `lane_model_sha256`, `cnn_mixer`가 기록된다.
+- A5b 비교 주행은 `./drive.sh --controller hyb2m --direction ccw`로 실행한다. v4 할당기는 방향 앞에 `--cnn-mixer v4`를 추가한다. 각 실행의 `manifest.json`에 `lane_model`, `lane_model_sha256`, `cnn_mixer`가 기록된다.
 - 손으로 시험: `./send.sh slow`, `./send.sh normal`, `./send.sh resume --reason red_light`
 - `--vision-model none`: 모델 없이 프레임 전달만 시험한다.

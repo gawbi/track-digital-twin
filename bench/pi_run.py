@@ -365,15 +365,15 @@ def describe_start(args, track, hint):
     return f"{description} expected approach={junction}/{arm} exits={','.join(policy.options(junction, arm))}"
 
 
-def main():
+def mission_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--controller", default="hyb2m", help="mission controller: hyb2m (A5b) or hyb2m-direct-v2")
+    ap.add_argument("--controller", help="real driving defaults to hyb2m-direct-v2; dry/sim defaults to hyb2m")
     ap.add_argument("--direction", choices=["cw", "ccw"], help="required for real driving; dry/sim default: cw")
     placement = ap.add_mutually_exclusive_group()
     placement.add_argument("--pose", nargs=3, type=float, help="start x y yaw_deg (yaw 0 = +y / north, + = clockwise)")
     placement.add_argument("--start", help="junction:arm:cm, e.g. center:S:60 (60 cm south of the crossroad, facing it)")
     ap.add_argument("--stop-after-junctions", type=int, help="end the run once this many junctions are passed")
-    ap.add_argument("--stop-on-return", action="store_true",
+    ap.add_argument("--stop-on-return", action=argparse.BooleanOptionalAction,
                     help="stop on returning to the right red start zone facing the current lap direction (hyb2m)")
     ap.add_argument("--drive", action="store_true", help="enable motor output (Pi only)")
     ap.add_argument("--sim", action="store_true", help="software stand-in for camera and motors")
@@ -404,13 +404,15 @@ def main():
     ap.add_argument("--script", help="scripted signs / lights from the car's map pose: a preset name "
                                      "(see --list-scripts) or tokens, e.g. \"dir:south:E:right, red:S:4\"")
     ap.add_argument("--list-scripts", action="store_true", help="show script presets and pink line indices")
-    ap.add_argument("--vision", action="store_true",
+    ap.add_argument("--vision", action=argparse.BooleanOptionalAction,
                     help="run sign / light detection (bench.vision) in its own process; it sends the commands")
     ap.add_argument("--vision-model", default=str(Path(__file__).resolve().parent.parent / "models" / "signs"),
                     help="folder with model.ncnn.param / .bin ('none' = pipeline test, detects nothing)")
     ap.add_argument("--vision-fps", type=float, default=8.0, help="max detector frames per second")
     ap.add_argument("--vision-threads", type=int, default=2)
-    ap.add_argument("--horn-pin", type=int, help="GPIO (BCM) of a buzzer for the horn sign (default: log only)")
+    ap.add_argument("--horn-pin", type=int, default=argparse.SUPPRESS, help="buzzer BCM pin (field default: 12)")
+    ap.add_argument("--no-horn", dest="horn_pin", action="store_const", const=None, default=argparse.SUPPRESS,
+                    help="log horn commands without using GPIO")
     ap.add_argument("--vision-view", type=int, nargs="?", const=5000,
                     help="live detection view in a browser: http://<Pi address>:PORT (default port 5000)")
     ap.add_argument("--max-seconds", type=float, default=600.0)
@@ -419,7 +421,22 @@ def main():
     ap.add_argument("--event-port", type=int, default=8766)
     ap.add_argument("--probe-dir", default="/home/pi/straight30")
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "pi_runs"))
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
+    if args.controller is None:
+        use_direct = args.drive and args.cnn_mixer in (None, "direct")
+        args.controller = "hyb2m-direct-v2" if use_direct else "hyb2m"
+    field = args.drive and args.controller in ("hyb2m", "hyb2m-direct-v2")
+    if args.vision is None:
+        args.vision = field and not args.script
+    if args.stop_on_return is None:
+        args.stop_on_return = field and not (args.pose or args.start)
+    if not hasattr(args, "horn_pin"):
+        args.horn_pin = 12 if field and args.vision else None
+    return ap, args
+
+
+def main():
+    ap, args = mission_args()
     if args.list_scripts:
         from .pi_script import describe
         from .world import Track as _Track

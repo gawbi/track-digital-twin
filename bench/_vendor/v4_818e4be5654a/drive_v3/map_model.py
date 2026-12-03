@@ -103,6 +103,14 @@ class TrackMap:
         return self.clearance(world).min(axis=1)
 
     def outer_route(self, direction="cw", optimize=True):
+        if optimize:
+            from .outer_cache import read_route
+            cached = read_route(self, direction)
+            if cached is not None:
+                return cached
+        return self.compute_outer_route(direction, optimize)
+
+    def compute_outer_route(self, direction="cw", optimize=True):
         # Archive route contains no driving code and is only a starting geometric path.
         with np.load(HERE.parent/"map_localization/outer_driver/track.npz",allow_pickle=False) as z:
             p = z["route"][::30].copy()

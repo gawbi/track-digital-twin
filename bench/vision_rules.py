@@ -18,16 +18,13 @@ Rules (user, 2026-11-14):
       stop : {"cmd": "stop", "reason": "stop_sign"}  ...  {"cmd": "resume", "reason": "stop_sign"}
   * a sign that fired is ignored for COOLDOWN_S (10 s), counted from the moment it fired,
     and after that until it has left the view for REARM_ABSENT_S (one sign = one action).
-  * red + cross schedules stop and resume at +4 and +5 seconds. Green + cross
+  * On a map-confirmed approach to the central crossroads, red + cross schedules
+    stop and resume at +4 and +5 seconds. Green + cross
     allows passage. Only a confirmed arrow supplies a direction command.
-  * left / right / straight sign: the model flips between arrow classes on ONE sign
-    (field 2026-11-14: straight/right alternating on the start sign; the left sign read as
-    "right" for its first two frames). So the arrow classes vote together while a sign is
-    in view, and when the sign has left the view (ARROW_GAP_S) the winner is sent if it has
-    ARROW_MAJORITY of the votes; an unclear sign sends nothing (the junction default is
-    used, as for a missed sign). Deciding early was tried on the field log and picked
-    "straight" on the start sign that later read "right" from close up.
-    The driving code queues the command for the next junction it recognises.
+  * Live direction votes carry the capture frame ID. The mission associates them
+    with an incoming road, then resolves one decision on arrival. Full arrow boxes
+    vote normally. An edge box needs an independently readable bend. The legacy
+    frame-less API groups whole boxes in time and sends the winner after a gap.
 A class must be detected in CONFIRM_FRAMES consecutive detector frames to count
 (one false box must not stop the car).
 """
@@ -43,14 +40,17 @@ class SignalMap:
     def __init__(self, track):
         cx, cy = track["junctions"]["center"]["xy"]
         self.approaches = []
-        for outer, ax, ay, axis in (("north", 0, 1, "ns"), ("south", 0, -1, "ns"),
-                                    ("east", 1, 0, "ew"), ("west", -1, 0, "ew")):
+        widths = track["v4_fix"]["road_widths_cm"]
+        for outer, ax, ay, axis, road in (("north", 0, 1, "ns", "top"), ("south", 0, -1, "ns", "bottom"),
+                                         ("east", 1, 0, "ew", "right"), ("west", -1, 0, "ew", "left")):
             crossings = [(x, y) for x, y, orientation in track["crosswalks"]
                          if orientation == axis and abs((x-cx)*ay - (y-cy)*ax) < 1
                          and (x-cx)*ax + (y-cy)*ay > 0]
             x, y = min(crossings, key=lambda xy: math.hypot(xy[0]-cx, xy[1]-cy))
             ox, oy = track["junctions"][outer]["xy"]
-            self.approaches.append((x, y, ax, ay, (ox-x)*ax + (oy-y)*ay))
+            # Begin only after leaving the outer road, even when facing inward.
+            length = (ox-x)*ax + (oy-y)*ay - widths[road] / 2
+            self.approaches.append((x, y, ax, ay, length))
 
     def eligible(self, pose, sxy, observation_age):
         if pose is None or sxy is None or observation_age is None:
@@ -127,6 +127,7 @@ class Rules:
         self.stop_wait_until = -math.inf
         self.arrow_votes = {}       # class -> frames, for the arrow sign now in view
         self.arrow_last = None      # last time an arrow was seen
+        self.arrow_filter = None
 
     # ---- helpers -------------------------------------------------------------------
     def _note(self, t, text):
@@ -165,7 +166,10 @@ class Rules:
     # ---- per detector frame ----------------------------------------------------------
     def update(self, t, dets, frame=None, signal_eligible=None):
         if t < self.blind_until:
-            return self.tick(t)
+            # The traffic-light timer can overlap the first sightings of the
+            # upcoming merge. Frame-bound arrows are independently map-checked.
+            votes = self._arrows(t, dets, frame) if frame is not None else []
+            return votes + self.tick(t)
         out = []
         names = {d["name"] for d in dets}
         for n in names:
@@ -177,7 +181,7 @@ class Rules:
             names.add("_line_mid")
         if self._stop_dash_ahead(t, dets):
             names.add("_stop_dash")
-        if signal_eligible is not False and {"red", "cross"} <= names:
+        if signal_eligible is True and {"red", "cross"} <= names:
             names.add("_red_cross")
         for n in set(self.streak) | names:
             self.streak[n] = self.streak[n] + 1 if n in names else 0
@@ -199,11 +203,11 @@ class Rules:
 
         out += self._arrows(t, dets, frame)
 
-        if "red" in seen:
+        if signal_eligible is True and "red" in seen:
             self.red_seen_at = t
         red_now = self.red_seen_at is not None and t - self.red_seen_at <= RED_MEMORY_S
 
-        if signal_eligible is not False and "green" in names and "red" not in names and "cross" in names and t >= self.line_free_at:
+        if signal_eligible is True and "green" in names and "red" not in names and "cross" in names and t >= self.line_free_at:
             self.red_seen_at = None
             self.line_free_at = t + LINE_COOLDOWN_S
             self._fire("traffic_light", t)
@@ -230,9 +234,12 @@ class Rules:
                  and d["box"][0] + d["box"][2] < FRAME_W - ARROW_EDGE_PX]
         if frame is not None:
             # Live mission votes belong to the approach where this frame was captured.
-            if not whole:
+            eligible = whole or [d for d in arrows if d.get("bend") in ("left", "right")]
+            if not eligible:
+                self.arrow_filter = "edge_without_readable_bend" if arrows else None
                 return []
-            best = max(whole, key=lambda d: d["score"])
+            best = max(eligible, key=lambda d: d["score"])
+            self.arrow_filter = "whole_box" if whole else "edge_with_readable_bend"
             return [dict(cmd="arrow_vote", frame=frame, move=best["name"])]
         if arrows and not whole:              # still in view, but only a cut-off part: no vote
             self.arrow_last = t

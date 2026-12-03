@@ -86,6 +86,13 @@ class ScriptOrchestrator:
         self.log.append(dict(t=float(t), event=e["kind"], spec={k: v for k, v in e.items() if k != "done"}))
         self.pending.extend(cmds)
 
+    def ensure_demo_red(self, t):
+        """At the central decision, catch a map pose that skipped the crosswalk trigger."""
+        event, = self.events
+        if not event["done"]:
+            self._fire(t, event, (t, "stop", None, "red_light"),
+                       (t + event["hold_s"], "resume", None, "red_light"))
+
     def _watch(self, t, pose):
         h = np.array([math.sin(pose[2]), math.cos(pose[2])])
         front = pose[:2] + self.front * h

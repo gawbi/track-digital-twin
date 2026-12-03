@@ -383,12 +383,22 @@ def main():
     ap.add_argument("--seed", type=int, default=17)
     ap.add_argument("--pivot-duty", type=float, help="override the pivot wheel duty (default 0.40)")
     ap.add_argument("--stop-lead", type=float, help="stop this many seconds of travel early at junction stop points (default 0.12)")
-    ap.add_argument("--creep-duty", type=float, help="split turn's short straight move duty (default 0.36)")
+    ap.add_argument("--creep-duty", type=float, help="legacy argument; single pivots have no creep segment")
     ap.add_argument("--sim-alias-at", type=float, help="--sim test: at this time put the map one road behind")
     ap.add_argument("--cnn-mixer", choices=["team", "v4", "dither", "direct"],
                     help="A5b wheel mixer: team (default), v4 or dither. hyb2m-direct-v2 selects direct automatically.")
     ap.add_argument("--west-early-pivot", action="store_true",
                     help="west inner-road left merge only: one 90-degree pivot 2 cm before the reverse entry pivot")
+    ap.add_argument("--first-south-entry", action="store_true",
+                    help="enter the south T once if it follows the first outer corner")
+    ap.add_argument("--south-early-pivot", action="store_true",
+                    help="start the clockwise south T entry pivot 1 cm before the junction center")
+    ap.add_argument("--merge-pivot-90", action="store_true",
+                    help="compatibility flag; all junction turns already use one 90-degree pivot")
+    ap.add_argument("--outer-corner-guard", action="store_true",
+                    help="correct sustained opposite steering during a map-confirmed outer turn (direct_v2)")
+    ap.add_argument("--south-demo-route", action="store_true",
+                    help="CW demo from red start: enter south, stop at central red, right, merge left at east, then outer lap")
     ap.add_argument("--turn-duty", type=float, help="override the slow mean duty used near junctions (default 0.34)")
     ap.add_argument("--inline-map", action="store_true", help="v4 map in the control loop (default: own process)")
     ap.add_argument("--script", help="scripted signs / lights from the car's map pose: a preset name "
@@ -429,7 +439,18 @@ def main():
         args.cnn_mixer = args.cnn_mixer or "team"
     if args.west_early_pivot and args.controller not in ("hyb2m", "hyb2m-direct-v2"):
         ap.error("--west-early-pivot requires a mission controller")
+    if args.first_south_entry and args.controller not in ("hyb2m", "hyb2m-direct-v2"):
+        ap.error("--first-south-entry requires a mission controller")
+    if args.south_early_pivot and args.controller not in ("hyb2m", "hyb2m-direct-v2"):
+        ap.error("--south-early-pivot requires a mission controller")
+    if args.merge_pivot_90 and args.controller not in ("hyb2m", "hyb2m-direct-v2"):
+        ap.error("--merge-pivot-90 requires a mission controller")
+    if args.outer_corner_guard and args.controller != "hyb2m-direct-v2":
+        ap.error("--outer-corner-guard requires --controller hyb2m-direct-v2")
     args.direction = args.direction or "cw"
+    if args.south_demo_route and (args.direction != "cw" or args.controller not in ("hyb2m", "hyb2m-direct-v2")
+                                 or args.start or args.pose or args.script):
+        ap.error("--south-demo-route requires a CW mission controller at the red start with its built-in route")
     os.environ.setdefault("BENCH_CNN_SPEED", "1.0")
 
     stop = StopFlag()
@@ -461,12 +482,23 @@ def main():
     ctrl = CONTROLLERS[args.controller](args.direction, hint, timing_profile("cnn_pi"))
     if args.west_early_pivot:
         ctrl.enable_west_early_pivot()
+    if args.first_south_entry:
+        ctrl.first_south_entry = True
+    if args.south_early_pivot:
+        ctrl.enable_south_early_pivot()
+    if args.outer_corner_guard:
+        from .outer_corner_guard import OuterCornerGuard
+        from drive_v4.core import MotorModel
+        ctrl.outer_corner_guard = OuterCornerGuard(MotorModel(dict(ctrl.cfg["motor"])))
+    if args.south_demo_route:
+        ctrl.policy.demo_stage = "south"
     return_stop, previous_speed = None, 0.0
     if args.stop_on_return:
         from .return_stop import ReturnStop
         return_track = rig.track if rig else track
         return_direction = args.direction
-        return_stop = ReturnStop(return_track.start_zone(return_direction))
+        geometry = rig.params if rig else PRESETS["field_estimate"]
+        return_stop = ReturnStop(return_track.start_zone(return_direction), geometry.front_cm, geometry.rear_cm)
         if not hasattr(ctrl, "_signed_velocity") or not return_stop.in_zone(hint):
             ap.error("--stop-on-return requires a junction controller starting in the right red zone facing the lap direction")
     # The controller's motion model must integrate the PWM really written (dry run: zero;
@@ -483,8 +515,6 @@ def main():
         ctrl.CNN_MIXER = args.cnn_mixer
     if args.stop_lead is not None:
         ctrl.STOP_LEAD_S = float(args.stop_lead)
-    if args.creep_duty is not None:
-        ctrl.CREEP_DUTY = float(args.creep_duty)
     if args.turn_duty is not None:
         ctrl.TURN_DUTY = float(args.turn_duty)
     has_api = hasattr(ctrl, "push_direction")
@@ -497,7 +527,7 @@ def main():
         cnn_mixer=getattr(ctrl, "CNN_MIXER", None),
         lane_model=getattr(getattr(ctrl, "cnn", ctrl), "model", None),
         lane_model_sha256=getattr(getattr(ctrl, "cnn", ctrl), "sha256", None),
-        creep_duty=getattr(ctrl, "CREEP_DUTY", None),
+        junction_turn="single_90_pivot" if hasattr(ctrl, "_choose") else None,
         stop_policy="ctrl_c / sigterm / ssh_hangup / board_button / quit command / max_seconds"
                     + (" / returned_to_start" if return_stop else "")), indent=2, default=float))
 
@@ -510,10 +540,11 @@ def main():
         from .vision_rules import SignalMap
         signal_map = SignalMap((rig.track if rig is not None else track).data)
     script = None
-    if args.script is not None:
+    script_spec = "red:S:1" if args.south_demo_route else args.script
+    if script_spec is not None:
         from .pi_script import ScriptOrchestrator, parse
         from .world import Track as _Track
-        script = ScriptOrchestrator(parse(args.script, args.direction), _Track().data)
+        script = ScriptOrchestrator(parse(script_spec, args.direction), _Track().data)
         print("script:", [{k: v for k, v in e.items() if k != "done"} for e in script.events], flush=True)
     started, count, decisions_sent = False, 0, 0
     lat_est = 0.03
@@ -566,7 +597,8 @@ def main():
                 upright = cv2.rotate(image, cv2.ROTATE_180)
                 if vision is not None:
                     age = None if last_obs_age is None else last_obs_age + max(0, capture - last_capture)
-                    eligible = signal_map.eligible(last_est, last_sxy, age)
+                    # The fixed demo owns the single red-light stop; vision still handles all signs.
+                    eligible = False if args.south_demo_route else signal_map.eligible(last_est, last_sxy, age)
                     if vision.offer(upright, capture, count, eligible) and hasattr(ctrl, "remember_arrow_frame"):
                         ctrl.remember_arrow_frame(count, capture, last_est, last_sxy)
                 if rig is not None and args.sim_alias_at is not None and capture >= args.sim_alias_at \
@@ -581,7 +613,10 @@ def main():
                         events.send(t=now, type="watchdog_zero", at=t_trip)
                 incoming = channel.drain()
                 if script is not None:                          # scripted signs / lights from the map pose
-                    for kind, arg, reason in script.tick(now, last_est, last_sxy):
+                    if args.south_demo_route and ctrl.policy.demo_stage == "east":
+                        script.ensure_demo_red(now)
+                    watch = not args.south_demo_route or ctrl.policy.demo_stage == "center"
+                    for kind, arg, reason in script.tick(now, last_est if watch else None, last_sxy):
                         if kind == "stop" and motors is not None:
                             motors.hold(True)
                         incoming.append((now, dict(kind=kind, arg=arg, reason=reason, command_id=None, source="script")))
@@ -600,7 +635,7 @@ def main():
                         frame, move = arg
                         target = ctrl.accept_arrow_vote(now, frame, move) if hasattr(ctrl, "accept_arrow_vote") else None
                         events.send(t=now, type="ack" if target else "ignored", frame=frame,
-                                    move=move, approach=target, **ack)
+                                    move=move, approach=target, why=getattr(ctrl, "arrow_rejection", None), **ack)
                     elif kind == "direction":
                         ctrl.push_direction(now, arg)
                         events.send(t=now, type="ack", move=arg, **ack)
@@ -692,7 +727,7 @@ def main():
         if camera is not None:
             camera.close()
         summary = dict(output=str(out), stop_reason=stop.reason or "loop_exit", frames=count, mode=mode,
-                       script=None if script is None else dict(spec=args.script, fired=script.log,
+                       script=None if script is None else dict(spec=script_spec, fired=script.log,
                                                                not_fired=[{k: v for k, v in e.items() if k != "done"}
                                                                           for e in script.events if not e["done"]]),
                        direction_changes=getattr(ctrl, "direction_changes", None),

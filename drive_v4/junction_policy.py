@@ -20,6 +20,7 @@ Division of work (user, 2026-11-11):
         not used there and stay queued
   * an unfinished run is the worst outcome: a missing command never stops the car.
 """
+from collections import Counter
 from dataclasses import dataclass, field
 import math
 
@@ -48,6 +49,7 @@ class Decision:
     source: str                 # "command" / "default" / "rule"
     note: str = ""
     command: object = None
+    arrow_evidence: object = None
 
 
 @dataclass
@@ -58,6 +60,7 @@ class JunctionPolicy:
     max_command_age_s: float = 30.0       # a sign's command is for the next junction or two, not later
     queue: list = field(default_factory=list)
     log: list = field(default_factory=list)
+    demo_stage: str = None       # south -> center -> east -> outer, only in the fixed CW demo
 
     # --- commands from the orchestrator ------------------------------------------
     def push(self, t, move, source="sign"):
@@ -87,8 +90,36 @@ class JunctionPolicy:
             return "straight", "default"
         return ("right" if self.lap_direction == "cw" else "left"), "default"
 
+    def interpret_votes(self, now, hit, votes, min_votes, majority):
+        """Resolve a single approach's votes using the legal exits on that arm."""
+        evidence = dict(votes=dict(votes), result="no_votes")
+        if not votes:
+            return None, evidence
+        total = sum(votes.values())
+        options = self.options(*hit)
+        turns = [m for m in options if m != "straight"]
+        counts = votes
+        interpretation = "merge_direction"
+        if "straight" in options and len(turns) == 1:
+            counts = Counter({turns[0]: votes["left"] + votes["right"], "straight": votes["straight"]})
+            interpretation = "turn_on_only_branch"
+        move, n = counts.most_common(1)[0]
+        if move not in options:
+            result = "unavailable_direction"
+        elif n < min_votes:
+            result = "insufficient_votes"
+        elif n / total < majority:
+            result = "no_majority"
+        else:
+            result = "accepted"
+        evidence.update(result=result, candidate=move, interpretation=interpretation)
+        if result == "accepted":
+            return dict(t=now, move=move, source="vision_approach", junction=hit[0], arm=hit[1],
+                        votes=dict(votes), interpretation=interpretation), evidence
+        return None, evidence
+
     # --- the decision, taken once per junction visit -----------------------------
-    def decide(self, t, junction, came_from, arrow=None):
+    def decide(self, t, junction, came_from, arrow=None, *, force_entry=False, arrow_evidence=None):
         opts = self.options(junction, came_from)
         move, source = self.default(junction, came_from)
         note, used = "", None
@@ -103,10 +134,21 @@ class JunctionPolicy:
                 move, source, used = c["move"], "command", c
             else:
                 note, used = f"command {c['move']} not possible here (options {opts}); default used", c
+        if force_entry and junction == "south" and self.kind(junction, came_from) == "outer_T":
+            move, = (option for option in opts if option != "straight")
+            source, note = "first_south_entry", "one-time entry after first outer corner"
+        if self.demo_stage:
+            expected = {"south": ("E", "right", "center"), "center": ("S", "right", "east"),
+                        "east": ("W", "left", "outer")}.get(self.demo_stage)
+            if junction == self.demo_stage and expected and came_from == expected[0]:
+                _, move, self.demo_stage = expected
+            else:
+                move, _ = self.default(junction, came_from)
+            source, note = "demo_route", f"next stage: {self.demo_stage}"
         if move not in opts:                                       # map has no such exit: never stop
             note += f" default {move} impossible; took {opts[0]}"
             move = opts[0]
-        d = Decision(junction, came_from, opts, move, exit_arm(came_from, move), source, note.strip(), used)
+        d = Decision(junction, came_from, opts, move, exit_arm(came_from, move), source, note.strip(), used, arrow_evidence)
         self.log.append(dict(t=float(t), event="junction_decision", **d.__dict__))
         return d
 

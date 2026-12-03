@@ -3,8 +3,9 @@ import math
 
 
 class ReturnStop:
-    def __init__(self, zone):
+    def __init__(self, zone, front_cm, rear_cm):
         self.x, self.y, self.yaw = zone
+        self.body_center_offset = (front_cm - rear_cm) / 2
         self.departed = False
         self.travel_cm = 0.0
         self.last_t = None
@@ -40,4 +41,8 @@ class ReturnStop:
             return False
         if self.inside_since is None:
             self.inside_since = t
-        return t - self.inside_since >= 0.3
+        # The red lines run across the east road. Aim the body midpoint (the
+        # pose is the axle midpoint) at the halfway point between the lines.
+        body_y = y + self.body_center_offset * math.cos(pose[2])
+        past_center = (body_y - sum(self.y) / 2) * math.cos(self.yaw) >= 0
+        return t - self.inside_since >= 0.3 and past_center

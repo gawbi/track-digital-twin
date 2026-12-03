@@ -79,7 +79,10 @@ class Detector:
         sc = out[:, 4:4 + len(CLASS_NAMES)]
         cid = np.argmax(sc, axis=1)
         conf = sc[np.arange(len(cid)), cid]
-        keep = conf >= THRESH[cid]
+        # A right-class proposal below its normal 0.93 threshold can still
+        # localize a readable glyph. It never displaces a regular detection.
+        regular = conf >= THRESH[cid]
+        keep = regular | ((cid == CLASS_NAMES.index("right")) & (conf >= CLASS_THRESH["left"]))
         if not np.any(keep):
             return []
         out, conf, cid = out[keep], conf[keep], cid[keep]
@@ -88,9 +91,25 @@ class Detector:
         bw, bh = out[:, 2] / s, out[:, 3] / s
         boxes = np.stack([x1, y1, bw, bh], 1).astype(int).tolist()
         scores = conf.astype(float).tolist()
-        idx = cv2.dnn.NMSBoxes(boxes, scores, float(THRESH.min()), NMS)
-        return [dict(name=CLASS_NAMES[int(cid[i])], score=round(scores[i], 3), box=boxes[i])
-                for i in np.array(idx).flatten()]
+        regular = regular[keep]
+        # Two disjoint score ranges preserve the original ordering within each
+        # group while keeping the existing STOP, light and arrow boxes first.
+        priority = (conf + 2.0 * regular).tolist()
+        idx = np.asarray(cv2.dnn.NMSBoxes(boxes, priority, float(THRESH.min()), NMS)).flatten()
+        from .arrow_shape import check_turn_detections
+
+        def detection(i):
+            return dict(name=CLASS_NAMES[int(cid[i])], score=round(scores[i], 3), box=boxes[i])
+
+        detections = check_turn_detections(frame, [detection(i) for i in idx if regular[i]])
+        if not any(d["name"] in R.DIRECTION_SIGNS for d in detections):
+            proposals = check_turn_detections(frame, [detection(i) for i in idx if not regular[i]])
+            for candidate in proposals:
+                if candidate["bend"]:
+                    candidate["shape_required"] = True
+                    detections.append(candidate)
+        return detections
+
 
 
 class NoDetector:
@@ -356,7 +375,8 @@ def worker_main(shm_name, want, ready, quit, meta, cmd_port, out_dir, model_dir,
             now = time.monotonic()
             cmds = rules.update(now, dets, frame=index, signal_eligible=signal_eligible)
             log.write(json.dumps(dict(t=round(now, 3), capture=round(capture, 3), frame=index,
-                                      infer_ms=round(ms, 1), dets=dets, signal_eligible=signal_eligible)) + "\n")
+                                      infer_ms=round(ms, 1), dets=dets, arrow_filter=rules.arrow_filter,
+                                      signal_eligible=signal_eligible)) + "\n")
             carry_out(cmds, sender, horn, log, now)
             if t_prev is not None and now > t_prev:
                 fps_now = 0.8 * fps_now + 0.2 / (now - t_prev)

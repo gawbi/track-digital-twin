@@ -6,12 +6,12 @@ from .return_stop import ReturnStop
 
 class ReturnStopTest(unittest.TestCase):
     def setUp(self):
-        self.stop = ReturnStop(((-10, 10), (-15, 15), 0))
+        self.stop = ReturnStop(((-10, 10), (-15, 15), 0), front_cm=14.5, rear_cm=10)
         self.t = 0
 
-    def frame(self, x=0, yaw=0, speed=10, age=0.1, sxy=1, dt=0.1):
+    def frame(self, x=0, yaw=0, speed=10, age=0.1, sxy=1, dt=0.1, y=0):
         self.t += dt
-        info = dict(est=(x, 0, yaw), sxy=sxy, obs_age=age)
+        info = dict(est=(x, y, yaw), sxy=sxy, obs_age=age)
         return self.stop.sample(self.t, info, speed)
 
     def travel(self, **kwargs):
@@ -20,6 +20,16 @@ class ReturnStopTest(unittest.TestCase):
 
     def test_staying_at_start_cannot_finish(self):
         self.travel()
+
+    def test_finish_at_body_center_in_both_directions(self):
+        for yaw, direction in [(0, 1), (math.pi, -1)]:
+            with self.subTest(yaw=yaw):
+                self.stop.set_heading(yaw)
+                self.travel(x=25, yaw=yaw)
+                for _ in range(12):
+                    self.assertFalse(self.frame(y=-11 * direction, yaw=yaw))
+                self.assertFalse(self.frame(y=-2.3 * direction, yaw=yaw))
+                self.assertTrue(self.frame(y=-2.2 * direction, yaw=yaw))
 
     def test_departure_without_travel_cannot_finish(self):
         self.frame(x=25)

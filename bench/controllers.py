@@ -377,6 +377,16 @@ class HybridCNN:
                         mode = "cnn+guard"
             out, mode = self._xcheck(out, pwm_cnn, pose, adv, w, mode)
         diag = self._diag(pwm_cnn, done_s)
+        corner_guard = getattr(self, "outer_corner_guard", None)
+        if corner_guard is not None:
+            if mode in ("cnn", "cnn+guard") and self.side and not self.active and not self.intr.held:
+                mixer = corner_guard.mixer
+                mixer.gain_left, mixer.gain_right, mixer.floor_raise = d.motor.gain_left, d.motor.gain_right, d.motor.floor_raise
+                out, corrected = corner_guard.correct(capture_s, self.lap_dir, pose, diag, w, pwm_cnn, out)
+                if corrected:
+                    mode = "cnn+outer_corner_guard"
+            else:
+                corner_guard.reset()
         if not self.defer_apply:          # bench: the command is applied as proposed
             d.applied(done_s, out)
         est = d.map.pose_at(done_s)

@@ -34,6 +34,7 @@ class HybridMission(HybridJunction):
     # The outer T and incoming arm reached from each exit of the central crossroad.
     CENTER_EXIT_MERGE = {"E": ("east", "W"), "W": ("west", "E"),
                          "N": ("north", "S"), "S": ("south", "N")}
+    SIDE_JUNCTION = {"E": "east", "W": "west", "N": "north", "S": "south"}
     ENTER_CM = 34.0          # decide here: = hyb2j's commit point (route starts 45 cm out, TRAVERSE at 12)
     ARRIVE_LAT_CM, ARRIVE_HEAD_DEG, ARRIVE_SXY = 9.0, 35.0, 2.0
     LEAVE_CM = 40.0          # movement done once the car is this far out along the exit arm
@@ -71,6 +72,7 @@ class HybridMission(HybridJunction):
         self.side = self._side_of(np.asarray(start_hint, float)[:2])     # None: not on the outer loop
         self.turn_hist, self.corner_block, self.side_bad_since = [], -1e9, None
         self.corners, self.side_fixes = [], []
+        self.first_south_entry = False
         self.start_route = self._inner_start_route(np.asarray(start_hint, float))
         if self.start_route is not None:      # started on an inner road (field 16:47: the outer
             self._set_route(self.start_route)  # route made the map relocalize onto the outer road)
@@ -97,13 +99,14 @@ class HybridMission(HybridJunction):
     def _plans(self, j, arm, move):
         """Precomputed (bench/world/junction_plans.pkl, python -m bench.junction --build-plans);
         computing on the fly costs seconds per junction (too slow while driving on the Pi)."""
-        from .junction import load_plan_cache, make_route, turn_plans
+        from .junction import load_plan_cache, make_route, pivot_plan
         key = (j, arm, move)
         if not self.plan_cache:
             self.plan_cache = {k: v[:2] for k, v in (load_plan_cache() or {}).items()}
         if key not in self.plan_cache:
             route, _ = make_route(j, arm, move, self.rim)
-            self.plan_cache[key] = (route, turn_plans(j, arm, move, self.rim))
+            plans = None if move == "straight" else dict(pivot=pivot_plan(j, arm, move, self.rim))
+            self.plan_cache[key] = (route, plans)
         return self.plan_cache[key]
 
     def enable_west_early_pivot(self):
@@ -116,6 +119,21 @@ class HybridMission(HybridJunction):
         track = Track()
         _, incoming, _, _ = movement(*key, track)
         point = np.asarray(entry["pivot"]["P"]) - 2.0 * incoming
+        pivot = pivot_plan(*key, self.rim, track, fixed_point=point)
+        self.plan_cache[key] = (route, dict(plans, pivot=pivot, split=None, arcs=[]))
+
+    def enable_south_early_pivot(self):
+        """Stop 1 cm earlier for the clockwise outer-to-inner south entry."""
+        from .junction import movement, pivot_plan
+        from .world import Track
+        key = ("south", "E", "right")
+        route, plans = self._plans(*key)
+        track = Track()
+        _, incoming, _, _ = movement(*key, track)
+        center = np.asarray(self.junctions["south"]["xy"])
+        original = np.asarray(plans["pivot"]["P"])
+        # Anchor the along-road offset to the junction for repeated setup.
+        point = original - ((original - center) @ incoming + 1.0) * incoming
         pivot = pivot_plan(*key, self.rim, track, fixed_point=point)
         self.plan_cache[key] = (route, dict(plans, pivot=pivot, split=None, arcs=[]))
 
@@ -143,31 +161,53 @@ class HybridMission(HybridJunction):
         # Only frames handed to the vision worker can produce a vote. Keep a short
         # history for the asynchronous result, with the approach at image acquisition.
         self.arrow_frames = {i: v for i, v in self.arrow_frames.items() if capture - v[0] <= 1.0}
-        if pose is None or sxy is None:
+        if pose is None or sxy is None or not math.isfinite(sxy) or not np.isfinite(pose).all() or sxy > self.ARRIVE_SXY:
+            self.arrow_frames[frame] = (capture, None, "no_reliable_pose")
             return
         distance = 70.0
         expected = None
         if self.active:
             expected = self._center_exit_merge()
             if expected is None:
+                self.arrow_frames[frame] = (capture, None, "junction_movement_in_progress")
                 return
             # A merge sign can leave view before the car clears the center visit.
             origin = np.asarray(self.junctions["center"]["xy"])
             distance = np.linalg.norm(self.junctions[expected[0]]["xy"] - origin)
         target = self._arrival(np.asarray(pose), sxy, max_distance=distance)
+        if target is None and not self.active and self.side in self.SIDE_JUNCTION:
+            # A sign can be visible immediately after the preceding corner.
+            # Extend only along the counted outer side, up to its incoming corner.
+            ahead = self._arrival(np.asarray(pose), sxy, max_distance=math.inf)
+            if ahead and ahead[0] == self.SIDE_JUNCTION[self.side] and self.policy.kind(*ahead) == "outer_T":
+                corner_side = self.SIDE_JUNCTION[ahead[1]]
+                arm = np.asarray(self.ARMS[ahead[1]])
+                if (np.asarray(pose[:2]) - self.junctions[corner_side]["xy"]) @ arm <= 0:
+                    target = ahead
         if expected and target != expected:
+            self.arrow_frames[frame] = (capture, None, "outside_expected_merge_approach")
             return
         if target and target != self.visit and target[0] != "center":
-            self.arrow_frames[frame] = (capture, target)
+            self.arrow_frames[frame] = (capture, target, None)
+        else:
+            self.arrow_frames[frame] = (capture, None, "outside_open_T_approach")
 
     def accept_arrow_vote(self, now, frame, move):
         item = self.arrow_frames.pop(frame, None)
         if item is None:
+            self.arrow_rejection = "no_pending_approach_for_frame"
             return None
-        capture, target = item
-        if (now - capture > 1.0 or target == self.visit
-                or (self.active and target != self._center_exit_merge())):
+        capture, target, why = item
+        if now - capture > 1.0:
+            self.arrow_rejection = "frame_expired"
             return None
+        if why:
+            self.arrow_rejection = why
+            return None
+        if target == self.visit or (self.active and target != self._center_exit_merge()):
+            self.arrow_rejection = "visit_changed"
+            return None
+        self.arrow_rejection = None
         self.arrow_votes.append((capture, target, move))
         return target
 
@@ -176,25 +216,8 @@ class HybridMission(HybridJunction):
         votes = Counter(move for t, target, move in self.arrow_votes if target == hit and now - t <= 8.0)
         self.arrow_votes.clear()
         self.arrow_frames.clear()  # in-flight results cannot cross this decision
-        if not votes:
-            return None
-        move, n = votes.most_common(1)[0]
-        total = sum(votes.values())
-        options = self.policy.options(*hit)
-        if self.policy.kind(*hit) == "inner_T":
-            if move not in options or n < ARROW_MIN_VOTES or n / total < ARROW_MAJORITY:
-                return None
-            return dict(t=now, move=move, source="vision_approach", junction=hit[0], arm=hit[1],
-                        votes=dict(votes), interpretation="merge_direction")
-        turns = [m for m in options if m in ("left", "right")]
-        turn_votes = votes["left"] + votes["right"]
-        if ("straight" in options and len(turns) == 1 and turn_votes >= ARROW_MIN_VOTES
-                and turn_votes / total >= ARROW_MAJORITY):
-            return dict(t=now, move=turns[0], source="vision_approach", junction=hit[0], arm=hit[1],
-                        votes=dict(votes), interpretation="turn_on_only_branch")
-        if total < ARROW_MIN_VOTES or n / total < ARROW_MAJORITY:
-            return None
-        return dict(t=now, move=move, source="vision_approach", junction=hit[0], arm=hit[1], votes=dict(votes))
+        arrow, self.arrow_evidence = self.policy.interpret_votes(now, hit, votes, ARROW_MIN_VOTES, ARROW_MAJORITY)
+        return arrow
 
     @staticmethod
     def _inner_start_route(pose):
@@ -297,6 +320,16 @@ class HybridMission(HybridJunction):
         return on_outer
 
     # --- one step ---------------------------------------------------------------------
+    def _decide_visit(self, t, hit):
+        force_entry = (self.first_south_entry and len(self.corners) == 1
+                       and self.corners[0]["side"] == self.side == "S"
+                       and hit in (("south", "E"), ("south", "W")))
+        decision = self.policy.decide(t, *hit, arrow=self.take_arrow(t, hit), force_entry=force_entry,
+                                      arrow_evidence=self.arrow_evidence)
+        if force_entry:
+            self.first_south_entry = False
+        return decision
+
     def step(self, image, capture_s, done_s):
         d = self.driver
         if self.intr.held:
@@ -323,13 +356,14 @@ class HybridMission(HybridJunction):
             hit = self._arrival(pose, sxy)
             if hit is not None:
                 self.visit = hit
-                dec = self.policy.decide(done_s, *hit, arrow=self.take_arrow(done_s, hit))
+                dec = self._decide_visit(done_s, hit)
                 self.decision = dec
-                self.decisions.append(dict(t=done_s, junction=dec.junction, came_from=dec.came_from, move=dec.move,
-                                           exit_arm=dec.exit_arm, source=dec.source, options=dec.options,
-                                           note=dec.note, command=dec.command))
+                record = dict(t=done_s, **vars(dec))
+                self.decisions.append(record)
                 if dec.move != "straight":
                     route, plans = self._plans(dec.junction, dec.came_from, dec.move)
+                    record.update(turn_plan="pivot", pivot_xy=plans["pivot"]["P"],
+                                  target_yaw_rad=plans["pivot"]["h_out"])
                     self.begin(route, plans)
         ms_pre = (_t.perf_counter() - tic) * 1e3
         out, info = super().step(image, capture_s, done_s)

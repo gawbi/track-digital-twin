@@ -216,7 +216,7 @@ class HybridMission(HybridJunction):
         votes = Counter(move for t, target, move in self.arrow_votes if target == hit and now - t <= 8.0)
         self.arrow_votes.clear()
         self.arrow_frames.clear()  # in-flight results cannot cross this decision
-        arrow, self.arrow_evidence = self.policy.interpret_votes(now, hit, votes, ARROW_MIN_VOTES, ARROW_MAJORITY)
+        arrow, self.arrow_evidence = self.policy.approach_votes(now, hit, votes, ARROW_MIN_VOTES, ARROW_MAJORITY)
         return arrow
 
     @staticmethod

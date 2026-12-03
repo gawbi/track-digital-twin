@@ -118,6 +118,32 @@ class JunctionPolicy:
                         votes=dict(votes), interpretation=interpretation), evidence
         return None, evidence
 
+    def demo_target(self, hit):
+        """Only these ordered visits have a staged instruction."""
+        stage = {"south": ("E", "right", "center"), "center": ("S", "right", "east"),
+                 "east": ("W", "left", "outer")}.get(self.demo_stage)
+        if stage and hit == (self.demo_stage, stage[0]):
+            return stage[1:]
+        return None
+
+    def approach_votes(self, now, hit, votes, min_votes, majority):
+        arrow, evidence = self.interpret_votes(now, hit, votes, min_votes, majority)
+        target = self.demo_target(hit)
+        if arrow or self.queue or not target or hit[0] == self.centre:
+            return arrow, evidence
+        move, _ = target
+        combined = votes.copy()
+        # Add only enough votes to reach the ordinary threshold, capped at one quorum.
+        # Keep the original counts and rejection reason available in the decision log.
+        for added in range(1, min_votes + 1):
+            combined[move] += 1
+            candidate, _ = self.interpret_votes(now, hit, combined, min_votes, majority)
+            if candidate and candidate["move"] == move:
+                candidate.update(source="demo_votes", real_votes=dict(votes), added_votes={move: added})
+                evidence = dict(evidence, demo_votes={move: added})
+                return candidate, evidence
+        return None, dict(evidence, demo_votes_tried={move: min_votes})
+
     # --- the decision, taken once per junction visit -----------------------------
     def decide(self, t, junction, came_from, arrow=None, *, force_entry=False, arrow_evidence=None):
         opts = self.options(junction, came_from)
@@ -138,13 +164,15 @@ class JunctionPolicy:
             move, = (option for option in opts if option != "straight")
             source, note = "first_south_entry", "one-time entry after first outer corner"
         if self.demo_stage:
-            expected = {"south": ("E", "right", "center"), "center": ("S", "right", "east"),
-                        "east": ("W", "left", "outer")}.get(self.demo_stage)
-            if junction == self.demo_stage and expected and came_from == expected[0]:
-                _, move, self.demo_stage = expected
-            else:
-                move, _ = self.default(junction, came_from)
-            source, note = "demo_route", f"next stage: {self.demo_stage}"
+            target = self.demo_target((junction, came_from))
+            required, _ = self.default(junction, came_from)
+            if target:
+                required, self.demo_stage = target
+            if move != required:
+                note = f"course requires {required}; ordinary decision was {move} ({source})"
+                move, source = required, "demo_override"
+            elif used and used.get("source") == "demo_votes":
+                source = "demo_votes"
         if move not in opts:                                       # map has no such exit: never stop
             note += f" default {move} impossible; took {opts[0]}"
             move = opts[0]

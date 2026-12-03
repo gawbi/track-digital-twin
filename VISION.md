@@ -70,7 +70,8 @@ cp ~/yolo_real/new_model/model.ncnn.param ~/yolo_real/new_model/model.ncnn.bin m
 - `--stop-on-return`은 출발 구역을 벗어난 뒤 적용 PWM 기반 추정 이동거리가 300 cm를 넘고, 현재 주회 방향으로 구역 안에서 신뢰 가능한 위치 추정이 0.3초 지속되면 모터 출력을 0으로 쓰고 종료한다. 합류로 주회 방향이 바뀌면 복귀 기준 방향도 갱신된다. 마지막 프레임에 `return_direction`, 종료 사유에 `returned_to_start`가 기록된다.
 - `--controller hyb2m-direct-v2`는 일반 주행과 삼거리 진입·이탈의 차선 추종에 학습된 direct_v2를 사용한다. 삼거리 방향 결정, 제자리 회전, 표지판 정지, 출발점 복귀 조건은 hyb2m과 같다.
 - 삼거리 진입·합류와 중앙 사거리의 모든 좌우회전은 기본으로 표준 회전점에서 90도 제자리회전 한 번을 사용한다. `--merge-pivot-90`은 예전 명령과의 호환용이다. `--west-early-pivot`은 서쪽 안길 좌회전의 회전 위치만 앞당긴다. 외곽 도로의 일반 코너는 CNN으로 주행한다.
-- 표지 방향을 시험할 때는 일반판에서 `--vision`을 사용한다. `--south-demo-route`는 방향을 고정하고, `--first-south-entry`는 첫 코너 뒤 남쪽 진입을 강제한다.
+- `--south-demo-route`는 남쪽 우회전 진입 → 중앙 우회전 → 동쪽 좌회전 합류 → 외곽 주행을 유지한다. 일반판과 같은 결정 위치에서 먼저 실제 표를 판정한다. 남쪽 진입과 동쪽 합류에서 표가 부족하면 예정 방향의 시연용 표를 최대 3표까지 필요한 만큼 더한다(`demo_votes`). 실제 결정이 코스와 충돌하면 `demo_override`로 기록한다. 실제 표, 보충 표와 원래 결정은 `summary.json`의 `decisions`에서 확인한다. `--first-south-entry`는 별도의 첫 남쪽 강제 진입 옵션이다.
+- 첫 중앙 적신호는 일반판과 같은 지도 조건과 빨강·횡단보도 2프레임 확인을 사용한다. 확인되면 4초 뒤 1초 정지하고, 그 전에 중앙 회전 결정에 도달하면 그 시점에 정지한다. 횡단보도 접근 지점까지 확인이 없으면 시연용 1초 정지를 한 번 실행한다. 접근 지점을 놓친 경우 중앙 결정에서 보충한다. 실제 신호와 대체 정지는 한 일정을 공유하며 `script.fired[].spec.source`에 각각 `vision` 또는 `demo_fallback`이 남는다.
 - 결정 원인은 `summary.json`의 `decisions`에서 `arrow_evidence`(표 수와 채택·기각 사유), `source`(최종 결정 주체), `pivot_xy`(회전점)를 확인한다. 개별 표는 `vision.jsonl`과 `steps.jsonl`에서 같은 프레임 번호로 추적한다.
 - A5b 비교 주행은 `./drive.sh --controller hyb2m --direction ccw`로 실행한다. v4 할당기는 방향 앞에 `--cnn-mixer v4`를 추가한다. 각 실행의 `manifest.json`에 `lane_model`, `lane_model_sha256`, `cnn_mixer`가 기록된다.
 - 손으로 시험: `./send.sh slow`, `./send.sh normal`, `./send.sh resume --reason red_light`

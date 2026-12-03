@@ -71,12 +71,16 @@ class ScriptOrchestrator:
         self.d, self.front = track_data, front_cm
         self.pending = []                       # (time, kind, arg, reason)
         self.log = []
+        self.demo_red_due = None
+        self.demo_signal_frames = {}
 
     def tick(self, t, est, sxy):
         """est: the car's map pose (x, y, yaw). Returns the commands due now:
         [(kind, arg, reason)] with kind in direction / stop / resume."""
         if est is not None and sxy is not None and sxy <= MAX_SXY:
             self._watch(t, np.asarray(est, float))
+        if self.demo_red_due is not None and t >= self.demo_red_due:
+            self.ensure_demo_red(t, "vision_timer")
         due = [p for p in self.pending if p[0] <= t]
         self.pending = [p for p in self.pending if p[0] > t]
         return [(k, a, r) for _, k, a, r in due]
@@ -86,10 +90,25 @@ class ScriptOrchestrator:
         self.log.append(dict(t=float(t), event=e["kind"], spec={k: v for k, v in e.items() if k != "done"}))
         self.pending.extend(cmds)
 
-    def ensure_demo_red(self, t):
-        """At the central decision, catch a map pose that skipped the crosswalk trigger."""
+    def remember_demo_signal(self, frame, capture):
+        self.demo_signal_frames = {f: ts for f, ts in self.demo_signal_frames.items() if capture - ts <= 1.0}
+        self.demo_signal_frames[frame] = capture
+
+    def confirm_demo_red(self, t, frame):
+        from .vision_rules import RED_STOP_DELAY_S
+        event, = self.events
+        capture = self.demo_signal_frames.pop(frame, None)
+        if event["done"] or self.demo_red_due is not None or capture is None or not 0 <= t - capture <= 1.0:
+            return False
+        self.demo_red_due = t + RED_STOP_DELAY_S
+        event.update(confirmed_frame=frame, confirmed_at=t)
+        return True
+
+    def ensure_demo_red(self, t, trigger="central_decision"):
         event, = self.events
         if not event["done"]:
+            event.update(source="vision" if self.demo_red_due is not None else "demo_fallback", trigger=trigger)
+            self.demo_red_due = None
             self._fire(t, event, (t, "stop", None, "red_light"),
                        (t + event["hold_s"], "resume", None, "red_light"))
 
@@ -120,8 +139,12 @@ class ScriptOrchestrator:
                         across = abs(float((cw - front) @ np.array([h[1], -h[0]])))   # field-sim 2026-11-11:
                         if 0 < ahead <= e["trigger_cm"] and across < 12 and h @ -arm > 0.8:  # without it a car 87 cm
                                                                                              # away fired at the start
-                            self._fire(t, e, (t, "stop", None, "red_light"),
-                                       (t + e["hold_s"], "resume", None, "red_light"))
+                            if e.get("demo"):
+                                if self.demo_red_due is None:
+                                    self.ensure_demo_red(t, "crosswalk")
+                            else:
+                                self._fire(t, e, (t, "stop", None, "red_light"),
+                                           (t + e["hold_s"], "resume", None, "red_light"))
 
 
 def describe(track_data):

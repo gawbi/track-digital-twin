@@ -175,22 +175,67 @@ class ApproachArrowTests(unittest.TestCase):
         visits = [("south", "E", "right"), ("center", "S", "right"), ("east", "W", "left"),
                   ("north", "E", "straight"), ("west", "N", "straight"), ("south", "W", "straight")]
         for i, (j, arm, expected) in enumerate(visits):
-            sign = dict(t=i, junction=j, arm=arm, move="straight" if expected == "right" else "right")
+            opposite = next(m for m in p.options(j, arm) if m != expected)
+            sign = dict(t=i, junction=j, arm=arm, move=opposite)
             d = p.decide(i, j, arm, arrow=sign)
-            self.assertEqual((d.source, d.move), ("demo_route", expected))
+            self.assertEqual((d.source, d.move), ("rule" if j == "center" else "demo_override", expected))
         self.assertEqual(p.demo_stage, "outer")
+
+    def test_demo_adds_only_missing_votes_at_the_designated_visit(self):
+        c = self.ctrl
+        hit = ("east", "W")
+        for moves, source, added in [(["left"] * 3, "command", 0), (["left"] * 2, "demo_votes", 1),
+                                     ([], "demo_votes", 3), (["right"] * 5, "demo_override", 0)]:
+            c.policy.demo_stage = "east"
+            c.arrow_votes.extend((1, hit, m) for m in moves)
+            arrow = c.take_arrow(2, hit)
+            d = c.policy.decide(2, *hit, arrow=arrow, arrow_evidence=c.arrow_evidence)
+            self.assertEqual((d.move, d.source), ("left", source))
+            self.assertEqual(sum(d.arrow_evidence["votes"].values()), len(moves))
+            self.assertEqual(d.arrow_evidence.get("demo_votes", {}).get("left", 0), added)
+            self.assertFalse(c.arrow_votes)
+        c.policy.demo_stage = "south"
+        self.assertIsNone(c.take_arrow(2, ("north", "E")))
+
+    def test_confirmed_red_and_map_fallback_share_one_hold(self):
+        from .pi_script import ScriptOrchestrator, parse
+        red = [dict(name=n, box=[0, 0, 20, 20]) for n in ("red", "cross")]
+        for first_stop, trigger in ((14.1, "vision_timer"), (11.0, "central_decision")):
+            script = ScriptOrchestrator(parse("red:S:1", "cw"), Track().data)
+            script.events[0]["demo"] = True
+            rules = Rules()
+            for f, t in enumerate((10, 10.1)):
+                script.remember_demo_signal(f, t)
+                cmds = rules.update(t, red, frame=f, signal_eligible=True, demo_signal=True)
+            msg, = cmds
+            cmd = parse_command(json.dumps(msg).encode())
+            self.assertEqual(cmd["kind"], "demo_red_confirmed")
+            self.assertFalse(script.confirm_demo_red(10.1, 999))
+            self.assertTrue(script.confirm_demo_red(10.1, cmd["arg"]))
+            self.assertFalse(script.confirm_demo_red(10.2, cmd["arg"]))
+            self.assertEqual(script.tick(10.9, [0, -45, 0], 1), [])
+            if trigger == "central_decision":
+                script.ensure_demo_red(first_stop)
+            self.assertEqual(script.tick(first_stop, None, None), [("stop", None, "red_light")])
+            script.ensure_demo_red(first_stop + .1)
+            self.assertEqual(script.tick(first_stop + 1, None, None), [("resume", None, "red_light")])
+            self.assertEqual(rules.tick(20), [])
+            self.assertEqual((script.log[0]["spec"]["source"], script.log[0]["spec"]["trigger"]), ("vision", trigger))
 
     def test_demo_red_served_once_with_or_without_crosswalk_pose(self):
         from .pi_script import ScriptOrchestrator, parse
         for pose in ([0, -45, 0], None):
             script = ScriptOrchestrator(parse("red:S:1", "cw"), Track().data)
+            script.events[0]["demo"] = True
             commands = script.tick(10, pose, 1)
             script.ensure_demo_red(10)
             commands += script.tick(10, None, None)
             script.ensure_demo_red(11)
             commands += script.tick(11, None, None)
             self.assertEqual(commands, [("stop", None, "red_light"), ("resume", None, "red_light")])
-        # The fixed demo disables the light scheduler only; the same vision worker handles signs.
+            script.remember_demo_signal(99, 11)
+            self.assertFalse(script.confirm_demo_red(11.1, 99))
+            self.assertEqual(script.log[0]["spec"]["source"], "demo_fallback")
         dets = [dict(name=n, box=b) for n,b in [("stop",[10,10,40,70]), ("dashline",[200,180,240,30]),
                                                ("slow",[20,20,40,60]), ("horn",[60,20,40,60])]]
         for t in (0, .1, .2):

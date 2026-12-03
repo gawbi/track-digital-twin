@@ -310,13 +310,13 @@ class VisionLink:
                                       horn_pin, int(threads), view_port))
         self.proc.start()
 
-    def offer(self, image, capture, index, signal_eligible=None):
+    def offer(self, image, capture, index, signal_eligible=None, demo_signal=False):
         if not self.want.is_set() or image.shape != FRAME_SHAPE:
             return False
         self.want.clear()
         self.view[:] = image
         self.meta[0], self.meta[1] = float(capture), float(index)
-        self.meta[2] = -1 if signal_eligible is None else int(signal_eligible)
+        self.meta[2] = 2 if demo_signal and signal_eligible else (-1 if signal_eligible is None else int(signal_eligible))
         self.ready.set()
         self.offered += 1
         return True
@@ -367,16 +367,17 @@ def worker_main(shm_name, want, ready, quit, meta, cmd_port, out_dir, model_dir,
             ready.clear()
             frame = view.copy()
             capture, index = meta[0], int(meta[1])
-            signal_eligible = None if meta[2] < 0 else bool(meta[2])
+            meta_signal = int(meta[2])
+            signal_eligible = None if meta_signal < 0 else bool(meta_signal)
             next_at = time.monotonic() + period
             tic = time.perf_counter()
             dets = detect(frame)
             ms = (time.perf_counter() - tic) * 1e3
             now = time.monotonic()
-            cmds = rules.update(now, dets, frame=index, signal_eligible=signal_eligible)
+            cmds = rules.update(now, dets, frame=index, signal_eligible=signal_eligible, demo_signal=meta_signal == 2)
             log.write(json.dumps(dict(t=round(now, 3), capture=round(capture, 3), frame=index,
                                       infer_ms=round(ms, 1), dets=dets, arrow_filter=rules.arrow_filter,
-                                      signal_eligible=signal_eligible)) + "\n")
+                                      signal_eligible=signal_eligible, demo_signal=meta_signal == 2)) + "\n")
             carry_out(cmds, sender, horn, log, now)
             if t_prev is not None and now > t_prev:
                 fps_now = 0.8 * fps_now + 0.2 / (now - t_prev)

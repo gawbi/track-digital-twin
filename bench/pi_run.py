@@ -72,6 +72,8 @@ def parse_command(raw):
         cmd, reason, cid = m.get("cmd"), str(m.get("reason") or "orchestrator"), m.get("command_id")
         if cmd == "arrow_vote" and m.get("move") in ("left", "right", "straight") and type(m.get("frame")) is int:
             return dict(kind=cmd, arg=(m["frame"], m["move"]), reason=reason, command_id=cid)
+        if cmd == "demo_red_confirmed" and type(m.get("frame")) is int:
+            return dict(kind=cmd, arg=m["frame"], reason="red_light", command_id=cid)
         if cmd == "direction" and m.get("move") in ("left", "right", "straight"):
             return dict(kind="direction", arg=m["move"], reason=reason, command_id=cid)
         if cmd in ("left", "right", "straight"):
@@ -562,6 +564,8 @@ def main():
         from .pi_script import ScriptOrchestrator, parse
         from .world import Track as _Track
         script = ScriptOrchestrator(parse(script_spec, args.direction), _Track().data)
+        if args.south_demo_route:
+            script.events[0]["demo"] = True
         print("script:", [{k: v for k, v in e.items() if k != "done"} for e in script.events], flush=True)
     started, count, decisions_sent = False, 0, 0
     lat_est = 0.03
@@ -614,10 +618,14 @@ def main():
                 upright = cv2.rotate(image, cv2.ROTATE_180)
                 if vision is not None:
                     age = None if last_obs_age is None else last_obs_age + max(0, capture - last_capture)
-                    # The fixed demo owns the single red-light stop; vision still handles all signs.
-                    eligible = False if args.south_demo_route else signal_map.eligible(last_est, last_sxy, age)
-                    if vision.offer(upright, capture, count, eligible) and hasattr(ctrl, "remember_arrow_frame"):
-                        ctrl.remember_arrow_frame(count, capture, last_est, last_sxy)
+                    eligible = signal_map.eligible(last_est, last_sxy, age)
+                    demo_signal = args.south_demo_route and (
+                        ctrl.policy.demo_stage == "center" or ctrl.visit == ("center", "S"))
+                    if vision.offer(upright, capture, count, eligible, demo_signal):
+                        if hasattr(ctrl, "remember_arrow_frame"):
+                            ctrl.remember_arrow_frame(count, capture, last_est, last_sxy)
+                        if eligible and demo_signal:
+                            script.remember_demo_signal(count, capture)
                 if rig is not None and args.sim_alias_at is not None and capture >= args.sim_alias_at \
                         and hasattr(ctrl, "_rotate_map"):
                     ctrl._rotate_map(-1 if args.direction == "ccw" else 1)       # one road behind
@@ -629,6 +637,11 @@ def main():
                         ctrl.on_applied(t_trip, np.zeros(2))
                         events.send(t=now, type="watchdog_zero", at=t_trip)
                 incoming = channel.drain()
+                for t_cmd, command in incoming:
+                    if command["kind"] == "demo_red_confirmed":
+                        accepted = args.south_demo_route and script.confirm_demo_red(t_cmd, command["arg"])
+                        events.send(t=now, type="ack" if accepted else "ignored", cmd=command["kind"],
+                                    frame=command["arg"], command_id=command["command_id"])
                 if script is not None:                          # scripted signs / lights from the map pose
                     if args.south_demo_route and ctrl.policy.demo_stage == "east":
                         script.ensure_demo_red(now)
@@ -639,6 +652,8 @@ def main():
                         incoming.append((now, dict(kind=kind, arg=arg, reason=reason, command_id=None, source="script")))
                 for t_cmd, c in incoming:
                     kind, arg, reason = c["kind"], c["arg"], c["reason"]
+                    if kind == "demo_red_confirmed":
+                        continue  # processed before the map fallback in this frame
                     ack = dict(cmd=kind, reason=reason, command_id=c["command_id"], received=t_cmd,
                                source=c.get("source", "udp"))
                     if kind == "quit":

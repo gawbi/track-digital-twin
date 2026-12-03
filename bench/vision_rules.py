@@ -76,6 +76,7 @@ LINE_CLASSES = ("line", "cross")   # pink stop line, crosswalk
 LINE_MID_RATIO = 0.5               # box bottom at or below this fraction of the frame height
 LINE_NEEDS_RED = True
 RED_MEMORY_S = 4.0                 # red seen this recently counts as "red now"
+RED_STOP_DELAY_S, RED_HOLD_S = 4.0, 1.0
 LINE_COOLDOWN_S = 10.0             # after a red-light stop is released, the same line is ignored
 
 TIMED_SIGNS = ("stop", "slow", "horn")
@@ -164,7 +165,7 @@ class Rules:
         return False
 
     # ---- per detector frame ----------------------------------------------------------
-    def update(self, t, dets, frame=None, signal_eligible=None):
+    def update(self, t, dets, frame=None, signal_eligible=None, demo_signal=False):
         if t < self.blind_until:
             # The traffic-light timer can overlap the first sightings of the
             # upcoming merge. Frame-bound arrows are independently map-checked.
@@ -221,9 +222,13 @@ class Rules:
             self.stop_wait_until = -math.inf
             self.line_free_at = t + LINE_COOLDOWN_S
             self._fire("traffic_light", t)
-            self.timers.append((t + 4.0, {"cmd": "stop", "reason": "red_light"}))
-            self.timers.append((t + 5.0, {"cmd": "resume", "reason": "red_light"}))
-            self._note(t, "red + cross: stop at +4.0s, resume at +5.0s")
+            if demo_signal:
+                out.append(dict(cmd="demo_red_confirmed", frame=frame))
+                self._note(t, "red + cross confirmed for the central demo stop")
+            else:
+                self.timers.append((t + RED_STOP_DELAY_S, {"cmd": "stop", "reason": "red_light"}))
+                self.timers.append((t + RED_STOP_DELAY_S + RED_HOLD_S, {"cmd": "resume", "reason": "red_light"}))
+                self._note(t, "red + cross: stop at +4.0s, resume at +5.0s")
 
         return out + self.tick(t)
 

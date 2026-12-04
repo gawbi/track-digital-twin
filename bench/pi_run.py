@@ -558,8 +558,10 @@ def main():
     speed_scale = 1.0
     last_est = last_sxy = last_obs_age = last_capture = None
     if args.vision:
-        from .vision_rules import SignalMap
-        signal_map = SignalMap((rig.track if rig is not None else track).data)
+        from .vision_rules import SignalMap, at_demo_horn_point
+        track_data = (rig.track if rig is not None else track).data
+        signal_map = SignalMap(track_data)
+        east_x = track_data["junctions"]["east"]["xy"][0]
     script = None
     script_spec = "red:S:1" if args.south_demo_route else args.script
     if script_spec is not None:
@@ -623,7 +625,13 @@ def main():
                     eligible = signal_map.eligible(last_est, last_sxy, age)
                     demo_signal = args.south_demo_route and (
                         ctrl.policy.demo_stage == "center" or ctrl.visit == ("center", "S"))
-                    if vision.offer(upright, capture, count, eligible, demo_signal):
+                    demo_horn = None
+                    if args.south_demo_route:
+                        decision = ctrl.decision
+                        demo_horn = (ctrl.policy.demo_stage == "outer" and decision is not None
+                                     and (decision.junction, decision.came_from, decision.move) == ("east", "W", "left")
+                                     and not ctrl.intr.held and at_demo_horn_point(last_est, last_sxy, age, east_x))
+                    if vision.offer(upright, capture, count, eligible, demo_signal, demo_horn):
                         if hasattr(ctrl, "remember_arrow_frame"):
                             ctrl.remember_arrow_frame(count, capture, last_est, last_sxy)
                         if eligible and demo_signal:

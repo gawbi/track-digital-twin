@@ -66,6 +66,17 @@ class SignalMap:
         return False
 
 CONFIRM_FRAMES = 2
+
+
+def at_demo_horn_point(pose, sxy, age, east_x):
+    """Northbound east road. Prior field horn ON positions were y=39 and 41 cm."""
+    if pose is None or sxy is None or age is None:
+        return False
+    x, y, yaw = pose
+    return (abs(x - east_x) <= 10 and 40 <= y <= 56
+            and math.cos(yaw) >= math.cos(math.radians(35))
+            and 0 <= sxy <= 2 and 0 <= age <= 0.5)
+
 SIGN_DELAY_S = 2.0          # seen -> action starts
 ACTION_S = 3.0              # action length
 HORN_ACTION_S = 1.0     
@@ -165,7 +176,13 @@ class Rules:
         return False
 
     # ---- per detector frame ----------------------------------------------------------
-    def update(self, t, dets, frame=None, signal_eligible=None, demo_signal=False):
+    def update(self, t, dets, frame=None, signal_eligible=None, demo_signal=False, demo_horn=None):
+        # None uses the ordinary sign rule. In course mode the map cue owns the horn.
+        if demo_horn and "horn" not in self.fired_at:
+            self._fire("horn", t)
+            on, off = _on_off("horn")
+            self.timers.extend([(t, dict(on, source="demo_east_merge")),
+                                (t + HORN_ACTION_S, dict(off, source="demo_east_merge"))])
         if t < self.blind_until:
             # The traffic-light timer can overlap the first sightings of the
             # upcoming merge. Frame-bound arrows are independently map-checked.
@@ -189,7 +206,7 @@ class Rules:
         seen = {n for n in names if self.streak[n] >= CONFIRM_FRAMES}
 
         for n in TIMED_SIGNS:
-            if n == "horn" and "dashline" not in names:
+            if n == "horn" and (demo_horn is not None or "dashline" not in names):
                 continue
             trigger = "_stop_dash" if n == "stop" else n
             if trigger in seen and self._ready(n, t):

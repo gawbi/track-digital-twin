@@ -1,0 +1,29 @@
+{
+  "settings": {
+    "vision": true,
+    "horn_pin": 12,
+    "stop_on_return": true,
+    "west_early_pivot": true,
+    "controller": "hyb2m-direct-v2",
+    "direction": "ccw",
+    "cnn_mixer": "direct"
+  },
+  "result": {
+    "frames": 206,
+    "frames_saved": 69,
+    "frames_dropped": 0,
+    "stop_reason": "ctrl_c",
+    "decisions": [
+      {
+        "t": 2.346414730584091,
+        "junction": "east",
+        "came_from": "S",
+        "exit_arm": "N",
+        "move": "straight",
+        "source": "default"
+      }
+    ]
+  },
+  "has_manifest": true,
+  "has_summary": true
+}

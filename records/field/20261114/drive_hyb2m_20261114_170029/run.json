@@ -1,0 +1,26 @@
+{
+  "settings": {
+    "vision": true,
+    "controller": "hyb2m",
+    "direction": "cw",
+    "cnn_mixer": "team"
+  },
+  "result": {
+    "frames": 2326,
+    "frames_saved": 776,
+    "frames_dropped": 0,
+    "stop_reason": "ctrl_c",
+    "decisions": [
+      {
+        "t": 56.80267803645601,
+        "junction": "east",
+        "came_from": "N",
+        "exit_arm": "W",
+        "move": "right",
+        "source": "command"
+      }
+    ]
+  },
+  "has_manifest": true,
+  "has_summary": true
+}

@@ -1,0 +1,396 @@
+[
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_134019",
+    "stop": "ctrl_c",
+    "logged_corners": 3,
+    "frames": 2960,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_134410",
+    "stop": "ssh_hangup",
+    "logged_corners": 7,
+    "frames": 5077,
+    "raw_reverse": [
+      {
+        "start": 168.370192804,
+        "end": 168.63660880399993,
+        "frames": 9,
+        "location": [
+          83.6,
+          67.1
+        ],
+        "lap": "ccw",
+        "first_pwm": [
+          0.41635971147032097,
+          0.4135346977093665
+        ]
+      },
+      {
+        "start": 169.16945980399987,
+        "end": 169.20276080400004,
+        "frames": 2,
+        "location": [
+          82.2,
+          72.2
+        ],
+        "lap": "ccw",
+        "first_pwm": [
+          0.43373392937967686,
+          0.4290835011165389
+        ]
+      }
+    ],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_134947",
+    "stop": "ctrl_c",
+    "logged_corners": 4,
+    "frames": 3294,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_141856",
+    "stop": "ctrl_c",
+    "logged_corners": 0,
+    "frames": 223,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_142406",
+    "stop": "returned_to_start",
+    "logged_corners": 3,
+    "frames": 3154,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_143106",
+    "stop": "ctrl_c",
+    "logged_corners": 0,
+    "frames": 516,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_143150",
+    "stop": "ctrl_c",
+    "logged_corners": 0,
+    "frames": 478,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_143400",
+    "stop": "ctrl_c",
+    "logged_corners": 1,
+    "frames": 1008,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_143526",
+    "stop": "returned_to_start",
+    "logged_corners": 3,
+    "frames": 3371,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_143959",
+    "stop": "ctrl_c",
+    "logged_corners": 3,
+    "frames": 2514,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_144400",
+    "stop": "ctrl_c",
+    "logged_corners": 0,
+    "frames": 1656,
+    "raw_reverse": [
+      {
+        "start": 49.848890669999946,
+        "end": 51.08117966999998,
+        "frames": 26,
+        "location": [
+          71.1,
+          81.1
+        ],
+        "lap": "cw",
+        "first_pwm": [
+          0.3243626626026678,
+          0.40497464341997635
+        ]
+      },
+      {
+        "start": 51.980418669999835,
+        "end": 53.84550766999973,
+        "frames": 57,
+        "location": [
+          82.8,
+          81.7
+        ],
+        "lap": "cw",
+        "first_pwm": [
+          0.402326600662276,
+          0.40692935455699286
+        ]
+      }
+    ],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_144523",
+    "stop": "returned_to_start",
+    "logged_corners": 3,
+    "frames": 3156,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_171737",
+    "stop": "ctrl_c",
+    "logged_corners": 0,
+    "frames": 25,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_172428",
+    "stop": "ctrl_c",
+    "logged_corners": 0,
+    "frames": 1904,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_184017",
+    "stop": "ctrl_c",
+    "logged_corners": 0,
+    "frames": 206,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_184132",
+    "stop": "returned_to_start",
+    "logged_corners": 4,
+    "frames": 2471,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_190415",
+    "stop": "ctrl_c",
+    "logged_corners": 1,
+    "frames": 554,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_190848",
+    "stop": "ctrl_c",
+    "logged_corners": 2,
+    "frames": 2229,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261201_193030",
+    "stop": "ctrl_c",
+    "logged_corners": 2,
+    "frames": 2298,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261202_210305",
+    "stop": "ctrl_c",
+    "logged_corners": 1,
+    "frames": 618,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261202_210354",
+    "stop": "ctrl_c",
+    "logged_corners": 1,
+    "frames": 643,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261202_210750",
+    "stop": "ctrl_c",
+    "logged_corners": 2,
+    "frames": 2162,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261202_213527",
+    "stop": "ctrl_c",
+    "logged_corners": 1,
+    "frames": 591,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261202_213619",
+    "stop": "ctrl_c",
+    "logged_corners": 2,
+    "frames": 2130,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261202_213956",
+    "stop": "returned_to_start",
+    "logged_corners": 4,
+    "frames": 3400,
+    "raw_reverse": [
+      {
+        "start": 22.436630773999696,
+        "end": 25.03450377399986,
+        "frames": 79,
+        "location": [
+          86.0,
+          55.8
+        ],
+        "lap": "ccw",
+        "first_pwm": [
+          0.6513238645442007,
+          0.3
+        ]
+      }
+    ],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261202_220020",
+    "stop": "ctrl_c",
+    "logged_corners": 1,
+    "frames": 1619,
+    "raw_reverse": [
+      {
+        "start": 23.90130929499992,
+        "end": 24.30095929500021,
+        "frames": 13,
+        "location": [
+          -57.4,
+          -87.5
+        ],
+        "lap": "cw",
+        "first_pwm": [
+          0.43040020110389104,
+          0.45169636128166807
+        ]
+      },
+      {
+        "start": 24.600686294999832,
+        "end": 24.667300295000132,
+        "frames": 3,
+        "location": [
+          -59.6,
+          -85.0
+        ],
+        "lap": "cw",
+        "first_pwm": [
+          0.40298925984216355,
+          0.40375796448873863
+        ]
+      },
+      {
+        "start": 29.796040294999784,
+        "end": 30.8617532950002,
+        "frames": 33,
+        "location": [
+          -86.3,
+          -77.5
+        ],
+        "lap": "cw",
+        "first_pwm": [
+          0.4364355524767367,
+          0.4425977555524382
+        ]
+      }
+    ],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261202_220143",
+    "stop": "ctrl_c",
+    "logged_corners": 1,
+    "frames": 605,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261202_220300",
+    "stop": "ctrl_c",
+    "logged_corners": 1,
+    "frames": 513,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261202_220358",
+    "stop": "ctrl_c",
+    "logged_corners": 1,
+    "frames": 511,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261203_132801",
+    "stop": "board_button",
+    "logged_corners": 1,
+    "frames": 1203,
+    "raw_reverse": [],
+    "corrected": []
+  },
+  {
+    "run": "drive_hyb2m-direct-v2_20261203_133916",
+    "stop": "board_button",
+    "logged_corners": 1,
+    "frames": 2004,
+    "raw_reverse": [
+      {
+        "start": 59.77155714000003,
+        "end": 61.43679013999997,
+        "frames": 48,
+        "location": [
+          80.6,
+          73.2
+        ],
+        "lap": "ccw",
+        "first_pwm": [
+          0.3788302782854408,
+          0.32327086173683706
+        ]
+      }
+    ],
+    "corrected": [
+      {
+        "start": 59.971388140000045,
+        "end": 61.40348514000004,
+        "frames": 44,
+        "location": [
+          80.0,
+          74.3
+        ],
+        "lap": "ccw",
+        "first_pwm": [
+          0.3,
+          0.66
+        ]
+      }
+    ]
+  }
+]

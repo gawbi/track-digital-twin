@@ -1,0 +1,18 @@
+{
+  "settings": {
+    "vision": true,
+    "horn_pin": 12,
+    "controller": "hyb2m",
+    "direction": "cw",
+    "cnn_mixer": "team"
+  },
+  "result": {
+    "frames": 322,
+    "frames_saved": 108,
+    "frames_dropped": 0,
+    "stop_reason": "ctrl_c",
+    "decisions": []
+  },
+  "has_manifest": true,
+  "has_summary": true
+}

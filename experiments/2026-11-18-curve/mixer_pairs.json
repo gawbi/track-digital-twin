@@ -1,0 +1,298 @@
+[
+  {
+    "condition": "mild_combined_bright_sluggish",
+    "direction": "ccw",
+    "seed": 613,
+    "pair": [
+      {
+        "arm": "a5b_v4",
+        "old_min_cm": -2.792665339084401,
+        "frame_min_cm": -2.792665339084408,
+        "outside_s": 5.164000000000757,
+        "outcome": "lap_complete",
+        "lap": true,
+        "sim_s": 103.1213333333365,
+        "corners": [
+          {
+            "name": "EN",
+            "proper": true,
+            "min_cm": 1.5831522523767738,
+            "negative_frames": 0
+          },
+          {
+            "name": "WN",
+            "proper": true,
+            "min_cm": 1.1124548827618241,
+            "negative_frames": 0
+          },
+          {
+            "name": "WS",
+            "proper": true,
+            "min_cm": 0.421199770571441,
+            "negative_frames": 0
+          },
+          {
+            "name": "ES",
+            "proper": true,
+            "min_cm": -2.792665339084408,
+            "negative_frames": 144
+          }
+        ]
+      },
+      {
+        "arm": "a5b_dither",
+        "old_min_cm": -12.03496736410176,
+        "frame_min_cm": -11.939399292019104,
+        "outside_s": 4.304000000000634,
+        "outcome": "severe_departure",
+        "lap": false,
+        "sim_s": 72.23333333333532,
+        "corners": [
+          {
+            "name": "EN",
+            "proper": true,
+            "min_cm": 1.578838186152904,
+            "negative_frames": 0
+          },
+          {
+            "name": "WN",
+            "proper": true,
+            "min_cm": 1.1623708780899058,
+            "negative_frames": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "condition": "mild_combined_bright_sluggish",
+    "direction": "cw",
+    "seed": 613,
+    "pair": [
+      {
+        "arm": "a5b_v4",
+        "old_min_cm": 1.440551415549308,
+        "frame_min_cm": 1.440551415549308,
+        "outside_s": 0.0,
+        "outcome": "lap_complete",
+        "lap": true,
+        "sim_s": 100.7813333333364,
+        "corners": [
+          {
+            "name": "ES",
+            "proper": true,
+            "min_cm": 1.6090939349030258,
+            "negative_frames": 0
+          },
+          {
+            "name": "WS",
+            "proper": true,
+            "min_cm": 2.509064259478933,
+            "negative_frames": 0
+          },
+          {
+            "name": "WN",
+            "proper": true,
+            "min_cm": 2.1557055938030203,
+            "negative_frames": 0
+          },
+          {
+            "name": "EN",
+            "proper": true,
+            "min_cm": 2.120160383738231,
+            "negative_frames": 0
+          }
+        ]
+      },
+      {
+        "arm": "a5b_dither",
+        "old_min_cm": 1.4431317489807185,
+        "frame_min_cm": 1.4431317489807185,
+        "outside_s": 0.0,
+        "outcome": "lap_complete",
+        "lap": true,
+        "sim_s": 101.04933333333642,
+        "corners": [
+          {
+            "name": "ES",
+            "proper": true,
+            "min_cm": 1.6090939349030258,
+            "negative_frames": 0
+          },
+          {
+            "name": "WS",
+            "proper": true,
+            "min_cm": 2.3575281777173274,
+            "negative_frames": 0
+          },
+          {
+            "name": "WN",
+            "proper": true,
+            "min_cm": 2.2463437430242585,
+            "negative_frames": 0
+          },
+          {
+            "name": "EN",
+            "proper": true,
+            "min_cm": 2.2089354362810525,
+            "negative_frames": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "condition": "normal_field_estimate",
+    "direction": "ccw",
+    "seed": 613,
+    "pair": [
+      {
+        "arm": "a5b_v4",
+        "old_min_cm": 1.569637528387318,
+        "frame_min_cm": 1.5696566737645412,
+        "outside_s": 0.0,
+        "outcome": "lap_complete",
+        "lap": true,
+        "sim_s": 93.38133333333613,
+        "corners": [
+          {
+            "name": "EN",
+            "proper": true,
+            "min_cm": 1.9110729677451133,
+            "negative_frames": 0
+          },
+          {
+            "name": "WN",
+            "proper": true,
+            "min_cm": 1.5696566737645412,
+            "negative_frames": 0
+          },
+          {
+            "name": "WS",
+            "proper": true,
+            "min_cm": 1.8895490875398906,
+            "negative_frames": 0
+          },
+          {
+            "name": "ES",
+            "proper": true,
+            "min_cm": 2.096494066575275,
+            "negative_frames": 0
+          }
+        ]
+      },
+      {
+        "arm": "a5b_dither",
+        "old_min_cm": 1.7071094478574622,
+        "frame_min_cm": 1.707109447857448,
+        "outside_s": 0.0,
+        "outcome": "lap_complete",
+        "lap": true,
+        "sim_s": 93.50933333333613,
+        "corners": [
+          {
+            "name": "EN",
+            "proper": true,
+            "min_cm": 1.7525615913249482,
+            "negative_frames": 0
+          },
+          {
+            "name": "WN",
+            "proper": true,
+            "min_cm": 1.707109447857448,
+            "negative_frames": 0
+          },
+          {
+            "name": "WS",
+            "proper": true,
+            "min_cm": 1.982318524452424,
+            "negative_frames": 0
+          },
+          {
+            "name": "ES",
+            "proper": true,
+            "min_cm": 1.9623272655837098,
+            "negative_frames": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "condition": "normal_field_estimate",
+    "direction": "cw",
+    "seed": 613,
+    "pair": [
+      {
+        "arm": "a5b_v4",
+        "old_min_cm": 2.022465936845478,
+        "frame_min_cm": 2.022492118910918,
+        "outside_s": 0.0,
+        "outcome": "lap_complete",
+        "lap": true,
+        "sim_s": 91.70933333333606,
+        "corners": [
+          {
+            "name": "ES",
+            "proper": true,
+            "min_cm": 2.022492118910918,
+            "negative_frames": 0
+          },
+          {
+            "name": "WS",
+            "proper": true,
+            "min_cm": 2.498396414777531,
+            "negative_frames": 0
+          },
+          {
+            "name": "WN",
+            "proper": true,
+            "min_cm": 2.4553131152155743,
+            "negative_frames": 0
+          },
+          {
+            "name": "EN",
+            "proper": true,
+            "min_cm": 2.1055314481242675,
+            "negative_frames": 0
+          }
+        ]
+      },
+      {
+        "arm": "a5b_dither",
+        "old_min_cm": 2.0428536050893484,
+        "frame_min_cm": 2.042888727320019,
+        "outside_s": 0.0,
+        "outcome": "lap_complete",
+        "lap": true,
+        "sim_s": 91.85333333333607,
+        "corners": [
+          {
+            "name": "ES",
+            "proper": true,
+            "min_cm": 2.042888727320019,
+            "negative_frames": 0
+          },
+          {
+            "name": "WS",
+            "proper": true,
+            "min_cm": 2.536663378051088,
+            "negative_frames": 0
+          },
+          {
+            "name": "WN",
+            "proper": true,
+            "min_cm": 2.411894978121097,
+            "negative_frames": 0
+          },
+          {
+            "name": "EN",
+            "proper": true,
+            "min_cm": 2.1971083614693185,
+            "negative_frames": 0
+          }
+        ]
+      }
+    ]
+  }
+]

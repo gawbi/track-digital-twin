@@ -14,6 +14,55 @@
 가상에서 10/10이던 모델이 실차에서 0이 된 것이 출발점입니다. 아래는 그 간극(gap)을 하나씩 찾아 측정하고
 고친 기록입니다.
 
+## 저장소 구성
+
+같은 팀 프로젝트의 두 갈래를 한 저장소에 담았습니다. 루트는 Isaac Sim에서 차선 CNN을 학습하는 부분이고,
+`automobile/`은 그 CNN을 이어받아 지도·교차로·표지 판단을 붙이고 12월 4일 실차 시연까지 간 원철님 저장소입니다.
+
+```
+track-digital-twin/
+├── dtwin/ run_sim.py train_policy.py …   Isaac Sim 디지털 트윈, 차선 CNN 학습·평가, 실차 CNN 실행기 (gawbi)
+├── docs/ configs/ tests/ tools/          위 부분의 문서·설정·테스트·도구
+└── automobile/                           원철님(Edwin29) AutoMobile 저장소 사본
+    ├── vehicle/       최종 Pi 주행 프로그램: CNN + 지도 위치추정 + 교차로 회전 + 표지 인식
+    ├── lab/           bench 시뮬레이터, 지도 정합 주행기, DAgger 미세조정, 초기 실험
+    ├── experiments/   실차 적용 실험 (코너·삼거리·표지·경적)
+    ├── hardware/      모터 드라이버, 직진·회전 시험, 카메라 보정
+    └── records/       실차 주행·무구동 116세션 기록
+```
+
+```mermaid
+flowchart LR
+    subgraph ROOT["루트: Isaac Sim (gawbi)"]
+        S["디지털 트윈<br/>교사 주행 + 무작위화"] --> L["차선 CNN<br/>A5b · A6c"]
+    end
+    subgraph AM["automobile/ (원철님)"]
+        B["lab/bench 시뮬레이터<br/>실차 기반 카메라·차량 교란"] --> D["DAgger 미세조정<br/>direct_v2"]
+        D --> V["vehicle/ 실차 주행기<br/>CNN + 지도 + 교차로 + 표지"]
+        V --> REC["records/<br/>실차 기록"]
+    end
+    L -->|"A5b 가중치에서 출발"| D
+    B -->|"교란 범위 → camera_fx, --disturb"| S
+    L -.->|"tools/bench_gate.py 채점"| B
+```
+
+1. 루트에서 Isaac Sim 합성 데이터만으로 A5b를 학습했습니다.
+2. 원철님 bench에서 A5b를 출발점으로 DAgger 미세조정해 direct_v2를 만들고, 지도 위치추정·교차로·표지 판단과
+   묶어 실차에 올렸습니다. 최종 실행 코드는 `automobile/vehicle/`, 주행 기록은 `automobile/records/`에 있습니다.
+3. bench의 실차 기반 카메라·차량 교란 범위는 다시 Isaac Sim 학습 무작위화([dtwin/camera_fx.py](dtwin/camera_fx.py),
+   `--disturb`)에 들어갔습니다.
+
+`automobile/`은 [Edwin29/AutoMobile](https://github.com/Edwin29/AutoMobile) main(`d21e4f8`, 2026-12-11)을
+커밋 이력째 옮겼고 내용은 고치지 않았습니다. 원 커밋은 해시와 작성자가 그대로 남아 있어 `git log d21e4f8`로 볼 수
+있습니다. 원 저장소가 갱신되면 다음 명령으로 받습니다.
+
+```bash
+git fetch https://github.com/Edwin29/AutoMobile.git main
+git merge -X subtree=automobile/ FETCH_HEAD
+```
+
+아래 내용은 루트(Isaac Sim) 부분입니다. 원철님 쪽 설명은 [automobile/README.md](automobile/README.md)부터 읽습니다.
+
 ## 파이프라인
 
 ```mermaid
@@ -130,12 +179,19 @@ wget https://github.com/gawbi/track-digital-twin/releases/download/models-2026-1
 | [미션 제어](docs/autonomy.md) | 검출·추적·거리 추정·교차로 제어 |
 | [트랙 도면](docs/track.md) | 치수와 출처, 좌표계, 대상 차량 |
 | [시작 프롬프트](START_HERE_PROMPT.md) · [인계 프롬프트](RTX_HANDOFF_PROMPT.md) | 새 RTX 노트북에서 코딩 에이전트로 clone부터 이어서 진행 |
-| [관문 2: 원철님 시뮬레이터 평가](tools/bench_gate.py) | 우리 모델을 원철님 시뮬레이터 98조건에서 단독·하이브리드로 채점 |
+| [관문 2: 원철님 시뮬레이터 평가](tools/bench_gate.py) | 우리 모델을 원철님 시뮬레이터(`automobile/lab`) 98조건에서 단독·하이브리드로 채점 |
 | [실차 시험 프롬프트](PI_TEST_PROMPT.md) | 다른 코딩 에이전트가 Pi에서 C5b·A5b·C를 같은 조건으로 실차 비교하고 결과를 정리 |
 | [차량·카메라 설정](configs/rtx.json) | 실측값·추정값 출처, 무작위화 범위 |
+| [원철님 저장소 개요](automobile/README.md) | 최종 실차 구조, 디렉터리 구성, 검증 자료 읽는 법 |
+| [실차 주행기 실행](automobile/vehicle/README.md) | 일반판·시연판 실행, 데스크탑 검사 |
+| [연구 이력](automobile/lab/docs/RESEARCH_HISTORY.md) · [증거와 한계](automobile/lab/docs/EVIDENCE_AND_LIMITS.md) | 원철님 쪽 개발 과정과 결과 해석 기준 |
 
 ## 공개 범위
 
-원본 녹음, 사람이 나온 사진, 실제 주행 영상·사진, 교재 코드, 학습 데이터는 이 공개 저장소에 넣지 않습니다.
+루트 부분에는 원본 녹음, 사람이 나온 사진, 실제 주행 영상·사진, 교재 코드, 학습 데이터를 넣지 않습니다.
 실차용 학습 모델(ONNX)은 저장소 안이 아니라 Release로 공개합니다. 최신은 [`models-2026-11-15`](https://github.com/gawbi/track-digital-twin/releases/tag/models-2026-11-15)(A6c, A5b)이고, 이전 A/B/C·C5b는 [`models-2026-11-01`](https://github.com/gawbi/track-digital-twin/releases/tag/models-2026-11-01)에 있습니다.
 README의 장면 이미지는 모두 Isaac Sim 합성 이미지이고, 그래프는 평가 로그의 요약 수치입니다(`tools/make_sim2real_figures.py`).
+
+`automobile/`은 원철님이 공개한 저장소를 그대로 옮긴 것이므로 공개 범위도 원 저장소의 결정을 따릅니다.
+실차 주행 기록과 학습한 모델·체크포인트가 들어 있습니다. 원 저장소와 마찬가지로 일괄 라이선스는 없으며,
+팀원 코드와 외부 모델의 이용 조건은 각 원출처를 따릅니다.

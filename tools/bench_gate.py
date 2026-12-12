@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate 2: score lane policies in 원철's bench (Edwin29/AutoMobile, branch drive-v4-bench).
+"""Gate 2: score lane policies in 원철's bench (automobile/lab in this repo, from Edwin29/AutoMobile).
 
 Runs the bench's own CNN suites — I_hybrid (17 conditions x 2 directions) and J_xcheck
 (field-log camera, 4 seeds x 16) — for every --model, alone and optionally inside the hyb2
@@ -7,10 +7,10 @@ hybrid (A5b's seat swapped for the model). The bench checkout is not modified: m
 registered only inside this script's child processes. Same scoring and CNN speed (1.0) as
 the bench reports, so the numbers compare with 원철's tables.
 
-    python tools/bench_gate.py --bench ../AutoMobile-bench --model A5b=models/lane-v5b \
-        --model A6=models/lane-a6 --model W=../AutoMobile-bench/cnn_finetune/models/direct_v2@direct \
+    python tools/bench_gate.py --bench automobile/lab --model A5b=models/lane-v5b \
+        --model A6=models/lane-a6 --model W=automobile/lab/cnn_finetune/models/direct_v2@direct \
         --hybrid --workers 8 --out outputs/bench_gate/a6
-    python tools/bench_gate.py --bench ../AutoMobile-bench --out outputs/bench_gate/a6 --report
+    python tools/bench_gate.py --bench automobile/lab --out outputs/bench_gate/a6 --report
 
 NAME=FOLDER[@MIXER]: MIXER is the hybrid's CNN-to-wheel conversion (BENCH_CNN_MIXER), default "v4"
 (원철's baseline arm for A5b). "direct" models output [duty, curvature] (원철's cnn_finetune) and run
@@ -130,7 +130,7 @@ def report(bench, out, models, hybrid):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--bench", type=Path, required=True, help="AutoMobile checkout on branch drive-v4-bench")
+    p.add_argument("--bench", type=Path, required=True, help="AutoMobile bench root (automobile/lab)")
     p.add_argument("--model", action="append", default=[], help="NAME=folder with policy.onnx + policy.json")
     p.add_argument("--hybrid", action="store_true", help="also run each model inside hyb2")
     p.add_argument("--workers", type=int, default=8)

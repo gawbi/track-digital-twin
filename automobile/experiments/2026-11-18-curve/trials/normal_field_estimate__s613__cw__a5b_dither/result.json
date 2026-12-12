@@ -1,0 +1,186 @@
+{
+  "outcome": "lap_complete",
+  "verified_lap": true,
+  "progress_cm": 654.7883639640568,
+  "lap_cm": 655.088363964073,
+  "simulated_s": 91.85333333333607,
+  "proper_corners": 4,
+  "corners": [
+    {
+      "corner": "ES",
+      "start_s": 0.02,
+      "end_s": 11.861333333333247,
+      "turn_deg": 88.35612058391078,
+      "proper": true
+    },
+    {
+      "corner": "WS",
+      "start_s": 21.921333333333425,
+      "end_s": 34.577333333333904,
+      "turn_deg": 90.05292213263513,
+      "proper": true
+    },
+    {
+      "corner": "WN",
+      "start_s": 44.621333333334285,
+      "end_s": 57.48933333333477,
+      "turn_deg": 91.18499752454524,
+      "proper": true
+    },
+    {
+      "corner": "EN",
+      "start_s": 67.58933333333515,
+      "end_s": 80.70933333333565,
+      "turn_deg": 92.38268676767296,
+      "proper": true
+    }
+  ],
+  "corner_plan": [
+    [
+      "ES",
+      36.79128478306686
+    ],
+    [
+      "WS",
+      200.55557571115128
+    ],
+    [
+      "WN",
+      364.83278825294514
+    ],
+    [
+      "EN",
+      528.5970791810026
+    ]
+  ],
+  "min_margin_cm": 2.0428536050893484,
+  "outside_s": 0.0,
+  "zero_output_s": 0.06933333333333333,
+  "clean_lap": true,
+  "worst_first_corner_cm": 0.0,
+  "worst_after_first_corner_cm": 0.0,
+  "episodes": [],
+  "unrecovered_episodes": 0,
+  "controller": "hyb2",
+  "controller_source": "CNN A5b + v4 map on demand (v4_65c68a6613a0), map every 3 frames",
+  "direction": "cw",
+  "effects": [
+    "realcam"
+  ],
+  "seed": 613,
+  "timing": {
+    "name": "cnn_pi",
+    "latencies_s": null,
+    "max_latency_s": 0.036,
+    "source": "team CNN measured on the Pi (track-digital-twin README, p50 34-38 ms)",
+    "controller_period_s": 0.2
+  },
+  "vehicle": {
+    "start_duty_left": 0.3,
+    "start_duty_right": 0.3,
+    "max_duty": 1.0,
+    "cm_s_per_duty_left": 16.8,
+    "cm_s_per_duty_right": 16.8,
+    "turn_eff_left": 0.6,
+    "turn_eff_right": 0.6,
+    "drift_rad_s": 0.0,
+    "actuation_delay_s": 0.05,
+    "time_constant_s": 0.1,
+    "track_cm": 13.0,
+    "front_cm": 14.5,
+    "rear_cm": 10.0,
+    "half_width_cm": 8.0,
+    "pivot_slide_cm_per_rad": 0.0
+  },
+  "frames": 2550,
+  "variation": {
+    "name": "fixed",
+    "wander_tau_s": 8.0,
+    "wander_turn_eff": 0.0,
+    "wander_speed_rel": 0.0,
+    "wander_start_duty": 0.0,
+    "wander_max_duty": 0.0,
+    "wander_delay_s": 0.0,
+    "trend_speed_rel_per_min": 0.0,
+    "trend_max_duty_rel_per_min": 0.0,
+    "patches": 0,
+    "patch_speed": [
+      1.0,
+      1.0
+    ],
+    "patch_turn": [
+      1.0,
+      1.0
+    ],
+    "patch_size_cm": [
+      20.0,
+      40.0
+    ],
+    "breakaway_duty": 0.0,
+    "seed": 613
+  },
+  "floor_patches": [],
+  "pose_error_cm": {
+    "mean": 0.830016443506476,
+    "p95": 1.8105496346876768,
+    "max": 2.5240383285402457
+  },
+  "camera": {
+    "profile": "typical",
+    "device": "cuda",
+    "drawn": {
+      "exposure_s": 0.063,
+      "sub_samples": 3,
+      "focus_sigma": 1.023,
+      "haze": 0.013,
+      "target_rel": 0.935,
+      "ae_tau_s": 0.272,
+      "ae_hunt": 0.0,
+      "start_gain": 1.081,
+      "awb_drift": 0.03,
+      "start_magenta": 0.0,
+      "vignette": 0.093,
+      "magenta_corner": 0.13,
+      "sheen_lights": 2,
+      "sheen_amp": 40.452,
+      "sheen_width": 0.15,
+      "sheen_dist": 40.499,
+      "creases": 4,
+      "crease_amp": 22.781,
+      "static_shadows": 0,
+      "shadow_dark": 0.66,
+      "walkers": 0,
+      "own_shadow": 0.936,
+      "read_noise": 2.195,
+      "shot_noise": 0.4,
+      "flare": 0.0,
+      "background": 1
+    }
+  },
+  "wall_s": 61.0115528999595,
+  "extra": {
+    "post_corner_recovery_s": [
+      1.2599999999999856,
+      1.6920000000000606,
+      1.080000000000041,
+      1.4400000000000546
+    ],
+    "unrecovered_at_end": false,
+    "corner_frames": 571,
+    "inner_below_floor_fraction": 0.36252189141856395
+  },
+  "spec": {
+    "condition": "normal_field_estimate",
+    "group": "normal",
+    "vehicle": "field_estimate",
+    "effects": [
+      "realcam"
+    ],
+    "variation": "fixed",
+    "push": "none",
+    "power": "none",
+    "seed": 613,
+    "direction": "cw",
+    "arm": "a5b_dither"
+  }
+}

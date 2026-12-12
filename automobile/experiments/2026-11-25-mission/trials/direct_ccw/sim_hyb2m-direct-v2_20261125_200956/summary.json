@@ -1,0 +1,187 @@
+{
+  "output": "..\\pi_log_analysis_20261125\\direct_ccw\\sim_hyb2m-direct-v2_20261125_200956",
+  "stop_reason": "returned_to_start",
+  "frames": 1328,
+  "mode": "sim",
+  "script": null,
+  "direction_changes": [],
+  "corners": [
+    {
+      "t": 18.720000000000027,
+      "side": "N"
+    },
+    {
+      "t": 42.29333333333386,
+      "side": "W"
+    },
+    {
+      "t": 65.24266666666702,
+      "side": "S"
+    },
+    {
+      "t": 88.81600000000017,
+      "side": "E"
+    }
+  ],
+  "side_fixes": [],
+  "vision": null,
+  "frames_saved": 0,
+  "frames_dropped": 0,
+  "decisions": [
+    {
+      "t": 2.634666666666668,
+      "junction": "east",
+      "came_from": "S",
+      "move": "straight",
+      "exit_arm": "N",
+      "source": "default",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 26.138666666667017,
+      "junction": "north",
+      "came_from": "E",
+      "move": "straight",
+      "exit_arm": "W",
+      "source": "default",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 49.57333333333381,
+      "junction": "west",
+      "came_from": "N",
+      "move": "straight",
+      "exit_arm": "S",
+      "source": "default",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 72.5920000000003,
+      "junction": "south",
+      "came_from": "W",
+      "move": "straight",
+      "exit_arm": "E",
+      "source": "default",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "note": "",
+      "command": null
+    }
+  ],
+  "policy_log": [
+    {
+      "t": 2.634666666666668,
+      "event": "junction_decision",
+      "junction": "east",
+      "came_from": "S",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "move": "straight",
+      "exit_arm": "N",
+      "source": "default",
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 26.138666666667017,
+      "event": "junction_decision",
+      "junction": "north",
+      "came_from": "E",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "move": "straight",
+      "exit_arm": "W",
+      "source": "default",
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 49.57333333333381,
+      "event": "junction_decision",
+      "junction": "west",
+      "came_from": "N",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "move": "straight",
+      "exit_arm": "S",
+      "source": "default",
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 72.5920000000003,
+      "event": "junction_decision",
+      "junction": "south",
+      "came_from": "W",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "move": "straight",
+      "exit_arm": "E",
+      "source": "default",
+      "note": "",
+      "command": null
+    }
+  ],
+  "interrupts": [],
+  "sim": {
+    "outcome": "stopped",
+    "min_margin_cm": 2.1792080813044805,
+    "passages": [
+      {
+        "junction": "east",
+        "came_from": "S",
+        "t": 4.262666666666664,
+        "exit_arm": "N",
+        "t_out": 11.647999999999941
+      },
+      {
+        "junction": "north",
+        "came_from": "E",
+        "t": 27.76666666666709,
+        "exit_arm": "W",
+        "t_out": 35.152000000000584
+      },
+      {
+        "junction": "west",
+        "came_from": "N",
+        "t": 51.188000000000464,
+        "exit_arm": "S",
+        "t_out": 58.58666666666707
+      },
+      {
+        "junction": "south",
+        "came_from": "W",
+        "t": 74.25600000000028,
+        "exit_arm": "E",
+        "t_out": 81.70800000000023
+      }
+    ],
+    "stop_lines": [],
+    "orchestrator": []
+  }
+}

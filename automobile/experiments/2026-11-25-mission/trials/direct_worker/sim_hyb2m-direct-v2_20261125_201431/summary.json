@@ -1,0 +1,57 @@
+{
+  "output": "..\\pi_log_analysis_20261125\\direct_worker\\sim_hyb2m-direct-v2_20261125_201431",
+  "stop_reason": "max_seconds",
+  "frames": 73,
+  "mode": "sim",
+  "script": null,
+  "direction_changes": [],
+  "corners": [],
+  "side_fixes": [],
+  "vision": {
+    "model": "none",
+    "frames_offered": 8
+  },
+  "frames_saved": 0,
+  "frames_dropped": 0,
+  "decisions": [
+    {
+      "t": 2.5653333333333346,
+      "junction": "east",
+      "came_from": "S",
+      "move": "straight",
+      "exit_arm": "N",
+      "source": "default",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "note": "",
+      "command": null
+    }
+  ],
+  "policy_log": [
+    {
+      "t": 2.5653333333333346,
+      "event": "junction_decision",
+      "junction": "east",
+      "came_from": "S",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "move": "straight",
+      "exit_arm": "N",
+      "source": "default",
+      "note": "",
+      "command": null
+    }
+  ],
+  "interrupts": [],
+  "sim": {
+    "outcome": "stopped",
+    "min_margin_cm": 4.696412480725511,
+    "passages": [],
+    "stop_lines": [],
+    "orchestrator": []
+  }
+}

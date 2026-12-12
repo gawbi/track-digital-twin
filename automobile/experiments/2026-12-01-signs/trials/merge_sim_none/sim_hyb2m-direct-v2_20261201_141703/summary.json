@@ -1,0 +1,103 @@
+{
+  "output": "..\\pi_log_analysis_20261201\\merge_sim_none\\sim_hyb2m-direct-v2_20261201_141703",
+  "stop_reason": "junctions_done",
+  "frames": 497,
+  "mode": "sim",
+  "script": null,
+  "direction_changes": [],
+  "corners": [],
+  "side_fixes": [],
+  "vision": {
+    "model": "signs",
+    "frames_offered": 125
+  },
+  "frames_saved": 0,
+  "frames_dropped": 0,
+  "decisions": [
+    {
+      "t": 2.2186666666666683,
+      "junction": "center",
+      "came_from": "S",
+      "move": "right",
+      "exit_arm": "E",
+      "source": "rule",
+      "options": [
+        "straight",
+        "left",
+        "right"
+      ],
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 18.30400000000001,
+      "junction": "east",
+      "came_from": "W",
+      "move": "left",
+      "exit_arm": "N",
+      "source": "default",
+      "options": [
+        "left",
+        "right"
+      ],
+      "note": "",
+      "command": null
+    }
+  ],
+  "policy_log": [
+    {
+      "t": 2.2186666666666683,
+      "event": "junction_decision",
+      "junction": "center",
+      "came_from": "S",
+      "options": [
+        "straight",
+        "left",
+        "right"
+      ],
+      "move": "right",
+      "exit_arm": "E",
+      "source": "rule",
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 18.30400000000001,
+      "event": "junction_decision",
+      "junction": "east",
+      "came_from": "W",
+      "options": [
+        "left",
+        "right"
+      ],
+      "move": "left",
+      "exit_arm": "N",
+      "source": "default",
+      "note": "",
+      "command": null
+    }
+  ],
+  "interrupts": [],
+  "sim": {
+    "outcome": "stopped",
+    "min_margin_cm": 0.9615556759073769,
+    "passages": [
+      {
+        "junction": "center",
+        "came_from": "S",
+        "t": 3.9026666666666663,
+        "exit_arm": "E",
+        "t_out": 14.662666666666585
+      },
+      {
+        "junction": "east",
+        "came_from": "W",
+        "t": 19.690666666666736,
+        "exit_arm": "N",
+        "t_out": 30.748000000000552
+      }
+    ],
+    "stop_lines": [],
+    "orchestrator": []
+  }
+}

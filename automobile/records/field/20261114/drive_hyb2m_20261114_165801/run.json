@@ -1,0 +1,34 @@
+{
+  "settings": {
+    "vision": false,
+    "controller": "hyb2m",
+    "direction": "cw",
+    "cnn_mixer": "team"
+  },
+  "result": {
+    "frames": 2661,
+    "frames_saved": 887,
+    "frames_dropped": 0,
+    "stop_reason": "ctrl_c",
+    "decisions": [
+      {
+        "t": 10.90376810870127,
+        "junction": "east",
+        "came_from": "N",
+        "exit_arm": "S",
+        "move": "straight",
+        "source": "default"
+      },
+      {
+        "t": 67.15538493711796,
+        "junction": "east",
+        "came_from": "N",
+        "exit_arm": "S",
+        "move": "straight",
+        "source": "default"
+      }
+    ]
+  },
+  "has_manifest": true,
+  "has_summary": true
+}

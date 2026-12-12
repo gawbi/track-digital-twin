@@ -1,0 +1,20 @@
+{
+  "settings": {
+    "vision": true,
+    "horn_pin": 12,
+    "stop_on_return": true,
+    "west_early_pivot": true,
+    "controller": "hyb2m-direct-v2",
+    "direction": "ccw",
+    "cnn_mixer": "direct"
+  },
+  "result": {
+    "frames": 1904,
+    "frames_saved": 635,
+    "frames_dropped": 0,
+    "stop_reason": "ctrl_c",
+    "decisions": []
+  },
+  "has_manifest": true,
+  "has_summary": true
+}

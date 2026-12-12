@@ -1,0 +1,33 @@
+{
+  "scenario": "start",
+  "variant": "before",
+  "cam_scale": 1.05,
+  "cam_offset": 1.5,
+  "outcome": "lap_complete",
+  "sim_s": 103.93333333333334,
+  "progress_cm": 646.0140586101134,
+  "route_cm": 646.0140586101134,
+  "min_margin_cm": -5.1622136256738145,
+  "frames_margin_below_0": 549,
+  "frames_margin_below_minus3": 342,
+  "reasons": {
+    "road_lost_hold": 2,
+    "drive": 1557
+  },
+  "wall_s": 449.17669860000024,
+  "corner_min_margin_cm": [
+    -3.82,
+    -2.56,
+    -3.23,
+    -4.53,
+    -2.21
+  ],
+  "plant": {
+    "deadband": 0.28,
+    "gain": 16.8,
+    "track": 13.0,
+    "yaw_eff": 0.6,
+    "left_bias": 0.0
+  },
+  "video": "camerr_before.mp4"
+}

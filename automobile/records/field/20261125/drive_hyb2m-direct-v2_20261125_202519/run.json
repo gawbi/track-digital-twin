@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "vision": true,
+    "horn_pin": 12,
+    "stop_on_return": true,
+    "controller": "hyb2m-direct-v2",
+    "direction": "ccw",
+    "cnn_mixer": "direct"
+  },
+  "result": {
+    "decisions": []
+  },
+  "has_manifest": true,
+  "has_summary": false
+}

@@ -1,0 +1,1950 @@
+{
+  "drive_hyb2m-direct-v2_20261201_142406": {
+    "original": [
+      {
+        "t": 2.22,
+        "visit": [
+          "east",
+          "S"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 22.44,
+        "visit": [
+          "north",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "command"
+        ],
+        "sign_mode": [
+          "straight",
+          "command"
+        ],
+        "votes": {
+          "straight": 14
+        },
+        "result": "accepted",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 44.65,
+        "visit": [
+          "west",
+          "N"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 63.6,
+        "visit": [
+          "south",
+          "W"
+        ],
+        "actual": [
+          "left",
+          "command"
+        ],
+        "sign_mode": [
+          "left",
+          "command"
+        ],
+        "votes": {
+          "left": 13
+        },
+        "result": "accepted",
+        "candidate": "left",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 77.82,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "rule"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 94.41,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "right",
+          "command"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 11
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "merge_direction"
+      }
+    ],
+    "revised": [
+      {
+        "t": 2.22,
+        "visit": [
+          "east",
+          "S"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 22.44,
+        "visit": [
+          "north",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "command"
+        ],
+        "sign_mode": [
+          "straight",
+          "command"
+        ],
+        "votes": {
+          "straight": 14
+        },
+        "result": "accepted",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 44.65,
+        "visit": [
+          "west",
+          "N"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 63.6,
+        "visit": [
+          "south",
+          "W"
+        ],
+        "actual": [
+          "left",
+          "command"
+        ],
+        "sign_mode": [
+          "left",
+          "command"
+        ],
+        "votes": {
+          "left": 23
+        },
+        "result": "accepted",
+        "candidate": "left",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 77.82,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "rule"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 94.41,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "right",
+          "command"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 11
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "merge_direction"
+      }
+    ],
+    "detector_before": [
+      {
+        "t": 2.22,
+        "visit": [
+          "east",
+          "S"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 22.44,
+        "visit": [
+          "north",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "command"
+        ],
+        "sign_mode": [
+          "straight",
+          "command"
+        ],
+        "votes": {
+          "straight": 14
+        },
+        "result": "accepted",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 44.65,
+        "visit": [
+          "west",
+          "N"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 63.6,
+        "visit": [
+          "south",
+          "W"
+        ],
+        "actual": [
+          "left",
+          "command"
+        ],
+        "sign_mode": [
+          "left",
+          "command"
+        ],
+        "votes": {
+          "left": 13
+        },
+        "result": "accepted",
+        "candidate": "left",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 77.82,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "rule"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 94.41,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "right",
+          "command"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 10
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "merge_direction"
+      }
+    ],
+    "detector_after": [
+      {
+        "t": 2.22,
+        "visit": [
+          "east",
+          "S"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 22.44,
+        "visit": [
+          "north",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "command"
+        ],
+        "sign_mode": [
+          "straight",
+          "command"
+        ],
+        "votes": {
+          "straight": 14
+        },
+        "result": "accepted",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 44.65,
+        "visit": [
+          "west",
+          "N"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 63.6,
+        "visit": [
+          "south",
+          "W"
+        ],
+        "actual": [
+          "left",
+          "command"
+        ],
+        "sign_mode": [
+          "left",
+          "command"
+        ],
+        "votes": {
+          "left": 23
+        },
+        "result": "accepted",
+        "candidate": "left",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 77.82,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "rule"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 94.41,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "right",
+          "command"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 10
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "merge_direction"
+      }
+    ]
+  },
+  "drive_hyb2m-direct-v2_20261201_184132": {
+    "original": [
+      {
+        "t": 2.72,
+        "visit": [
+          "east",
+          "S"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {
+          "straight": 1
+        },
+        "result": "insufficient_votes",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 22.1,
+        "visit": [
+          "north",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "command"
+        ],
+        "sign_mode": [
+          "straight",
+          "command"
+        ],
+        "votes": {
+          "straight": 7
+        },
+        "result": "accepted",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 41.48,
+        "visit": [
+          "west",
+          "N"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 62.93,
+        "visit": [
+          "south",
+          "W"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "command"
+        ],
+        "votes": {
+          "straight": 15
+        },
+        "result": "accepted",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      }
+    ],
+    "revised": [
+      {
+        "t": 2.72,
+        "visit": [
+          "east",
+          "S"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {
+          "straight": 1
+        },
+        "result": "insufficient_votes",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 22.1,
+        "visit": [
+          "north",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "command"
+        ],
+        "sign_mode": [
+          "straight",
+          "command"
+        ],
+        "votes": {
+          "straight": 7
+        },
+        "result": "accepted",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 41.48,
+        "visit": [
+          "west",
+          "N"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 62.93,
+        "visit": [
+          "south",
+          "W"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "command"
+        ],
+        "votes": {
+          "straight": 15
+        },
+        "result": "accepted",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      }
+    ],
+    "detector_before": [
+      {
+        "t": 2.72,
+        "visit": [
+          "east",
+          "S"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {
+          "straight": 1
+        },
+        "result": "insufficient_votes",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 22.1,
+        "visit": [
+          "north",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "command"
+        ],
+        "sign_mode": [
+          "straight",
+          "command"
+        ],
+        "votes": {
+          "straight": 6
+        },
+        "result": "accepted",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 41.48,
+        "visit": [
+          "west",
+          "N"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 62.93,
+        "visit": [
+          "south",
+          "W"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "command"
+        ],
+        "votes": {
+          "straight": 15
+        },
+        "result": "accepted",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      }
+    ],
+    "detector_after": [
+      {
+        "t": 2.72,
+        "visit": [
+          "east",
+          "S"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {
+          "straight": 1
+        },
+        "result": "insufficient_votes",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 22.1,
+        "visit": [
+          "north",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "command"
+        ],
+        "sign_mode": [
+          "straight",
+          "command"
+        ],
+        "votes": {
+          "straight": 6
+        },
+        "result": "accepted",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 41.48,
+        "visit": [
+          "west",
+          "N"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 62.93,
+        "visit": [
+          "south",
+          "W"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "command"
+        ],
+        "votes": {
+          "straight": 15
+        },
+        "result": "accepted",
+        "candidate": "straight",
+        "interpretation": "turn_on_only_branch"
+      }
+    ]
+  },
+  "drive_hyb2m-direct-v2_20261201_190415": {
+    "original": [
+      {
+        "t": 10.5,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {
+          "right": 1
+        },
+        "result": "insufficient_votes",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      }
+    ],
+    "revised": [
+      {
+        "t": 10.5,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 4
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      }
+    ],
+    "detector_before": [
+      {
+        "t": 10.5,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {
+          "right": 1
+        },
+        "result": "insufficient_votes",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      }
+    ],
+    "detector_after": [
+      {
+        "t": 10.5,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 15
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      }
+    ]
+  },
+  "drive_hyb2m-direct-v2_20261201_190848": {
+    "original": [
+      {
+        "t": 10.91,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "first_south_entry"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {
+          "left": 1
+        },
+        "result": "insufficient_votes",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.33,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "rule"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 41.25,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "right",
+          "command"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 8
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "merge_direction"
+      },
+      {
+        "t": 65.1,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {
+          "left": 1
+        },
+        "result": "insufficient_votes",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      }
+    ],
+    "revised": [
+      {
+        "t": 10.91,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "first_south_entry"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 4
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.33,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "rule"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 41.25,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "right",
+          "command"
+        ],
+        "sign_mode": [
+          "left",
+          "command"
+        ],
+        "votes": {
+          "left": 8
+        },
+        "result": "accepted",
+        "candidate": "left",
+        "interpretation": "merge_direction"
+      },
+      {
+        "t": 65.1,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 5
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      }
+    ],
+    "detector_before": [
+      {
+        "t": 10.91,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "first_south_entry"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {
+          "left": 2
+        },
+        "result": "insufficient_votes",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.33,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "rule"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 41.25,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "right",
+          "command"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 8,
+          "left": 2
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "merge_direction"
+      },
+      {
+        "t": 65.1,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {
+          "left": 1
+        },
+        "result": "insufficient_votes",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      }
+    ],
+    "detector_after": [
+      {
+        "t": 10.91,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "first_south_entry"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 13
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.33,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "rule"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 41.25,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "right",
+          "command"
+        ],
+        "sign_mode": [
+          "left",
+          "command"
+        ],
+        "votes": {
+          "left": 35
+        },
+        "result": "accepted",
+        "candidate": "left",
+        "interpretation": "merge_direction"
+      },
+      {
+        "t": 65.1,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 13
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      }
+    ]
+  },
+  "drive_hyb2m-direct-v2_20261201_193030": {
+    "original": [
+      {
+        "t": 10.68,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "first_south_entry"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 27.03,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "rule"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 40.58,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "right",
+          "default"
+        ],
+        "sign_mode": [
+          "right",
+          "default"
+        ],
+        "votes": {
+          "left": 5,
+          "right": 6
+        },
+        "result": "no_majority",
+        "candidate": "right",
+        "interpretation": "merge_direction"
+      },
+      {
+        "t": 64.26,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      }
+    ],
+    "revised": [
+      {
+        "t": 10.68,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "first_south_entry"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {
+          "right": 1
+        },
+        "result": "insufficient_votes",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.03,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "rule"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 40.58,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "right",
+          "default"
+        ],
+        "sign_mode": [
+          "left",
+          "command"
+        ],
+        "votes": {
+          "left": 11
+        },
+        "result": "accepted",
+        "candidate": "left",
+        "interpretation": "merge_direction"
+      },
+      {
+        "t": 64.26,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {
+          "right": 1
+        },
+        "result": "insufficient_votes",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      }
+    ],
+    "detector_before": [
+      {
+        "t": 10.68,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "first_south_entry"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 27.03,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "rule"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 40.58,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "right",
+          "default"
+        ],
+        "sign_mode": [
+          "right",
+          "default"
+        ],
+        "votes": {
+          "left": 5,
+          "right": 7
+        },
+        "result": "no_majority",
+        "candidate": "right",
+        "interpretation": "merge_direction"
+      },
+      {
+        "t": 64.26,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "straight",
+          "default"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      }
+    ],
+    "detector_after": [
+      {
+        "t": 10.68,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "first_south_entry"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 7
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.03,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "rule"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 40.58,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "right",
+          "default"
+        ],
+        "sign_mode": [
+          "left",
+          "command"
+        ],
+        "votes": {
+          "left": 33
+        },
+        "result": "accepted",
+        "candidate": "left",
+        "interpretation": "merge_direction"
+      },
+      {
+        "t": 64.26,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "straight",
+          "default"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 4
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      }
+    ]
+  },
+  "drive_hyb2m-direct-v2_20261203_132801": {
+    "original": [
+      {
+        "t": 11.31,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 4
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.56,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      }
+    ],
+    "revised": [
+      {
+        "t": 11.31,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 6
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.56,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      }
+    ],
+    "detector_before": [
+      {
+        "t": 11.31,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 4
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.56,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      }
+    ],
+    "detector_after": [
+      {
+        "t": 11.31,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 16
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.56,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      }
+    ]
+  },
+  "drive_hyb2m-direct-v2_20261203_133916": {
+    "original": [
+      {
+        "t": 11.24,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 5
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.56,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 42.18,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "left",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "left",
+          "command"
+        ],
+        "votes": {
+          "left": 15,
+          "right": 6
+        },
+        "result": "accepted",
+        "candidate": "left",
+        "interpretation": "merge_direction"
+      }
+    ],
+    "revised": [
+      {
+        "t": 11.24,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 6
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.56,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 42.18,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "left",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "left",
+          "command"
+        ],
+        "votes": {
+          "left": 22
+        },
+        "result": "accepted",
+        "candidate": "left",
+        "interpretation": "merge_direction"
+      }
+    ],
+    "detector_before": [
+      {
+        "t": 11.24,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "left": 1,
+          "right": 5
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.56,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 42.18,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "left",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "default"
+        ],
+        "votes": {
+          "left": 13,
+          "right": 8
+        },
+        "result": "no_majority",
+        "candidate": "left",
+        "interpretation": "merge_direction"
+      }
+    ],
+    "detector_after": [
+      {
+        "t": 11.24,
+        "visit": [
+          "south",
+          "E"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "command"
+        ],
+        "votes": {
+          "right": 16
+        },
+        "result": "accepted",
+        "candidate": "right",
+        "interpretation": "turn_on_only_branch"
+      },
+      {
+        "t": 27.56,
+        "visit": [
+          "center",
+          "S"
+        ],
+        "actual": [
+          "right",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "right",
+          "rule"
+        ],
+        "votes": {},
+        "result": "no_votes"
+      },
+      {
+        "t": 42.18,
+        "visit": [
+          "east",
+          "W"
+        ],
+        "actual": [
+          "left",
+          "demo_route"
+        ],
+        "sign_mode": [
+          "left",
+          "command"
+        ],
+        "votes": {
+          "left": 29
+        },
+        "result": "accepted",
+        "candidate": "left",
+        "interpretation": "merge_direction"
+      }
+    ]
+  }
+}

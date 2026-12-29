@@ -1,0 +1,83 @@
+{
+  "settings": {
+    "south_demo_route": false,
+    "vision": true,
+    "horn_pin": 12,
+    "stop_on_return": true,
+    "west_early_pivot": false,
+    "south_early_pivot": false,
+    "controller": "hyb2m-direct-v2",
+    "direction": "cw",
+    "cnn_mixer": "direct"
+  },
+  "result": {
+    "frames": 3803,
+    "frames_saved": 1268,
+    "frames_dropped": 0,
+    "stop_reason": "returned_to_start",
+    "decisions": [
+      {
+        "t": 10.67510057984029,
+        "pivot_xy": [
+          0.0,
+          -83.25
+        ],
+        "junction": "south",
+        "came_from": "E",
+        "exit_arm": "N",
+        "move": "right",
+        "source": "command"
+      },
+      {
+        "t": 27.094546489217155,
+        "pivot_xy": [
+          0.0,
+          -1.0
+        ],
+        "junction": "center",
+        "came_from": "S",
+        "exit_arm": "E",
+        "move": "right",
+        "source": "rule"
+      },
+      {
+        "t": 41.61464642315005,
+        "pivot_xy": [
+          83.25,
+          -3.0
+        ],
+        "junction": "east",
+        "came_from": "W",
+        "exit_arm": "N",
+        "move": "left",
+        "source": "command"
+      },
+      {
+        "t": 64.62941660546105,
+        "junction": "north",
+        "came_from": "E",
+        "exit_arm": "W",
+        "move": "straight",
+        "source": "command"
+      },
+      {
+        "t": 85.9446194230929,
+        "junction": "west",
+        "came_from": "N",
+        "exit_arm": "S",
+        "move": "straight",
+        "source": "command"
+      },
+      {
+        "t": 106.6275421949804,
+        "junction": "south",
+        "came_from": "W",
+        "exit_arm": "E",
+        "move": "straight",
+        "source": "command"
+      }
+    ]
+  },
+  "has_manifest": true,
+  "has_summary": true
+}

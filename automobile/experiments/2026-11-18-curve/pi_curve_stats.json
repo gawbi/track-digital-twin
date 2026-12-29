@@ -1,0 +1,16 @@
+{
+  "frames": 4773,
+  "estimated_outer_curve_cnn_frames": 945,
+  "mapped_mean_duty_rise_gt_0_005": 419,
+  "median_rise_among_raised": 0.08102196559309954,
+  "guard_push_frames": 236,
+  "sensor_to_write_ms_corner": [
+    25.239463000616524,
+    26.482261000455765
+  ],
+  "sensor_to_write_ms_all": [
+    25.01529399978608,
+    26.282884599640965
+  ],
+  "jsonl_rows": 4783
+}

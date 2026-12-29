@@ -1,0 +1,209 @@
+{
+  "outcome": "severe_departure",
+  "verified_lap": false,
+  "progress_cm": 474.13169034717777,
+  "lap_cm": 655.0883639640593,
+  "simulated_s": 72.23333333333532,
+  "proper_corners": 2,
+  "corners": [
+    {
+      "corner": "EN",
+      "start_s": 13.173333333333233,
+      "end_s": 27.557333333333638,
+      "turn_deg": -93.62513332017245,
+      "proper": true
+    },
+    {
+      "corner": "WN",
+      "start_s": 38.60933333333406,
+      "end_s": 52.037333333334566,
+      "turn_deg": -97.26163694110375,
+      "proper": true
+    }
+  ],
+  "corner_plan": [
+    [
+      "EN",
+      130.99128478308572
+    ],
+    [
+      "WN",
+      294.75557571116695
+    ],
+    [
+      "WS",
+      459.0327882529277
+    ],
+    [
+      "ES",
+      622.7970791809931
+    ]
+  ],
+  "min_margin_cm": -12.03496736410176,
+  "outside_s": 4.304000000000634,
+  "zero_output_s": 0.06933333333333333,
+  "clean_lap": false,
+  "worst_first_corner_cm": 0.0,
+  "worst_after_first_corner_cm": -12.03496736410176,
+  "episodes": [
+    {
+      "start_s": 67.94933333333516,
+      "start_progress_cm": 450.8885453710114,
+      "min_cm": -12.03496736410176,
+      "end_s": 72.23333333333532,
+      "recovered": false
+    }
+  ],
+  "unrecovered_episodes": 1,
+  "controller": "hyb2",
+  "controller_source": "CNN A5b + v4 map on demand (v4_65c68a6613a0), map every 3 frames",
+  "direction": "ccw",
+  "effects": [
+    "realcam_light"
+  ],
+  "seed": 613,
+  "timing": {
+    "name": "cnn_pi",
+    "latencies_s": null,
+    "max_latency_s": 0.036,
+    "source": "team CNN measured on the Pi (track-digital-twin README, p50 34-38 ms)",
+    "controller_period_s": 0.2
+  },
+  "vehicle": {
+    "start_duty_left": 0.3,
+    "start_duty_right": 0.3,
+    "max_duty": 1.0,
+    "cm_s_per_duty_left": 16.0,
+    "cm_s_per_duty_right": 16.0,
+    "turn_eff_left": 0.6,
+    "turn_eff_right": 0.6,
+    "drift_rad_s": 0.0,
+    "actuation_delay_s": 0.15,
+    "time_constant_s": 0.25,
+    "track_cm": 13.0,
+    "front_cm": 14.5,
+    "rear_cm": 10.0,
+    "half_width_cm": 8.0,
+    "pivot_slide_cm_per_rad": 0.0
+  },
+  "frames": 2005,
+  "variation": {
+    "name": "mild",
+    "wander_tau_s": 8.0,
+    "wander_turn_eff": 0.05,
+    "wander_speed_rel": 0.04,
+    "wander_start_duty": 0.01,
+    "wander_max_duty": 0.03,
+    "wander_delay_s": 0.01,
+    "trend_speed_rel_per_min": -0.02,
+    "trend_max_duty_rel_per_min": -0.02,
+    "patches": 3,
+    "patch_speed": [
+      0.9,
+      1.0
+    ],
+    "patch_turn": [
+      0.85,
+      1.05
+    ],
+    "patch_size_cm": [
+      20.0,
+      40.0
+    ],
+    "breakaway_duty": 0.02,
+    "seed": 613
+  },
+  "floor_patches": [
+    {
+      "box": [
+        -106.30642623272992,
+        -76.92355422878272,
+        32.6415766630639,
+        62.0244486670111
+      ],
+      "speed": 0.966957627184903,
+      "turn": 1.0419577408065086
+    },
+    {
+      "box": [
+        49.20527938886613,
+        86.86193105469528,
+        -108.28296492706679,
+        -70.62631326123764
+      ],
+      "speed": 0.9037413630080834,
+      "turn": 0.8519116341030116
+    },
+    {
+      "box": [
+        -97.88949468477404,
+        -65.57855036815849,
+        -74.45464257054101,
+        -42.14369825392546
+      ],
+      "speed": 0.9758805764719585,
+      "turn": 0.9409353871624349
+    }
+  ],
+  "pose_error_cm": {
+    "mean": 20.735855269867827,
+    "p95": 88.9503294007354,
+    "max": 89.18478267693264
+  },
+  "camera": {
+    "profile": "harsh_light",
+    "device": "cuda",
+    "drawn": {
+      "exposure_s": 0.063,
+      "sub_samples": 3,
+      "focus_sigma": 1.023,
+      "haze": 0.013,
+      "target_rel": 0.935,
+      "ae_tau_s": 0.272,
+      "ae_hunt": 0.0,
+      "start_gain": 1.081,
+      "awb_drift": 0.03,
+      "start_magenta": 0.0,
+      "vignette": 0.093,
+      "magenta_corner": 0.13,
+      "sheen_lights": 4,
+      "sheen_amp": 80.813,
+      "sheen_width": 0.12,
+      "sheen_dist": 40.665,
+      "creases": 8,
+      "crease_amp": 40.006,
+      "static_shadows": 0,
+      "shadow_dark": 0.66,
+      "walkers": 0,
+      "own_shadow": 0.936,
+      "read_noise": 2.195,
+      "shot_noise": 0.4,
+      "flare": 1.0,
+      "background": 1
+    }
+  },
+  "wall_s": 68.02559480001219,
+  "extra": {
+    "post_corner_recovery_s": [
+      0.0,
+      0.10800000000000409
+    ],
+    "unrecovered_at_end": false,
+    "corner_frames": 476,
+    "inner_below_floor_fraction": 0.29411764705882354
+  },
+  "spec": {
+    "condition": "mild_combined_bright_sluggish",
+    "group": "combined",
+    "vehicle": "sluggish",
+    "effects": [
+      "realcam_light"
+    ],
+    "variation": "mild",
+    "push": "mild",
+    "power": "mild",
+    "seed": 613,
+    "direction": "ccw",
+    "arm": "a5b_dither"
+  }
+}

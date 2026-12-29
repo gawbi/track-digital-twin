@@ -1,0 +1,27 @@
+{
+  "settings": {
+    "vision": true,
+    "horn_pin": 12,
+    "controller": "hyb2m",
+    "direction": "ccw",
+    "cnn_mixer": "team"
+  },
+  "result": {
+    "frames": 545,
+    "frames_saved": 182,
+    "frames_dropped": 0,
+    "stop_reason": "ctrl_c",
+    "decisions": [
+      {
+        "t": 2.04944729486548,
+        "junction": "east",
+        "came_from": "S",
+        "exit_arm": "N",
+        "move": "straight",
+        "source": "default"
+      }
+    ]
+  },
+  "has_manifest": true,
+  "has_summary": true
+}

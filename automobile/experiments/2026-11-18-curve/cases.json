@@ -1,0 +1,6884 @@
+{
+  "camera_blur__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.293333333333242,
+        "end_s": 25.21733333333355,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.22533333333393,
+        "end_s": 48.077333333334415,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.121333333334796,
+        "end_s": 70.61333333333526,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.60133333333565,
+        "end_s": 93.34533333333613,
+        "proper": true
+      }
+    ]
+  },
+  "camera_blur__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.905333333333235,
+        "end_s": 26.153333333333585,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.55733333333398,
+        "end_s": 49.30133333333446,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.84933333333486,
+        "end_s": 72.82533333333535,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.32133333333574,
+        "end_s": 96.33333333333624,
+        "proper": true
+      }
+    ]
+  },
+  "camera_blur__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.429333333333252,
+        "proper": true
+      }
+    ]
+  },
+  "camera_blur__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.141333333333256,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.617333333333413,
+        "end_s": 34.30533333333389,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.80133333333429,
+        "end_s": 57.597333333334774,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.05733333333517,
+        "end_s": 81.01733333333566,
+        "proper": true
+      }
+    ]
+  },
+  "camera_blur__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.969333333333246,
+        "end_s": 25.00133333333354,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.08133333333392,
+        "end_s": 48.02133333333441,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.137333333334794,
+        "end_s": 70.77333333333527,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.76533333333565,
+        "end_s": 93.47333333333613,
+        "proper": true
+      }
+    ]
+  },
+  "camera_blur__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.50933333333324,
+        "end_s": 25.50533333333356,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.945333333333956,
+        "end_s": 48.90533333333445,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.68533333333485,
+        "end_s": 72.55733333333534,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.10533333333574,
+        "end_s": 96.02933333333623,
+        "proper": true
+      }
+    ]
+  },
+  "camera_blur__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.733333333333249,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.849333333333423,
+        "end_s": 34.4693333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.657333333334286,
+        "end_s": 57.52533333333477,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.55333333333515,
+        "end_s": 80.52933333333564,
+        "proper": true
+      }
+    ]
+  },
+  "camera_blur__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.393333333333253,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.013333333333428,
+        "end_s": 34.5053333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.0173333333343,
+        "end_s": 57.797333333334784,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.21733333333518,
+        "end_s": 81.23333333333566,
+        "proper": true
+      }
+    ]
+  },
+  "camera_blur__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.913333333333247,
+        "end_s": 24.893333333333537,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.901333333333916,
+        "end_s": 47.6813333333344,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 57.797333333334784,
+        "end_s": 70.41333333333526,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.49333333333564,
+        "end_s": 93.29333333333612,
+        "proper": true
+      }
+    ]
+  },
+  "camera_blur__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.381333333333242,
+        "end_s": 25.613333333333564,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.10533333333396,
+        "end_s": 49.02933333333445,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.74133333333486,
+        "end_s": 72.48533333333533,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.01333333333574,
+        "end_s": 95.74133333333621,
+        "proper": true
+      }
+    ]
+  },
+  "camera_blur__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.825333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.885333333333424,
+        "end_s": 34.4693333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.52933333333428,
+        "end_s": 57.329333333334766,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.42533333333515,
+        "end_s": 80.51333333333564,
+        "proper": true
+      }
+    ]
+  },
+  "camera_blur__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.69733333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.37333333333344,
+        "end_s": 34.82933333333391,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.32133333333431,
+        "end_s": 58.137333333334794,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.66933333333519,
+        "end_s": 81.53733333333568,
+        "proper": true
+      }
+    ]
+  },
+  "camera_exposure__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.329333333333242,
+        "end_s": 25.289333333333552,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.31333333333393,
+        "end_s": 48.129333333334415,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.2293333333348,
+        "end_s": 70.80933333333527,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.80133333333565,
+        "end_s": 93.58133333333613,
+        "proper": true
+      }
+    ]
+  },
+  "camera_exposure__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.957333333333235,
+        "end_s": 26.00933333333358,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.41333333333397,
+        "end_s": 49.409333333334466,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.99333333333487,
+        "end_s": 72.82533333333535,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.35733333333575,
+        "end_s": 96.29733333333624,
+        "proper": true
+      }
+    ]
+  },
+  "camera_exposure__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.57333333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.54533333333341,
+        "end_s": 34.125333333333884,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.169333333334265,
+        "end_s": 57.05733333333475,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.06533333333513,
+        "end_s": 79.93733333333562,
+        "proper": true
+      }
+    ]
+  },
+  "camera_exposure__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.105333333333256,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.597333333333413,
+        "end_s": 34.03733333333388,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.56533333333428,
+        "end_s": 57.16533333333476,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.62533333333515,
+        "end_s": 80.45733333333564,
+        "proper": true
+      }
+    ]
+  },
+  "camera_exposure__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.897333333333247,
+        "end_s": 24.801333333333535,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.73733333333391,
+        "end_s": 47.42933333333439,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 57.40133333333477,
+        "end_s": 69.87333333333524,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 79.77333333333561,
+        "end_s": 92.46533333333609,
+        "proper": true
+      }
+    ]
+  },
+  "camera_exposure__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.45333333333324,
+        "end_s": 25.50533333333356,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.88933333333395,
+        "end_s": 48.84933333333444,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.48933333333485,
+        "end_s": 72.34133333333533,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.83333333333573,
+        "end_s": 95.93733333333623,
+        "proper": true
+      }
+    ]
+  },
+  "camera_exposure__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.68133333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.689333333333416,
+        "end_s": 34.18133333333389,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.18933333333427,
+        "end_s": 57.041333333334755,
+        "proper": true
+      }
+    ]
+  },
+  "camera_exposure__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.57333333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.137333333333434,
+        "end_s": 34.5053333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.9453333333343,
+        "end_s": 57.833333333334785,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.16533333333517,
+        "end_s": 81.35733333333567,
+        "proper": true
+      }
+    ]
+  },
+  "camera_exposure__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.841333333333248,
+        "end_s": 24.729333333333532,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.665333333333905,
+        "end_s": 47.44533333333439,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 57.52533333333477,
+        "end_s": 70.07333333333524,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.02533333333562,
+        "end_s": 92.7333333333361,
+        "proper": true
+      }
+    ]
+  },
+  "camera_exposure__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.365333333333242,
+        "end_s": 25.54133333333356,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.98133333333396,
+        "end_s": 49.173333333334455,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.82933333333486,
+        "end_s": 72.75333333333535,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.19333333333574,
+        "end_s": 95.99333333333622,
+        "proper": true
+      }
+    ]
+  },
+  "camera_exposure__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.841333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.849333333333423,
+        "end_s": 34.3973333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.421333333334275,
+        "end_s": 57.22133333333476,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.20933333333514,
+        "end_s": 80.18933333333563,
+        "proper": true
+      }
+    ]
+  },
+  "camera_exposure__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.69733333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.353333333333442,
+        "end_s": 34.88133333333391,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.32133333333431,
+        "end_s": 57.99333333333479,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.41733333333518,
+        "end_s": 81.39333333333568,
+        "proper": true
+      }
+    ]
+  },
+  "camera_optics__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.273333333333243,
+        "end_s": 25.21733333333355,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.205333333333925,
+        "end_s": 48.11333333333442,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.1573333333348,
+        "end_s": 70.72133333333527,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.69333333333564,
+        "end_s": 93.36533333333612,
+        "proper": true
+      }
+    ]
+  },
+  "camera_optics__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.869333333333236,
+        "end_s": 25.72133333333357,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.10533333333396,
+        "end_s": 48.76133333333444,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.32533333333484,
+        "end_s": 71.6573333333353,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.2213333333357,
+        "end_s": 94.85733333333619,
+        "proper": true
+      }
+    ]
+  },
+  "camera_optics__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.445333333333252,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.401333333333405,
+        "end_s": 34.03733333333388,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.06133333333426,
+        "end_s": 57.11333333333476,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.06533333333513,
+        "end_s": 79.98933333333562,
+        "proper": true
+      }
+    ]
+  },
+  "camera_optics__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.229333333333255,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.617333333333413,
+        "end_s": 33.92933333333388,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.369333333334275,
+        "end_s": 57.16533333333476,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.55333333333515,
+        "end_s": 80.34933333333564,
+        "proper": true
+      }
+    ]
+  },
+  "camera_optics__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": []
+  },
+  "camera_optics__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.45333333333324,
+        "end_s": 25.19733333333355,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.62133333333394,
+        "end_s": 48.365333333334426,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.10933333333483,
+        "end_s": 71.4933333333353,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.0253333333357,
+        "end_s": 95.2173333333362,
+        "proper": true
+      }
+    ]
+  },
+  "camera_optics__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.841333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.869333333333422,
+        "end_s": 34.5213333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.621333333334285,
+        "end_s": 57.48933333333477,
+        "proper": true
+      }
+    ]
+  },
+  "camera_optics__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.501333333333251,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.013333333333428,
+        "end_s": 34.28933333333389,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.74533333333429,
+        "end_s": 57.633333333334775,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.00133333333517,
+        "end_s": 80.76533333333565,
+        "proper": true
+      }
+    ]
+  },
+  "camera_optics__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.861333333333247,
+        "end_s": 24.801333333333535,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.75733333333391,
+        "end_s": 47.337333333334385,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 57.40133333333477,
+        "end_s": 69.94533333333524,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 79.97333333333562,
+        "end_s": 92.6973333333361,
+        "proper": true
+      }
+    ]
+  },
+  "camera_optics__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.365333333333242,
+        "end_s": 25.50533333333356,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.98133333333396,
+        "end_s": 48.99333333333445,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.68533333333485,
+        "end_s": 72.24933333333533,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.74533333333572,
+        "end_s": 95.66933333333621,
+        "proper": true
+      }
+    ]
+  },
+  "camera_optics__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.913333333333247,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.905333333333424,
+        "end_s": 34.4493333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.47733333333428,
+        "end_s": 57.25733333333476,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.28133333333514,
+        "end_s": 80.34933333333564,
+        "proper": true
+      }
+    ]
+  },
+  "camera_optics__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.58933333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.137333333333434,
+        "end_s": 34.68533333333391,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.1053333333343,
+        "end_s": 57.833333333334785,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.30933333333518,
+        "end_s": 81.30533333333567,
+        "proper": true
+      }
+    ]
+  },
+  "camera_shadow__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": []
+  },
+  "camera_shadow__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.921333333333235,
+        "end_s": 25.901333333333575,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.37733333333397,
+        "end_s": 49.409333333334466,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 60.15333333333487,
+        "end_s": 72.78933333333535,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.42933333333575,
+        "end_s": 96.22533333333624,
+        "proper": true
+      }
+    ]
+  },
+  "camera_shadow__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.409333333333253,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.309333333333402,
+        "end_s": 33.821333333333875,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 43.79333333333425,
+        "end_s": 56.40933333333473,
+        "proper": true
+      }
+    ]
+  },
+  "camera_shadow__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.141333333333256,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.561333333333412,
+        "end_s": 34.19733333333389,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.76533333333429,
+        "end_s": 57.27333333333476,
+        "proper": true
+      }
+    ]
+  },
+  "camera_shadow__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.877333333333247,
+        "end_s": 24.785333333333533,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.80933333333391,
+        "end_s": 47.7173333333344,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 57.70533333333478,
+        "end_s": 70.79333333333527,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 81.32133333333567,
+        "end_s": 93.99333333333615,
+        "proper": true
+      }
+    ]
+  },
+  "camera_shadow__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.689333333333238,
+        "end_s": 25.79333333333357,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.57333333333398,
+        "end_s": 49.51733333333447,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 60.04533333333487,
+        "end_s": 72.41333333333533,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.90533333333573,
+        "end_s": 95.79333333333622,
+        "proper": true
+      }
+    ]
+  },
+  "camera_shadow__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.769333333333249,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.74133333333342,
+        "end_s": 34.361333333333896,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.51333333333428,
+        "end_s": 57.381333333334766,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.42533333333515,
+        "end_s": 80.33333333333563,
+        "proper": true
+      }
+    ]
+  },
+  "camera_shadow__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.393333333333253,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.209333333333436,
+        "end_s": 34.88133333333391,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.753333333334325,
+        "end_s": 58.373333333334806,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.9373333333352,
+        "end_s": 81.77333333333569,
+        "proper": true
+      }
+    ]
+  },
+  "camera_shadow__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.769333333333249,
+        "end_s": 24.621333333333528,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.68533333333391,
+        "end_s": 47.6613333333344,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 57.81333333333478,
+        "end_s": 70.36133333333525,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.31333333333563,
+        "end_s": 92.96933333333611,
+        "proper": true
+      }
+    ]
+  },
+  "camera_shadow__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.50933333333324,
+        "end_s": 25.629333333333566,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.26933333333397,
+        "end_s": 49.02933333333445,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.669333333334855,
+        "end_s": 72.62933333333534,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.06933333333573,
+        "end_s": 95.90133333333623,
+        "proper": true
+      }
+    ]
+  },
+  "camera_shadow__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.789333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.885333333333424,
+        "end_s": 34.5573333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.69333333333429,
+        "end_s": 57.597333333334774,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.69733333333515,
+        "end_s": 80.65733333333564,
+        "proper": true
+      }
+    ]
+  },
+  "camera_shadow__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.66133333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.229333333333436,
+        "end_s": 34.82933333333391,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.55733333333432,
+        "end_s": 58.425333333334805,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.9573333333352,
+        "end_s": 81.68133333333569,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_camera__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": []
+  },
+  "harsh_camera__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.993333333333235,
+        "end_s": 26.061333333333582,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.68133333333398,
+        "end_s": 49.461333333334466,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_camera__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": []
+  },
+  "harsh_camera__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.69733333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.173333333333435,
+        "end_s": 34.577333333333904,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.1773333333343,
+        "end_s": 57.74133333333478,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.10933333333517,
+        "end_s": 81.06933333333566,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_camera__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": []
+  },
+  "harsh_camera__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.741333333333237,
+        "end_s": 25.685333333333567,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.10533333333396,
+        "end_s": 48.90533333333445,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.43333333333484,
+        "end_s": 73.06133333333536,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_camera__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": []
+  },
+  "harsh_camera__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.373333333333253,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.977333333333426,
+        "end_s": 34.413333333333895,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.997333333334296,
+        "end_s": 57.65333333333478,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.00133333333517,
+        "end_s": 80.78133333333565,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_camera__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": []
+  },
+  "harsh_camera__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.54533333333324,
+        "end_s": 25.361333333333555,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.997333333333955,
+        "end_s": 48.833333333334444,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.59733333333485,
+        "end_s": 72.19733333333532,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.76133333333573,
+        "end_s": 95.4893333333362,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_camera__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.841333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.725333333333417,
+        "end_s": 34.5573333333339,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_camera__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.60933333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.04933333333343,
+        "end_s": 34.3973333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.80133333333429,
+        "end_s": 57.97733333333479,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.45333333333518,
+        "end_s": 81.06933333333566,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_combined__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.705333333333238,
+        "end_s": 25.665333333333567,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.449333333333975,
+        "end_s": 52.001333333334564,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_combined__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.813333333333237,
+        "end_s": 25.73733333333357,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.96933333333399,
+        "end_s": 52.01733333333456,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 62.62133333333497,
+        "end_s": 76.13733333333548,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 87.62133333333591,
+        "end_s": 101.62533333333644,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_combined__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": []
+  },
+  "harsh_combined__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.653333333333238,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.617333333333413,
+        "end_s": 35.24133333333393,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.19333333333438,
+        "end_s": 62.60133333333496,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.96933333333536,
+        "end_s": 88.95333333333596,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_combined__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": []
+  },
+  "harsh_combined__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": []
+  },
+  "harsh_combined__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.44533333333323,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 25.145333333333546,
+        "end_s": 40.10133333333411,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 51.009333333334524,
+        "end_s": 63.465333333334996,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 73.83333333333539,
+        "end_s": 88.91733333333596,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_combined__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.697333333333226,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 26.205333333333588,
+        "end_s": 42.081333333334186,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_combined__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": []
+  },
+  "harsh_combined__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.633333333333239,
+        "end_s": 27.62933333333364,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 38.30133333333404,
+        "end_s": 52.577333333334586,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 63.681333333335004,
+        "end_s": 77.74133333333553,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 89.62133333333598,
+        "end_s": 108.3933333333367,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_combined__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 16.28933333333321,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 27.62933333333364,
+        "end_s": 40.245333333334116,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_combined__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 15.317333333333208,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 27.429333333333634,
+        "end_s": 39.99333333333411,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 49.76933333333448,
+        "end_s": 63.681333333335004,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 75.18533333333544,
+        "end_s": 90.48533333333602,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_vehicle__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.077333333333245,
+        "end_s": 25.881333333333576,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.62933333333398,
+        "end_s": 52.50533333333458,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 63.341333333334994,
+        "end_s": 77.46933333333553,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 88.84533333333596,
+        "end_s": 102.43733333333647,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_vehicle__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.741333333333237,
+        "end_s": 27.57333333333364,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 39.7253333333341,
+        "end_s": 55.5813333333347,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 66.95733333333513,
+        "end_s": 81.42933333333568,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 92.93333333333611,
+        "end_s": 106.05333333333661,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_vehicle__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.429333333333252,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.561333333333412,
+        "end_s": 34.613333333333905,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.57333333333432,
+        "end_s": 62.385333333334955,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 73.20533333333536,
+        "end_s": 88.55733333333595,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_vehicle__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.501333333333251,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.157333333333433,
+        "end_s": 34.97333333333392,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.52933333333436,
+        "end_s": 61.793333333334935,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.98933333333535,
+        "end_s": 87.24533333333589,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_vehicle__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.193333333333232,
+        "end_s": 27.57333333333364,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 38.033333333334035,
+        "end_s": 51.02933333333453,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.86533333333494,
+        "end_s": 75.40133333333544,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 88.48533333333594,
+        "end_s": 103.3373333333365,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_vehicle__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.893333333333224,
+        "end_s": 28.349333333333668,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 39.453333333334086,
+        "end_s": 52.55733333333458,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 63.84533333333501,
+        "end_s": 77.45333333333552,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 91.97733333333608,
+        "end_s": 106.16133333333661,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_vehicle__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.157333333333233,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 26.097333333333584,
+        "end_s": 40.461333333334125,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 51.33333333333454,
+        "end_s": 65.17733333333506,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 75.76133333333546,
+        "end_s": 90.71733333333603,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_vehicle__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.605333333333228,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 27.03333333333362,
+        "end_s": 42.3893333333342,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 53.49333333333462,
+        "end_s": 67.44533333333514,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 78.49733333333556,
+        "end_s": 94.80533333333618,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_vehicle__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.021333333333246,
+        "end_s": 26.04533333333358,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.03333333333396,
+        "end_s": 49.84133333333448,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.99333333333487,
+        "end_s": 73.18533333333536,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_vehicle__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.50933333333324,
+        "end_s": 26.4933333333336,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.00533333333399,
+        "end_s": 51.85733333333456,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 62.585333333334965,
+        "end_s": 76.15733333333547,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 87.96533333333592,
+        "end_s": 104.84933333333656,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_vehicle__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 15.261333333333209,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 26.02533333333358,
+        "end_s": 38.44533333333405,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 48.581333333334435,
+        "end_s": 62.60133333333496,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 73.06133333333536,
+        "end_s": 88.68533333333595,
+        "proper": true
+      }
+    ]
+  },
+  "harsh_vehicle__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 15.353333333333207,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 26.621333333333602,
+        "end_s": 38.913333333334066,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 49.877333333334484,
+        "end_s": 64.07733333333502,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 75.34533333333545,
+        "end_s": 89.961333333336,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.165333333333244,
+        "end_s": 24.71333333333353,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.577333333333904,
+        "end_s": 47.6453333333344,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 57.45333333333477,
+        "end_s": 70.12533333333525,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 81.03333333333566,
+        "end_s": 94.20933333333616,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.761333333333237,
+        "end_s": 26.693333333333605,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.241333333334005,
+        "end_s": 50.2733333333345,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 60.549333333334886,
+        "end_s": 73.72533333333539,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 85.17333333333582,
+        "end_s": 98.62133333333632,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.357333333333253,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 20.681333333333377,
+        "end_s": 32.829333333333835,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 43.21733333333423,
+        "end_s": 56.15733333333472,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 66.3293333333351,
+        "end_s": 80.16933333333563,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.129333333333244,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.993333333333428,
+        "end_s": 35.76533333333395,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.67333333333436,
+        "end_s": 60.297333333334876,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 70.64933333333526,
+        "end_s": 85.69733333333583,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.381333333333242,
+        "end_s": 25.44933333333356,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.961333333333954,
+        "end_s": 48.95733333333445,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.80533333333482,
+        "end_s": 71.4773333333353,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 81.59333333333568,
+        "end_s": 94.74933333333618,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.957333333333235,
+        "end_s": 26.5133333333336,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.42133333333401,
+        "end_s": 50.74133333333452,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.18133333333491,
+        "end_s": 73.74533333333538,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 84.6333333333358,
+        "end_s": 98.76533333333633,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.237333333333243,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.60533333333345,
+        "end_s": 35.745333333333946,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.16933333333434,
+        "end_s": 58.94933333333483,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 69.15333333333521,
+        "end_s": 82.1853333333357,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.777333333333237,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.561333333333486,
+        "end_s": 36.953333333333994,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.6613333333344,
+        "end_s": 60.35333333333488,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 70.93733333333527,
+        "end_s": 84.88533333333581,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.329333333333242,
+        "end_s": 25.917333333333577,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.449333333333975,
+        "end_s": 49.121333333334455,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.98533333333483,
+        "end_s": 72.01733333333532,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.78133333333572,
+        "end_s": 96.72933333333626,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.849333333333236,
+        "end_s": 26.765333333333608,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.76133333333402,
+        "end_s": 51.245333333334536,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.80933333333493,
+        "end_s": 75.65333333333545,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 86.77733333333587,
+        "end_s": 101.42933333333643,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.121333333333233,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.793333333333496,
+        "end_s": 37.061333333334,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.92533333333437,
+        "end_s": 59.48933333333485,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 69.87333333333524,
+        "end_s": 83.87733333333577,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.30133333333323,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 24.549333333333525,
+        "end_s": 38.625333333334055,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 48.94133333333445,
+        "end_s": 61.68533333333493,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.59333333333534,
+        "end_s": 87.67733333333591,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_field_estimate__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.185333333333244,
+        "end_s": 24.821333333333534,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.68533333333391,
+        "end_s": 47.86133333333441,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 57.66933333333478,
+        "end_s": 70.28933333333525,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.99733333333566,
+        "end_s": 94.30133333333616,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_field_estimate__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.725333333333237,
+        "end_s": 26.693333333333605,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.241333333334005,
+        "end_s": 50.52533333333451,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 60.9093333333349,
+        "end_s": 73.49333333333537,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 84.7413333333358,
+        "end_s": 97.9373333333363,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_field_estimate__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.357333333333253,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 20.681333333333377,
+        "end_s": 32.993333333333844,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 43.39733333333424,
+        "end_s": 56.35733333333473,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 66.5093333333351,
+        "end_s": 80.29733333333563,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_field_estimate__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.093333333333245,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.04933333333343,
+        "end_s": 35.709333333333944,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.63733333333436,
+        "end_s": 60.10133333333487,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 70.30533333333526,
+        "end_s": 85.08533333333581,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_field_estimate__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.365333333333242,
+        "end_s": 25.50533333333356,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.05333333333396,
+        "end_s": 49.10133333333445,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.02133333333483,
+        "end_s": 71.85333333333531,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.1333333333357,
+        "end_s": 95.4173333333362,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_field_estimate__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.957333333333235,
+        "end_s": 26.477333333333597,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.38533333333401,
+        "end_s": 50.64933333333451,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.10933333333491,
+        "end_s": 73.81733333333538,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 84.7053333333358,
+        "end_s": 99.46533333333636,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_field_estimate__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.257333333333243,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.56933333333345,
+        "end_s": 35.76533333333395,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.16933333333434,
+        "end_s": 58.965333333334826,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 69.35333333333521,
+        "end_s": 82.43733333333572,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_field_estimate__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.59733333333324,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.273333333333476,
+        "end_s": 36.59333333333398,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.35733333333439,
+        "end_s": 60.009333333334865,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 70.70133333333527,
+        "end_s": 84.8693333333358,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_field_estimate__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.309333333333242,
+        "end_s": 25.901333333333575,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.41333333333397,
+        "end_s": 49.10133333333445,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.94933333333483,
+        "end_s": 71.88933333333532,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.65333333333572,
+        "end_s": 96.67733333333625,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_field_estimate__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.833333333333236,
+        "end_s": 26.5293333333336,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.493333333334014,
+        "end_s": 50.84933333333452,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.73733333333493,
+        "end_s": 74.96933333333543,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 86.66933333333587,
+        "end_s": 100.99733333333641,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_field_estimate__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.101333333333233,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.849333333333497,
+        "end_s": 37.169333333334,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.033333333334376,
+        "end_s": 59.63333333333485,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 70.08933333333525,
+        "end_s": 84.20133333333578,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_field_estimate__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.957333333333235,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 24.15333333333351,
+        "end_s": 38.39333333333405,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 48.76133333333444,
+        "end_s": 61.72133333333493,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.84533333333535,
+        "end_s": 88.03733333333592,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.013333333333234,
+        "end_s": 26.29733333333359,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.89733333333399,
+        "end_s": 50.84933333333452,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.18133333333491,
+        "end_s": 74.51733333333542,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 85.48133333333583,
+        "end_s": 99.62933333333636,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.569333333333228,
+        "end_s": 28.025333333333656,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 39.22133333333408,
+        "end_s": 52.70133333333459,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 63.78933333333501,
+        "end_s": 77.12933333333551,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 88.14533333333593,
+        "end_s": 102.00533333333645,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.257333333333243,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.04933333333343,
+        "end_s": 35.31333333333393,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.22133333333434,
+        "end_s": 59.68533333333485,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 70.12533333333525,
+        "end_s": 84.47333333333579,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.921333333333235,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.41733333333348,
+        "end_s": 37.149333333334,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 48.633333333334434,
+        "end_s": 61.39733333333492,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.12533333333532,
+        "end_s": 86.05733333333585,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.265333333333231,
+        "end_s": 27.06933333333362,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 38.19333333333404,
+        "end_s": 51.82133333333456,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 62.22533333333495,
+        "end_s": 75.38133333333545,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 86.41733333333586,
+        "end_s": 100.09733333333638,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.893333333333224,
+        "end_s": 27.91733333333365,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 39.47333333333409,
+        "end_s": 52.64933333333459,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 63.681333333335004,
+        "end_s": 77.0213333333355,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 88.97333333333596,
+        "end_s": 102.52533333333648,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.013333333333234,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.813333333333496,
+        "end_s": 37.67333333333402,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 48.50933333333443,
+        "end_s": 62.00933333333494,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.93333333333536,
+        "end_s": 87.00933333333589,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.38933333333323,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 24.533333333333523,
+        "end_s": 39.129333333334074,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 50.2893333333345,
+        "end_s": 63.24933333333499,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 74.48133333333541,
+        "end_s": 88.80933333333596,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.173333333333233,
+        "end_s": 27.53733333333364,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 38.573333333334055,
+        "end_s": 52.037333333334566,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 62.81733333333497,
+        "end_s": 76.6773333333355,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 87.74933333333591,
+        "end_s": 103.1213333333365,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.697333333333226,
+        "end_s": 28.32933333333367,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 39.7973333333341,
+        "end_s": 53.76533333333463,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 14.129333333333221,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 25.433333333333557,
+        "end_s": 39.453333333334086,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 49.84133333333448,
+        "end_s": 63.19733333333499,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 74.2133333333354,
+        "end_s": 88.91733333333596,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 14.20133333333322,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 25.937333333333576,
+        "end_s": 40.55333333333413,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 51.60533333333455,
+        "end_s": 64.86933333333505,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 76.7853333333355,
+        "end_s": 90.84533333333603,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_unequal_sides__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.085333333333233,
+        "end_s": 25.937333333333576,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.753333333333984,
+        "end_s": 50.217333333334494,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 60.65733333333489,
+        "end_s": 73.63733333333538,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 85.13733333333582,
+        "end_s": 98.65733333333633,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_unequal_sides__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.749333333333226,
+        "end_s": 27.701333333333643,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 39.14933333333408,
+        "end_s": 52.26933333333457,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 63.609333333335,
+        "end_s": 76.66133333333549,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 87.83733333333592,
+        "end_s": 101.10533333333642,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_unequal_sides__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.293333333333242,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.101333333333432,
+        "end_s": 35.85333333333395,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.81733333333437,
+        "end_s": 60.69333333333489,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 71.09733333333529,
+        "end_s": 86.12933333333585,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_unequal_sides__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.137333333333233,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.489333333333484,
+        "end_s": 38.64533333333406,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 50.12933333333449,
+        "end_s": 63.681333333335004,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 74.60933333333541,
+        "end_s": 89.817333333336,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_unequal_sides__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.193333333333232,
+        "end_s": 26.5853333333336,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.781333333334025,
+        "end_s": 51.009333333334524,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.57733333333493,
+        "end_s": 74.50133333333541,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 85.73333333333584,
+        "end_s": 99.23333333333635,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_unequal_sides__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.733333333333226,
+        "end_s": 27.213333333333626,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 39.077333333334074,
+        "end_s": 52.32533333333458,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 63.32133333333499,
+        "end_s": 76.22933333333548,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 88.30533333333594,
+        "end_s": 102.65333333333648,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_unequal_sides__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.30133333333323,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 24.36933333333352,
+        "end_s": 38.71733333333406,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 49.58933333333447,
+        "end_s": 63.32133333333499,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 74.2853333333354,
+        "end_s": 89.02533333333596,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_unequal_sides__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.877333333333224,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 25.053333333333544,
+        "end_s": 40.157333333334115,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 51.42533333333454,
+        "end_s": 64.81733333333504,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 76.06533333333547,
+        "end_s": 91.92533333333607,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_unequal_sides__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "unequal_sides",
+    "corners": []
+  },
+  "mild_combined_bright_unequal_sides__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.553333333333228,
+        "end_s": 27.521333333333637,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 39.40133333333409,
+        "end_s": 53.385333333334614,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 64.40133333333503,
+        "end_s": 77.88533333333554,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 89.51333333333598,
+        "end_s": 104.30933333333654,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_unequal_sides__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 14.27333333333322,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 25.685333333333567,
+        "end_s": 40.02933333333411,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 50.505333333334505,
+        "end_s": 64.09733333333502,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 75.25733333333544,
+        "end_s": 90.161333333336,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_unequal_sides__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 14.165333333333221,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 26.04533333333358,
+        "end_s": 41.36133333333416,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 52.46933333333458,
+        "end_s": 67.82133333333516,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 80.02533333333562,
+        "end_s": 94.62533333333617,
+        "proper": true
+      }
+    ]
+  },
+  "mild_power__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.293333333333242,
+        "end_s": 25.70133333333357,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.693333333333946,
+        "end_s": 48.79733333333444,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.913333333334826,
+        "end_s": 71.7293333333353,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 81.82533333333569,
+        "end_s": 94.76933333333618,
+        "proper": true
+      }
+    ]
+  },
+  "mild_power__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.905333333333235,
+        "end_s": 26.477333333333597,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.88133333333399,
+        "end_s": 50.07333333333449,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 60.7853333333349,
+        "end_s": 73.86933333333539,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 84.6173333333358,
+        "end_s": 97.62933333333629,
+        "proper": true
+      }
+    ]
+  },
+  "mild_power__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.429333333333252,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.905333333333424,
+        "end_s": 34.4693333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.76533333333429,
+        "end_s": 57.581333333334776,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.89333333333516,
+        "end_s": 80.85333333333566,
+        "proper": true
+      }
+    ]
+  },
+  "mild_power__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.213333333333255,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.193333333333435,
+        "end_s": 34.865333333333915,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.60933333333432,
+        "end_s": 58.2453333333348,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 69.0093333333352,
+        "end_s": 82.1493333333357,
+        "proper": true
+      }
+    ]
+  },
+  "mild_power__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.969333333333246,
+        "end_s": 25.145333333333546,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.98933333333392,
+        "end_s": 47.89733333333441,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.173333333334796,
+        "end_s": 70.97333333333528,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.70933333333565,
+        "end_s": 93.40133333333613,
+        "proper": true
+      }
+    ]
+  },
+  "mild_power__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.50933333333324,
+        "end_s": 25.75733333333357,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.909333333333954,
+        "end_s": 48.68933333333444,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.77733333333486,
+        "end_s": 72.71733333333535,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.03333333333573,
+        "end_s": 96.04533333333623,
+        "proper": true
+      }
+    ]
+  },
+  "mild_power__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.789333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.04933333333343,
+        "end_s": 34.5213333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.58533333333428,
+        "end_s": 57.597333333334774,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.85733333333516,
+        "end_s": 80.63733333333565,
+        "proper": true
+      }
+    ]
+  },
+  "mild_power__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.409333333333253,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.173333333333435,
+        "end_s": 34.4333333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.81733333333429,
+        "end_s": 57.81333333333478,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.43333333333518,
+        "end_s": 81.26933333333567,
+        "proper": true
+      }
+    ]
+  },
+  "mild_power__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.913333333333247,
+        "end_s": 24.605333333333526,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.6293333333339,
+        "end_s": 47.625333333334396,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 57.74133333333478,
+        "end_s": 70.61333333333526,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 81.08933333333566,
+        "end_s": 93.90533333333615,
+        "proper": true
+      }
+    ]
+  },
+  "mild_power__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.381333333333242,
+        "end_s": 25.23333333333355,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.80133333333395,
+        "end_s": 48.921333333334445,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.74133333333486,
+        "end_s": 72.59333333333534,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.53733333333575,
+        "end_s": 96.46133333333624,
+        "proper": true
+      }
+    ]
+  },
+  "mild_power__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.841333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.633333333333415,
+        "end_s": 34.23333333333389,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.47733333333428,
+        "end_s": 57.27333333333476,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.62533333333515,
+        "end_s": 81.12533333333566,
+        "proper": true
+      }
+    ]
+  },
+  "mild_power__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.66133333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.06533333333343,
+        "end_s": 34.613333333333905,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.28533333333431,
+        "end_s": 58.137333333334794,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.9013333333352,
+        "end_s": 82.34933333333571,
+        "proper": true
+      }
+    ]
+  },
+  "mild_push__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.293333333333242,
+        "end_s": 25.089333333333546,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.08133333333392,
+        "end_s": 48.00533333333441,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.06533333333479,
+        "end_s": 70.61333333333526,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.76533333333565,
+        "end_s": 93.68933333333614,
+        "proper": true
+      }
+    ]
+  },
+  "mild_push__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.905333333333235,
+        "end_s": 25.917333333333577,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.34133333333397,
+        "end_s": 49.28133333333446,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.79333333333486,
+        "end_s": 72.44933333333533,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.03333333333573,
+        "end_s": 95.92133333333622,
+        "proper": true
+      }
+    ]
+  },
+  "mild_push__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.429333333333252,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.401333333333405,
+        "end_s": 34.03733333333388,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.081333333334264,
+        "end_s": 56.96933333333475,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 66.94133333333512,
+        "end_s": 80.02533333333562,
+        "proper": true
+      }
+    ]
+  },
+  "mild_push__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.213333333333255,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.633333333333415,
+        "end_s": 34.413333333333895,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.961333333334295,
+        "end_s": 57.86933333333479,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.32533333333518,
+        "end_s": 81.48533333333567,
+        "proper": true
+      }
+    ]
+  },
+  "mild_push__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.969333333333246,
+        "end_s": 24.893333333333537,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.97333333333392,
+        "end_s": 48.129333333334415,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.2653333333348,
+        "end_s": 70.90133333333527,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.87333333333565,
+        "end_s": 93.61733333333613,
+        "proper": true
+      }
+    ]
+  },
+  "mild_push__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.50933333333324,
+        "end_s": 25.50533333333356,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.961333333333954,
+        "end_s": 49.121333333334455,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.921333333334864,
+        "end_s": 72.78933333333535,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.35733333333575,
+        "end_s": 96.17333333333623,
+        "proper": true
+      }
+    ]
+  },
+  "mild_push__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.789333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.905333333333424,
+        "end_s": 34.5413333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.74533333333429,
+        "end_s": 57.61733333333478,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.66133333333515,
+        "end_s": 80.69333333333564,
+        "proper": true
+      }
+    ]
+  },
+  "mild_push__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.409333333333253,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.02933333333343,
+        "end_s": 34.413333333333895,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.0173333333343,
+        "end_s": 57.797333333334784,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.23733333333517,
+        "end_s": 81.53733333333568,
+        "proper": true
+      }
+    ]
+  },
+  "mild_push__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.913333333333247,
+        "end_s": 25.037333333333542,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.04533333333392,
+        "end_s": 47.91333333333441,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.02933333333479,
+        "end_s": 70.64933333333526,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.70933333333565,
+        "end_s": 93.47333333333613,
+        "proper": true
+      }
+    ]
+  },
+  "mild_push__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.381333333333242,
+        "end_s": 25.72133333333357,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.21333333333396,
+        "end_s": 49.121333333334455,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.84933333333486,
+        "end_s": 72.41333333333533,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.88933333333573,
+        "end_s": 95.56133333333621,
+        "proper": true
+      }
+    ]
+  },
+  "mild_push__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.841333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.921333333333425,
+        "end_s": 34.4693333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.52933333333428,
+        "end_s": 57.20133333333476,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.30133333333514,
+        "end_s": 80.51333333333564,
+        "proper": true
+      }
+    ]
+  },
+  "mild_push__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.66133333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.37333333333344,
+        "end_s": 34.72133333333391,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.249333333334306,
+        "end_s": 57.86933333333479,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.39733333333518,
+        "end_s": 81.39333333333568,
+        "proper": true
+      }
+    ]
+  },
+  "mild_vehicle__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.165333333333244,
+        "end_s": 25.377333333333556,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.54933333333394,
+        "end_s": 48.581333333334435,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.89333333333482,
+        "end_s": 71.6933333333353,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.58133333333572,
+        "end_s": 95.77733333333622,
+        "proper": true
+      }
+    ]
+  },
+  "mild_vehicle__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.761333333333237,
+        "end_s": 27.32133333333363,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 38.04933333333403,
+        "end_s": 51.15333333333453,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 62.00933333333494,
+        "end_s": 75.47333333333545,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 86.57733333333587,
+        "end_s": 99.75333333333637,
+        "proper": true
+      }
+    ]
+  },
+  "mild_vehicle__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.357333333333253,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.2733333333334,
+        "end_s": 33.92933333333388,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.26133333333427,
+        "end_s": 57.633333333334775,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.82133333333516,
+        "end_s": 81.84533333333569,
+        "proper": true
+      }
+    ]
+  },
+  "mild_vehicle__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.129333333333244,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.58933333333345,
+        "end_s": 36.537333333333976,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.39333333333439,
+        "end_s": 60.965333333334904,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 71.6213333333353,
+        "end_s": 86.45333333333586,
+        "proper": true
+      }
+    ]
+  },
+  "mild_vehicle__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.381333333333242,
+        "end_s": 25.917333333333577,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.05333333333396,
+        "end_s": 48.90533333333445,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.98533333333483,
+        "end_s": 71.7293333333353,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.0053333333357,
+        "end_s": 95.2013333333362,
+        "proper": true
+      }
+    ]
+  },
+  "mild_vehicle__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.957333333333235,
+        "end_s": 26.83733333333361,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.36533333333401,
+        "end_s": 50.56133333333451,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.289333333334916,
+        "end_s": 73.92533333333539,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 84.8333333333358,
+        "end_s": 99.17733333333635,
+        "proper": true
+      }
+    ]
+  },
+  "mild_vehicle__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.237333333333243,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.985333333333465,
+        "end_s": 35.76533333333395,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.18533333333434,
+        "end_s": 59.181333333334834,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 69.40533333333522,
+        "end_s": 82.56533333333572,
+        "proper": true
+      }
+    ]
+  },
+  "mild_vehicle__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.777333333333237,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.937333333333502,
+        "end_s": 37.205333333334,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.89733333333441,
+        "end_s": 60.8573333333349,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 71.40533333333529,
+        "end_s": 85.44533333333582,
+        "proper": true
+      }
+    ]
+  },
+  "mild_vehicle__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.329333333333242,
+        "end_s": 25.413333333333558,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.92533333333395,
+        "end_s": 48.97733333333445,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.14533333333483,
+        "end_s": 72.16133333333532,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.61733333333572,
+        "end_s": 96.92933333333626,
+        "proper": true
+      }
+    ]
+  },
+  "mild_vehicle__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.849333333333236,
+        "end_s": 26.205333333333588,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.205333333334,
+        "end_s": 50.86533333333452,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.66533333333493,
+        "end_s": 74.93333333333543,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 85.85733333333584,
+        "end_s": 100.83333333333641,
+        "proper": true
+      }
+    ]
+  },
+  "mild_vehicle__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.121333333333233,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.38133333333348,
+        "end_s": 36.62933333333398,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.86933333333437,
+        "end_s": 59.90133333333486,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 70.32533333333525,
+        "end_s": 84.00533333333577,
+        "proper": true
+      }
+    ]
+  },
+  "mild_vehicle__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.30133333333323,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 24.13733333333351,
+        "end_s": 38.22933333333404,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 48.94133333333445,
+        "end_s": 62.045333333334945,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.91733333333535,
+        "end_s": 87.58533333333591,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.293333333333242,
+        "end_s": 25.25333333333355,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.26133333333393,
+        "end_s": 48.077333333334415,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.137333333334794,
+        "end_s": 70.72133333333527,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.70933333333565,
+        "end_s": 93.47333333333613,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.905333333333235,
+        "end_s": 26.04533333333358,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.449333333333975,
+        "end_s": 49.33733333333446,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.86533333333486,
+        "end_s": 72.82533333333535,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.32133333333574,
+        "end_s": 96.13733333333623,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.429333333333252,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.401333333333405,
+        "end_s": 33.98133333333388,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.00933333333426,
+        "end_s": 56.87733333333475,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 66.84933333333512,
+        "end_s": 79.75733333333561,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.213333333333255,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.689333333333416,
+        "end_s": 34.30533333333389,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.81733333333429,
+        "end_s": 57.50933333333477,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.94933333333516,
+        "end_s": 81.03333333333566,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.969333333333246,
+        "end_s": 25.00133333333354,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.08133333333392,
+        "end_s": 48.05733333333441,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.173333333334796,
+        "end_s": 70.80933333333527,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.78133333333565,
+        "end_s": 93.47333333333613,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.50933333333324,
+        "end_s": 25.54133333333356,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.997333333333955,
+        "end_s": 48.99333333333445,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.77733333333486,
+        "end_s": 72.71733333333535,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.26533333333575,
+        "end_s": 96.35333333333624,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.789333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.905333333333424,
+        "end_s": 34.5413333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.72933333333429,
+        "end_s": 57.597333333334774,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.64133333333515,
+        "end_s": 80.65733333333564,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.409333333333253,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.02933333333343,
+        "end_s": 34.413333333333895,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.9453333333343,
+        "end_s": 57.72533333333478,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.14533333333517,
+        "end_s": 81.21333333333567,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.913333333333247,
+        "end_s": 24.893333333333537,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.901333333333916,
+        "end_s": 47.7533333333344,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 57.86933333333479,
+        "end_s": 70.48533333333526,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.58533333333564,
+        "end_s": 93.38133333333613,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.381333333333242,
+        "end_s": 25.629333333333566,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.12533333333396,
+        "end_s": 49.04933333333445,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.757333333334856,
+        "end_s": 72.39333333333533,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.92533333333573,
+        "end_s": 95.74133333333621,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.841333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.905333333333424,
+        "end_s": 34.5053333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.56533333333428,
+        "end_s": 57.36533333333477,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.46133333333515,
+        "end_s": 80.54933333333564,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.66133333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.33733333333344,
+        "end_s": 34.88133333333391,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.35733333333431,
+        "end_s": 58.1573333333348,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.6853333333352,
+        "end_s": 81.46533333333568,
+        "proper": true
+      }
+    ]
+  },
+  "normal_sluggish__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.157333333333233,
+        "end_s": 26.925333333333615,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.42133333333401,
+        "end_s": 50.88533333333452,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.44933333333492,
+        "end_s": 74.55333333333542,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 85.04933333333581,
+        "end_s": 98.47733333333632,
+        "proper": true
+      }
+    ]
+  },
+  "normal_sluggish__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.805333333333225,
+        "end_s": 27.645333333333642,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 38.55333333333405,
+        "end_s": 52.037333333334566,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 63.10533333333498,
+        "end_s": 76.9133333333355,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 87.94533333333592,
+        "end_s": 101.46533333333643,
+        "proper": true
+      }
+    ]
+  },
+  "normal_sluggish__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.273333333333243,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.733333333333455,
+        "end_s": 35.961333333333954,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.493333333334355,
+        "end_s": 59.973333333334864,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 70.44933333333526,
+        "end_s": 84.07733333333577,
+        "proper": true
+      }
+    ]
+  },
+  "normal_sluggish__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.969333333333246,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.965333333333465,
+        "end_s": 36.60933333333398,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.6453333333344,
+        "end_s": 61.053333333334905,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.03333333333532,
+        "end_s": 85.94933333333584,
+        "proper": true
+      }
+    ]
+  },
+  "normal_sluggish__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.813333333333237,
+        "end_s": 26.5293333333336,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.113333333334,
+        "end_s": 50.74133333333452,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.36133333333492,
+        "end_s": 74.55333333333542,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 84.99333333333581,
+        "end_s": 98.33333333333631,
+        "proper": true
+      }
+    ]
+  },
+  "normal_sluggish__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.38933333333323,
+        "end_s": 27.08933333333362,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 38.069333333334036,
+        "end_s": 51.72933333333455,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 63.06933333333498,
+        "end_s": 76.55333333333549,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 87.62133333333591,
+        "end_s": 101.46533333333643,
+        "proper": true
+      }
+    ]
+  },
+  "normal_sluggish__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.56133333333324,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.201333333333473,
+        "end_s": 36.52133333333398,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.22933333333438,
+        "end_s": 60.8213333333349,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 71.3493333333353,
+        "end_s": 84.9053333333358,
+        "proper": true
+      }
+    ]
+  },
+  "normal_sluggish__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.401333333333241,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.561333333333486,
+        "end_s": 36.55733333333398,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.6093333333344,
+        "end_s": 60.9813333333349,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 71.88933333333532,
+        "end_s": 85.92933333333585,
+        "proper": true
+      }
+    ]
+  },
+  "normal_sluggish__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.761333333333237,
+        "end_s": 26.477333333333597,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.953333333333994,
+        "end_s": 50.3613333333345,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.001333333334905,
+        "end_s": 74.2853333333354,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 84.88533333333581,
+        "end_s": 98.33333333333631,
+        "proper": true
+      }
+    ]
+  },
+  "normal_sluggish__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.265333333333231,
+        "end_s": 27.161333333333623,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 38.17733333333404,
+        "end_s": 51.549333333334545,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 62.85333333333497,
+        "end_s": 75.99333333333547,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 87.08133333333589,
+        "end_s": 100.27733333333639,
+        "proper": true
+      }
+    ]
+  },
+  "normal_sluggish__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.777333333333237,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.34533333333348,
+        "end_s": 36.59333333333398,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.15733333333438,
+        "end_s": 60.67733333333489,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 71.29733333333529,
+        "end_s": 85.08533333333581,
+        "proper": true
+      }
+    ]
+  },
+  "normal_sluggish__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.43733333333324,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.685333333333492,
+        "end_s": 36.88133333333399,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.89733333333441,
+        "end_s": 61.18133333333491,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.23333333333532,
+        "end_s": 85.91333333333584,
+        "proper": true
+      }
+    ]
+  },
+  "normal_unequal_sides__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.157333333333233,
+        "end_s": 26.457333333333597,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.241333333334005,
+        "end_s": 50.48933333333451,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.36133333333492,
+        "end_s": 74.2653333333354,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 85.12133333333581,
+        "end_s": 98.29733333333631,
+        "proper": true
+      }
+    ]
+  },
+  "normal_unequal_sides__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.641333333333227,
+        "end_s": 26.909333333333613,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 38.033333333334035,
+        "end_s": 51.10133333333453,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 62.40533333333496,
+        "end_s": 75.48933333333545,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 86.59733333333587,
+        "end_s": 99.88133333333637,
+        "proper": true
+      }
+    ]
+  },
+  "normal_unequal_sides__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.365333333333242,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.87733333333346,
+        "end_s": 36.485333333333976,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.06933333333438,
+        "end_s": 60.965333333334904,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 71.4933333333353,
+        "end_s": 85.44533333333582,
+        "proper": true
+      }
+    ]
+  },
+  "normal_unequal_sides__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.969333333333246,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.949333333333463,
+        "end_s": 36.42933333333397,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.48133333333439,
+        "end_s": 61.18133333333491,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.16133333333532,
+        "end_s": 85.89333333333585,
+        "proper": true
+      }
+    ]
+  },
+  "normal_unequal_sides__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.869333333333236,
+        "end_s": 26.24133333333359,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.113333333334,
+        "end_s": 50.3253333333345,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.305333333334914,
+        "end_s": 74.0493333333354,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 84.7613333333358,
+        "end_s": 97.8293333333363,
+        "proper": true
+      }
+    ]
+  },
+  "normal_unequal_sides__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.209333333333232,
+        "end_s": 26.441333333333596,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.70933333333402,
+        "end_s": 50.88533333333452,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 62.133333333334946,
+        "end_s": 74.91333333333543,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 85.94933333333584,
+        "end_s": 99.28533333333635,
+        "proper": true
+      }
+    ]
+  },
+  "normal_unequal_sides__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.797333333333237,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.453333333333482,
+        "end_s": 37.061333333334,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.825333333334406,
+        "end_s": 61.757333333334934,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.34133333333533,
+        "end_s": 86.27333333333586,
+        "proper": true
+      }
+    ]
+  },
+  "normal_unequal_sides__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.201333333333244,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.273333333333476,
+        "end_s": 36.59333333333398,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.6973333333344,
+        "end_s": 61.32533333333492,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.28533333333533,
+        "end_s": 86.03733333333585,
+        "proper": true
+      }
+    ]
+  },
+  "normal_unequal_sides__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.797333333333237,
+        "end_s": 26.02533333333358,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.84533333333399,
+        "end_s": 49.80533333333448,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 60.7853333333349,
+        "end_s": 73.63733333333538,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 84.54533333333579,
+        "end_s": 97.64933333333629,
+        "proper": true
+      }
+    ]
+  },
+  "normal_unequal_sides__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.137333333333233,
+        "end_s": 26.657333333333604,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.94133333333403,
+        "end_s": 51.245333333334536,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 62.72933333333497,
+        "end_s": 75.76133333333546,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 87.02933333333588,
+        "end_s": 100.25733333333639,
+        "proper": true
+      }
+    ]
+  },
+  "normal_unequal_sides__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.833333333333236,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.489333333333484,
+        "end_s": 37.077333333333996,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.6973333333344,
+        "end_s": 61.48533333333492,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.14133333333533,
+        "end_s": 86.34533333333586,
+        "proper": true
+      }
+    ]
+  },
+  "normal_unequal_sides__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "unequal_sides",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.54533333333324,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.66933333333349,
+        "end_s": 36.88133333333399,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.89733333333441,
+        "end_s": 61.41333333333492,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 72.42933333333534,
+        "end_s": 86.21733333333586,
+        "proper": true
+      }
+    ]
+  },
+  "normal_weak_left_turn__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "weak_left_turn",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.905333333333235,
+        "end_s": 26.74533333333361,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.241333333334005,
+        "end_s": 50.92133333333452,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.48533333333492,
+        "end_s": 74.91333333333543,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 85.38933333333583,
+        "end_s": 99.06933333333635,
+        "proper": true
+      }
+    ]
+  },
+  "normal_weak_left_turn__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "weak_left_turn",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.517333333333228,
+        "end_s": 27.30533333333363,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 38.21333333333404,
+        "end_s": 51.85733333333456,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 62.90933333333498,
+        "end_s": 76.44533333333548,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 87.4613333333359,
+        "end_s": 100.8173333333364,
+        "proper": true
+      }
+    ]
+  },
+  "normal_weak_left_turn__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "weak_left_turn",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.825333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.28133333333344,
+        "end_s": 35.33333333333393,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.86133333333433,
+        "end_s": 59.20133333333484,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 69.67733333333523,
+        "end_s": 83.12133333333574,
+        "proper": true
+      }
+    ]
+  },
+  "normal_weak_left_turn__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "weak_left_turn",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.60933333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.62533333333345,
+        "end_s": 35.87333333333395,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.88933333333437,
+        "end_s": 60.173333333334874,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 71.15333333333528,
+        "end_s": 84.7053333333358,
+        "proper": true
+      }
+    ]
+  },
+  "normal_weak_left_turn__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "weak_left_turn",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.54533333333324,
+        "end_s": 26.4933333333336,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.097333333334,
+        "end_s": 50.97333333333452,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.57733333333493,
+        "end_s": 75.02133333333543,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 85.48133333333583,
+        "end_s": 99.01733333333634,
+        "proper": true
+      }
+    ]
+  },
+  "normal_weak_left_turn__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "weak_left_turn",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.085333333333233,
+        "end_s": 26.74533333333361,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.72533333333402,
+        "end_s": 51.209333333334534,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 62.49333333333496,
+        "end_s": 75.66933333333546,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 86.74133333333587,
+        "end_s": 100.38533333333639,
+        "proper": true
+      }
+    ]
+  },
+  "normal_weak_left_turn__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "weak_left_turn",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.165333333333244,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.805333333333458,
+        "end_s": 35.87333333333395,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.56533333333436,
+        "end_s": 59.921333333334864,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 70.44933333333526,
+        "end_s": 83.91333333333577,
+        "proper": true
+      }
+    ]
+  },
+  "normal_weak_left_turn__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "weak_left_turn",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.877333333333247,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.057333333333467,
+        "end_s": 36.01733333333396,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.06933333333438,
+        "end_s": 60.40533333333488,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 71.3133333333353,
+        "end_s": 84.92133333333581,
+        "proper": true
+      }
+    ]
+  },
+  "normal_weak_left_turn__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "weak_left_turn",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.48933333333324,
+        "end_s": 26.441333333333596,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.93333333333399,
+        "end_s": 50.61333333333451,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.253333333334915,
+        "end_s": 74.71733333333542,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 85.31733333333582,
+        "end_s": 98.96133333333634,
+        "proper": true
+      }
+    ]
+  },
+  "normal_weak_left_turn__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "weak_left_turn",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.957333333333235,
+        "end_s": 27.06933333333362,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 38.069333333334036,
+        "end_s": 51.67733333333455,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 62.96133333333498,
+        "end_s": 76.20933333333548,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 87.2613333333359,
+        "end_s": 100.76133333333641,
+        "proper": true
+      }
+    ]
+  },
+  "normal_weak_left_turn__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "weak_left_turn",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.237333333333243,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.805333333333458,
+        "end_s": 35.80133333333395,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.34933333333435,
+        "end_s": 59.59733333333485,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 70.21733333333525,
+        "end_s": 83.82533333333576,
+        "proper": true
+      }
+    ]
+  },
+  "normal_weak_left_turn__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "weak_left_turn",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 12.113333333333244,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.34533333333348,
+        "end_s": 36.41333333333397,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.42933333333439,
+        "end_s": 60.67733333333489,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 71.74533333333531,
+        "end_s": 85.31733333333582,
+        "proper": true
+      }
+    ]
+  },
+  "strong_light__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.309333333333242,
+        "end_s": 25.305333333333554,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.27733333333393,
+        "end_s": 48.25733333333442,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.2813333333348,
+        "end_s": 70.75733333333527,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.67333333333565,
+        "end_s": 93.14933333333612,
+        "proper": true
+      }
+    ]
+  },
+  "strong_light__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.833333333333236,
+        "end_s": 25.829333333333572,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.30533333333397,
+        "end_s": 49.48133333333447,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 60.10133333333487,
+        "end_s": 72.62933333333534,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.81733333333572,
+        "end_s": 95.3813333333362,
+        "proper": true
+      }
+    ]
+  },
+  "strong_light__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.373333333333253,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.345333333333404,
+        "end_s": 33.96533333333388,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.00933333333426,
+        "end_s": 56.86133333333475,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 66.79733333333512,
+        "end_s": 79.72133333333561,
+        "proper": true
+      }
+    ]
+  },
+  "strong_light__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.265333333333254,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.83333333333342,
+        "end_s": 34.5213333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.0333333333343,
+        "end_s": 57.797333333334784,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.30933333333518,
+        "end_s": 81.34133333333567,
+        "proper": true
+      }
+    ]
+  },
+  "strong_light__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.969333333333246,
+        "end_s": 25.017333333333543,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.153333333333926,
+        "end_s": 48.129333333334415,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 58.337333333334804,
+        "end_s": 71.08133333333528,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 81.19733333333566,
+        "end_s": 93.99333333333615,
+        "proper": true
+      }
+    ]
+  },
+  "strong_light__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.50933333333324,
+        "end_s": 25.46933333333356,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.945333333333956,
+        "end_s": 48.79733333333444,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.57733333333485,
+        "end_s": 72.08933333333532,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.70933333333572,
+        "end_s": 95.56133333333621,
+        "proper": true
+      }
+    ]
+  },
+  "strong_light__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.789333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.921333333333425,
+        "end_s": 34.613333333333905,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.78133333333429,
+        "end_s": 57.68933333333478,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.91333333333516,
+        "end_s": 80.90933333333565,
+        "proper": true
+      }
+    ]
+  },
+  "strong_light__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.393333333333253,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.905333333333424,
+        "end_s": 34.413333333333895,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.0173333333343,
+        "end_s": 57.72533333333478,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.25333333333518,
+        "end_s": 81.19733333333566,
+        "proper": true
+      }
+    ]
+  },
+  "strong_light__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.897333333333247,
+        "end_s": 24.893333333333537,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.901333333333916,
+        "end_s": 47.7173333333344,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 57.77733333333478,
+        "end_s": 70.30533333333526,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.36933333333563,
+        "end_s": 93.23733333333612,
+        "proper": true
+      }
+    ]
+  },
+  "strong_light__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.365333333333242,
+        "end_s": 25.46933333333356,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 35.92533333333395,
+        "end_s": 49.121333333334455,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.921333333334864,
+        "end_s": 72.88133333333535,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 83.82533333333576,
+        "end_s": 96.69333333333626,
+        "proper": true
+      }
+    ]
+  },
+  "strong_light__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.825333333333248,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.957333333333427,
+        "end_s": 34.5413333333339,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.621333333334285,
+        "end_s": 57.41733333333477,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.55333333333515,
+        "end_s": 80.78133333333565,
+        "proper": true
+      }
+    ]
+  },
+  "strong_light__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.60933333333325,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 22.193333333333435,
+        "end_s": 34.72133333333391,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.249333333334306,
+        "end_s": 58.3173333333348,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 69.04533333333521,
+        "end_s": 82.49333333333571,
+        "proper": true
+      }
+    ]
+  },
+  "whiteout_3s__s601__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.293333333333242,
+        "end_s": 27.017333333333617,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.00533333333399,
+        "end_s": 49.82133333333448,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.88533333333486,
+        "end_s": 72.41333333333533,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.38533333333571,
+        "end_s": 95.1453333333362,
+        "proper": true
+      }
+    ]
+  },
+  "whiteout_3s__s601__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.905333333333235,
+        "end_s": 27.789333333333648,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 38.19333333333404,
+        "end_s": 51.13733333333453,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.66533333333493,
+        "end_s": 74.50133333333541,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 85.01333333333581,
+        "end_s": 97.8293333333363,
+        "proper": true
+      }
+    ]
+  },
+  "whiteout_3s__s601__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.193333333333232,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.16533333333347,
+        "end_s": 35.72933333333395,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 45.753333333334325,
+        "end_s": 58.56933333333481,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 68.56133333333518,
+        "end_s": 81.48533333333567,
+        "proper": true
+      }
+    ]
+  },
+  "whiteout_3s__s601__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.049333333333234,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.525333333333485,
+        "end_s": 35.909333333333954,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.42133333333435,
+        "end_s": 59.181333333334834,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 69.62133333333523,
+        "end_s": 82.54533333333572,
+        "proper": true
+      }
+    ]
+  },
+  "whiteout_3s__s607__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.969333333333246,
+        "end_s": 26.80133333333361,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.88133333333399,
+        "end_s": 49.85733333333448,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.973333333334864,
+        "end_s": 72.59333333333534,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.54533333333572,
+        "end_s": 95.2373333333362,
+        "proper": true
+      }
+    ]
+  },
+  "whiteout_3s__s607__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.50933333333324,
+        "end_s": 27.37733333333363,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.833333333334025,
+        "end_s": 50.705333333334515,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.46933333333492,
+        "end_s": 74.3013333333354,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 84.8493333333358,
+        "end_s": 97.8813333333363,
+        "proper": true
+      }
+    ]
+  },
+  "whiteout_3s__s607__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.517333333333228,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.63333333333349,
+        "end_s": 36.249333333333965,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.457333333334354,
+        "end_s": 59.32533333333484,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 69.35333333333521,
+        "end_s": 82.34933333333571,
+        "proper": true
+      }
+    ]
+  },
+  "whiteout_3s__s607__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.481333333333229,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 24.11733333333351,
+        "end_s": 36.55733333333398,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.06933333333438,
+        "end_s": 59.921333333334864,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 70.30533333333526,
+        "end_s": 83.21333333333574,
+        "proper": true
+      }
+    ]
+  },
+  "whiteout_3s__s613__ccw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.913333333333247,
+        "end_s": 26.637333333333604,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 36.62933333333398,
+        "end_s": 49.44533333333447,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 59.57733333333485,
+        "end_s": 72.19733333333532,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 82.2773333333357,
+        "end_s": 95.09333333333619,
+        "proper": true
+      }
+    ]
+  },
+  "whiteout_3s__s613__ccw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 12.381333333333242,
+        "end_s": 27.34133333333363,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 37.833333333334025,
+        "end_s": 50.84933333333452,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 61.57733333333493,
+        "end_s": 74.2133333333354,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 84.7413333333358,
+        "end_s": 97.41333333333628,
+        "proper": true
+      }
+    ]
+  },
+  "whiteout_3s__s613__cw__a5b_v4": {
+    "arm": "a5b_v4",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.625333333333227,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 23.705333333333492,
+        "end_s": 36.26933333333397,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 46.31333333333435,
+        "end_s": 59.129333333334834,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 69.22533333333521,
+        "end_s": 82.32933333333571,
+        "proper": true
+      }
+    ]
+  },
+  "whiteout_3s__s613__cw__direct_v2": {
+    "arm": "direct_v2",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 13.481333333333229,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 24.18933333333351,
+        "end_s": 36.60933333333398,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 47.10533333333438,
+        "end_s": 59.86533333333486,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 70.39733333333525,
+        "end_s": 83.42933333333575,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s613__ccw__a5b_dither": {
+    "arm": "a5b_dither",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 13.173333333333233,
+        "end_s": 27.557333333333638,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 38.60933333333406,
+        "end_s": 52.037333333334566,
+        "proper": true
+      }
+    ]
+  },
+  "mild_combined_bright_sluggish__s613__cw__a5b_dither": {
+    "arm": "a5b_dither",
+    "vehicle": "sluggish",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 14.145333333333221,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 25.44933333333356,
+        "end_s": 39.59733333333409,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 50.001333333334486,
+        "end_s": 63.449333333335,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 74.46533333333541,
+        "end_s": 89.18933333333597,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s613__ccw__a5b_dither": {
+    "arm": "a5b_dither",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "EN",
+        "start_s": 11.913333333333247,
+        "end_s": 24.92933333333354,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 34.93733333333392,
+        "end_s": 47.789333333334405,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 57.90533333333479,
+        "end_s": 70.59333333333527,
+        "proper": true
+      },
+      {
+        "corner": "ES",
+        "start_s": 80.67333333333565,
+        "end_s": 93.50933333333613,
+        "proper": true
+      }
+    ]
+  },
+  "normal_field_estimate__s613__cw__a5b_dither": {
+    "arm": "a5b_dither",
+    "vehicle": "field_estimate",
+    "corners": [
+      {
+        "corner": "ES",
+        "start_s": 0.02,
+        "end_s": 11.861333333333247,
+        "proper": true
+      },
+      {
+        "corner": "WS",
+        "start_s": 21.921333333333425,
+        "end_s": 34.577333333333904,
+        "proper": true
+      },
+      {
+        "corner": "WN",
+        "start_s": 44.621333333334285,
+        "end_s": 57.48933333333477,
+        "proper": true
+      },
+      {
+        "corner": "EN",
+        "start_s": 67.58933333333515,
+        "end_s": 80.70933333333565,
+        "proper": true
+      }
+    ]
+  }
+}

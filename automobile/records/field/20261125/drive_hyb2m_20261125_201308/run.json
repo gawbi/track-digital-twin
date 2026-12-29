@@ -1,0 +1,60 @@
+{
+  "settings": {
+    "vision": true,
+    "horn_pin": 12,
+    "stop_on_return": true,
+    "controller": "hyb2m",
+    "direction": "ccw",
+    "cnn_mixer": "team"
+  },
+  "result": {
+    "frames": 2800,
+    "frames_saved": 934,
+    "frames_dropped": 0,
+    "stop_reason": "returned_to_start",
+    "decisions": [
+      {
+        "t": 1.9782290846811266,
+        "junction": "east",
+        "came_from": "S",
+        "exit_arm": "N",
+        "move": "straight",
+        "source": "default"
+      },
+      {
+        "t": 22.658235555197162,
+        "junction": "north",
+        "came_from": "E",
+        "exit_arm": "S",
+        "move": "left",
+        "source": "command"
+      },
+      {
+        "t": 35.51189112872696,
+        "junction": "center",
+        "came_from": "N",
+        "exit_arm": "W",
+        "move": "right",
+        "source": "rule"
+      },
+      {
+        "t": 49.3001307046332,
+        "junction": "west",
+        "came_from": "E",
+        "exit_arm": "S",
+        "move": "left",
+        "source": "default"
+      },
+      {
+        "t": 75.24326909793368,
+        "junction": "south",
+        "came_from": "W",
+        "exit_arm": "E",
+        "move": "straight",
+        "source": "default"
+      }
+    ]
+  },
+  "has_manifest": true,
+  "has_summary": true
+}

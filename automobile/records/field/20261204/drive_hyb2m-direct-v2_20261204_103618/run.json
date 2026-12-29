@@ -1,0 +1,18 @@
+{
+  "settings": {
+    "south_demo_route": true,
+    "vision": true,
+    "horn_pin": 12,
+    "stop_on_return": true,
+    "west_early_pivot": true,
+    "south_early_pivot": true,
+    "controller": "hyb2m-direct-v2",
+    "direction": "cw",
+    "cnn_mixer": "direct"
+  },
+  "result": {
+    "decisions": []
+  },
+  "has_manifest": true,
+  "has_summary": false
+}

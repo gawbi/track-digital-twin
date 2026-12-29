@@ -1,0 +1,62 @@
+{
+  "output": "..\\pi_log_analysis_20261125\\single_pivot_exit\\west_cw_auto\\sim_hyb2m_20261125_201322",
+  "stop_reason": "junctions_done",
+  "frames": 260,
+  "mode": "sim",
+  "script": null,
+  "direction_changes": [],
+  "corners": [],
+  "side_fixes": [],
+  "vision": null,
+  "frames_saved": 0,
+  "frames_dropped": 0,
+  "decisions": [
+    {
+      "t": 2.2186666666666683,
+      "junction": "west",
+      "came_from": "E",
+      "move": "right",
+      "exit_arm": "N",
+      "source": "default",
+      "options": [
+        "left",
+        "right"
+      ],
+      "note": "",
+      "command": null
+    }
+  ],
+  "policy_log": [
+    {
+      "t": 2.2186666666666683,
+      "event": "junction_decision",
+      "junction": "west",
+      "came_from": "E",
+      "options": [
+        "left",
+        "right"
+      ],
+      "move": "right",
+      "exit_arm": "N",
+      "source": "default",
+      "note": "",
+      "command": null
+    }
+  ],
+  "interrupts": [],
+  "sim": {
+    "outcome": "stopped",
+    "min_margin_cm": 1.407301764757591,
+    "passages": [
+      {
+        "junction": "west",
+        "came_from": "E",
+        "t": 3.7439999999999998,
+        "exit_arm": "N",
+        "t_out": 14.510666666666586
+      }
+    ],
+    "stop_lines": [],
+    "orchestrator": []
+  }
+}

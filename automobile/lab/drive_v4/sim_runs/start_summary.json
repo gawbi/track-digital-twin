@@ -1,0 +1,23 @@
+{
+  "scenario": "start",
+  "outcome": "lap_complete",
+  "sim_s": 117.06666666666666,
+  "progress_cm": 646.5144429040695,
+  "route_cm": 646.0140586101134,
+  "min_margin_cm": 0.3577044403682095,
+  "frames_margin_below_0": 0,
+  "frames_margin_below_minus3": 0,
+  "reasons": {
+    "road_lost_hold": 2,
+    "drive": 1754
+  },
+  "wall_s": 374.0634121000039,
+  "plant": {
+    "deadband": 0.28,
+    "gain": 15.0,
+    "track": 13.0,
+    "yaw_eff": 0.85,
+    "left_bias": 0.0
+  },
+  "video": "start.mp4"
+}

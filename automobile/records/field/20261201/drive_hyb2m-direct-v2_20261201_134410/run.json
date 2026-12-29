@@ -1,0 +1,93 @@
+{
+  "settings": {
+    "vision": true,
+    "horn_pin": 12,
+    "stop_on_return": true,
+    "west_early_pivot": true,
+    "controller": "hyb2m-direct-v2",
+    "direction": "ccw",
+    "cnn_mixer": "direct"
+  },
+  "result": {
+    "frames": 5077,
+    "frames_saved": 1693,
+    "frames_dropped": 0,
+    "stop_reason": "ssh_hangup",
+    "decisions": [
+      {
+        "t": 2.214105382821884,
+        "junction": "east",
+        "came_from": "S",
+        "exit_arm": "N",
+        "move": "straight",
+        "source": "default"
+      },
+      {
+        "t": 22.296515219479755,
+        "junction": "north",
+        "came_from": "E",
+        "exit_arm": "W",
+        "move": "straight",
+        "source": "command"
+      },
+      {
+        "t": 42.34837972548093,
+        "junction": "west",
+        "came_from": "N",
+        "exit_arm": "S",
+        "move": "straight",
+        "source": "default"
+      },
+      {
+        "t": 62.0960427307918,
+        "junction": "south",
+        "came_from": "W",
+        "exit_arm": "N",
+        "move": "left",
+        "source": "command"
+      },
+      {
+        "t": 75.21548947021576,
+        "junction": "center",
+        "came_from": "S",
+        "exit_arm": "E",
+        "move": "right",
+        "source": "rule"
+      },
+      {
+        "t": 88.76934991436167,
+        "junction": "east",
+        "came_from": "W",
+        "exit_arm": "N",
+        "move": "left",
+        "source": "default"
+      },
+      {
+        "t": 112.31818883209377,
+        "junction": "north",
+        "came_from": "E",
+        "exit_arm": "W",
+        "move": "straight",
+        "source": "command"
+      },
+      {
+        "t": 133.16562101691036,
+        "junction": "west",
+        "came_from": "N",
+        "exit_arm": "S",
+        "move": "straight",
+        "source": "default"
+      },
+      {
+        "t": 156.17889566746894,
+        "junction": "south",
+        "came_from": "W",
+        "exit_arm": "E",
+        "move": "straight",
+        "source": "default"
+      }
+    ]
+  },
+  "has_manifest": true,
+  "has_summary": true
+}

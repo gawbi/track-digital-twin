@@ -1,0 +1,17 @@
+{
+  "settings": {
+    "vision": true,
+    "controller": "hyb2m",
+    "direction": "cw",
+    "cnn_mixer": "team"
+  },
+  "result": {
+    "frames": 4414,
+    "frames_saved": 1472,
+    "frames_dropped": 0,
+    "stop_reason": "ctrl_c",
+    "decisions": []
+  },
+  "has_manifest": true,
+  "has_summary": true
+}

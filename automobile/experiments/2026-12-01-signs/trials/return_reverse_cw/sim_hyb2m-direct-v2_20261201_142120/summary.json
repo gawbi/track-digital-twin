@@ -1,0 +1,328 @@
+{
+  "output": "..\\pi_log_analysis_20261201\\return_reverse_cw\\sim_hyb2m-direct-v2_20261201_142120",
+  "stop_reason": "returned_to_start",
+  "frames": 1960,
+  "mode": "sim",
+  "script": {
+    "spec": "reverse",
+    "fired": [
+      {
+        "t": 8.075999999999969,
+        "event": "direction",
+        "spec": {
+          "kind": "direction",
+          "junction": "south",
+          "arm": "E",
+          "move": "right",
+          "at_cm": 60.0
+        }
+      },
+      {
+        "t": 39.414666666667216,
+        "event": "direction",
+        "spec": {
+          "kind": "direction",
+          "junction": "east",
+          "arm": "W",
+          "move": "left",
+          "at_cm": 60.0
+        }
+      }
+    ],
+    "not_fired": []
+  },
+  "direction_changes": [
+    {
+      "t": 57.33866666666708,
+      "junction": "east",
+      "exit_arm": "N",
+      "old": "cw",
+      "new": "ccw"
+    }
+  ],
+  "corners": [
+    {
+      "t": 4.853333333333326,
+      "side": "S"
+    },
+    {
+      "t": 62.74666666666704,
+      "side": "N"
+    },
+    {
+      "t": 86.32000000000019,
+      "side": "W"
+    },
+    {
+      "t": 109.20000000000002,
+      "side": "S"
+    },
+    {
+      "t": 132.77333333333317,
+      "side": "E"
+    }
+  ],
+  "side_fixes": [],
+  "vision": null,
+  "frames_saved": 0,
+  "frames_dropped": 0,
+  "decisions": [
+    {
+      "t": 11.717333333333274,
+      "junction": "south",
+      "came_from": "E",
+      "move": "right",
+      "exit_arm": "N",
+      "source": "command",
+      "options": [
+        "straight",
+        "right"
+      ],
+      "note": "",
+      "command": {
+        "t": 8.075999999999969,
+        "move": "right",
+        "source": "sign"
+      }
+    },
+    {
+      "t": 27.80266666666709,
+      "junction": "center",
+      "came_from": "S",
+      "move": "right",
+      "exit_arm": "E",
+      "source": "rule",
+      "options": [
+        "straight",
+        "left",
+        "right"
+      ],
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 43.333333333333854,
+      "junction": "east",
+      "came_from": "W",
+      "move": "left",
+      "exit_arm": "N",
+      "source": "command",
+      "options": [
+        "left",
+        "right"
+      ],
+      "note": "",
+      "command": {
+        "t": 39.414666666667216,
+        "move": "left",
+        "source": "sign"
+      }
+    },
+    {
+      "t": 70.02666666666698,
+      "junction": "north",
+      "came_from": "E",
+      "move": "straight",
+      "exit_arm": "W",
+      "source": "default",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 93.5306666666668,
+      "junction": "west",
+      "came_from": "N",
+      "move": "straight",
+      "exit_arm": "S",
+      "source": "default",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 116.61866666666663,
+      "junction": "south",
+      "came_from": "W",
+      "move": "straight",
+      "exit_arm": "E",
+      "source": "default",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "note": "",
+      "command": null
+    }
+  ],
+  "policy_log": [
+    {
+      "t": 8.075999999999969,
+      "event": "command_queued",
+      "move": "right",
+      "source": "sign"
+    },
+    {
+      "t": 11.717333333333274,
+      "event": "junction_decision",
+      "junction": "south",
+      "came_from": "E",
+      "options": [
+        "straight",
+        "right"
+      ],
+      "move": "right",
+      "exit_arm": "N",
+      "source": "command",
+      "note": "",
+      "command": {
+        "t": 8.075999999999969,
+        "move": "right",
+        "source": "sign"
+      }
+    },
+    {
+      "t": 27.80266666666709,
+      "event": "junction_decision",
+      "junction": "center",
+      "came_from": "S",
+      "options": [
+        "straight",
+        "left",
+        "right"
+      ],
+      "move": "right",
+      "exit_arm": "E",
+      "source": "rule",
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 39.414666666667216,
+      "event": "command_queued",
+      "move": "left",
+      "source": "sign"
+    },
+    {
+      "t": 43.333333333333854,
+      "event": "junction_decision",
+      "junction": "east",
+      "came_from": "W",
+      "options": [
+        "left",
+        "right"
+      ],
+      "move": "left",
+      "exit_arm": "N",
+      "source": "command",
+      "note": "",
+      "command": {
+        "t": 39.414666666667216,
+        "move": "left",
+        "source": "sign"
+      }
+    },
+    {
+      "t": 70.02666666666698,
+      "event": "junction_decision",
+      "junction": "north",
+      "came_from": "E",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "move": "straight",
+      "exit_arm": "W",
+      "source": "default",
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 93.5306666666668,
+      "event": "junction_decision",
+      "junction": "west",
+      "came_from": "N",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "move": "straight",
+      "exit_arm": "S",
+      "source": "default",
+      "note": "",
+      "command": null
+    },
+    {
+      "t": 116.61866666666663,
+      "event": "junction_decision",
+      "junction": "south",
+      "came_from": "W",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "move": "straight",
+      "exit_arm": "E",
+      "source": "default",
+      "note": "",
+      "command": null
+    }
+  ],
+  "interrupts": [],
+  "sim": {
+    "outcome": "stopped",
+    "min_margin_cm": 0.7877002348575743,
+    "passages": [
+      {
+        "junction": "south",
+        "came_from": "E",
+        "t": 13.345333333333262,
+        "exit_arm": "N",
+        "t_out": 24.181333333333598
+      },
+      {
+        "junction": "center",
+        "came_from": "S",
+        "t": 28.91200000000047,
+        "exit_arm": "E",
+        "t_out": 39.69200000000055
+      },
+      {
+        "junction": "east",
+        "came_from": "W",
+        "t": 44.72000000000051,
+        "exit_arm": "N",
+        "t_out": 55.77733333333376
+      },
+      {
+        "junction": "north",
+        "came_from": "E",
+        "t": 71.69066666666697,
+        "exit_arm": "W",
+        "t_out": 79.09333333333358
+      },
+      {
+        "junction": "west",
+        "came_from": "N",
+        "t": 95.12533333333346,
+        "exit_arm": "S",
+        "t_out": 102.54400000000007
+      },
+      {
+        "junction": "south",
+        "came_from": "W",
+        "t": 118.21333333333328,
+        "exit_arm": "E",
+        "t_out": 125.68533333333322
+      }
+    ],
+    "stop_lines": [],
+    "orchestrator": []
+  }
+}

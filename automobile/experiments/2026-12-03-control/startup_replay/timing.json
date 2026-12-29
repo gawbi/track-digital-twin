@@ -1,0 +1,30 @@
+{
+  "cached": {
+    "controller_s": 0.6417910840000332,
+    "worker_s": 0.5695460439999351,
+    "combined_s": 1.2113371279999683,
+    "hashes": {
+      "cw": "223076883b0f63b0f18544691b6898d99c55b74750b351d23b7e0735ac75a6dd",
+      "ccw": "2963b1f18a924c7675ec071a9b5f116ed12ac3db6dcc94e007b43bd5bfa3e9f9"
+    }
+  },
+  "cached_repeat": {
+    "controller_s": 0.6478813539999919,
+    "worker_s": 0.5693359990000317,
+    "combined_s": 1.2172173530000236,
+    "hashes": {
+      "cw": "223076883b0f63b0f18544691b6898d99c55b74750b351d23b7e0735ac75a6dd",
+      "ccw": "2963b1f18a924c7675ec071a9b5f116ed12ac3db6dcc94e007b43bd5bfa3e9f9"
+    }
+  },
+  "baseline": {
+    "controller_s": 9.017904993000002,
+    "worker_s": 4.783107785999846,
+    "combined_s": 13.801012778999848,
+    "hashes": {
+      "cw": "223076883b0f63b0f18544691b6898d99c55b74750b351d23b7e0735ac75a6dd",
+      "ccw": "2963b1f18a924c7675ec071a9b5f116ed12ac3db6dcc94e007b43bd5bfa3e9f9"
+    }
+  },
+  "prepare_seconds": 8.4154
+}

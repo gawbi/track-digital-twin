@@ -1,0 +1,170 @@
+{
+  "sim_clean_off": {
+    "summary": "sim_clean_off\\sim_hyb2m-direct-v2_20261203_135112\\summary.json",
+    "min_margin_cm": 2.47356527371565,
+    "corrected_frames": 0,
+    "initial_pose": [
+      86.0,
+      39.0,
+      0.0
+    ],
+    "final_pose": [
+      21.643365017962147,
+      87.17944186891961,
+      -1.6451234315310617
+    ],
+    "simulated_corners": [
+      {
+        "t": 6.17066666666665,
+        "side": "N"
+      }
+    ]
+  },
+  "sim_clean_on": {
+    "summary": "sim_clean_on\\sim_hyb2m-direct-v2_20261203_135445\\summary.json",
+    "min_margin_cm": 2.47356527371565,
+    "corrected_frames": 0,
+    "initial_pose": [
+      86.0,
+      39.0,
+      0.0
+    ],
+    "final_pose": [
+      21.643365017962147,
+      87.17944186891961,
+      -1.6451234315310617
+    ],
+    "simulated_corners": [
+      {
+        "t": 6.17066666666665,
+        "side": "N"
+      }
+    ]
+  },
+  "sim_fault_off": {
+    "summary": "sim_fault_off\\sim_hyb2m-direct-v2_20261203_135112\\summary.json",
+    "min_margin_cm": -6.474913617586651,
+    "corrected_frames": 0,
+    "initial_pose": [
+      86.0,
+      39.0,
+      0.0
+    ],
+    "final_pose": [
+      29.088522590005706,
+      87.28127324078925,
+      -1.721162076704776
+    ],
+    "simulated_corners": [
+      {
+        "t": 8.042666666666635,
+        "side": "N"
+      }
+    ]
+  },
+  "sim_fault_off_x85": {
+    "summary": "sim_fault_off_x85\\sim_hyb2m-direct-v2_20261203_135445\\summary.json",
+    "min_margin_cm": -6.402020310766403,
+    "corrected_frames": 0,
+    "initial_pose": [
+      85.0,
+      39.0,
+      0.0
+    ],
+    "final_pose": [
+      29.255036920407022,
+      87.21889361412823,
+      -1.7154896482280089
+    ],
+    "simulated_corners": [
+      {
+        "t": 7.9733333333333025,
+        "side": "N"
+      }
+    ]
+  },
+  "sim_fault_off_x87": {
+    "summary": "sim_fault_off_x87\\sim_hyb2m-direct-v2_20261203_135445\\summary.json",
+    "min_margin_cm": -6.414808327716699,
+    "corrected_frames": 0,
+    "initial_pose": [
+      87.0,
+      39.0,
+      0.0
+    ],
+    "final_pose": [
+      29.27229463049775,
+      87.31109842110115,
+      -1.718735184810108
+    ],
+    "simulated_corners": [
+      {
+        "t": 8.181333333333301,
+        "side": "N"
+      }
+    ]
+  },
+  "sim_fault_on": {
+    "summary": "sim_fault_on\\sim_hyb2m-direct-v2_20261203_135445\\summary.json",
+    "min_margin_cm": 1.2457224186993585,
+    "corrected_frames": 22,
+    "initial_pose": [
+      86.0,
+      39.0,
+      0.0
+    ],
+    "final_pose": [
+      21.137247558049197,
+      87.041689765657,
+      -1.6495463086678988
+    ],
+    "simulated_corners": [
+      {
+        "t": 6.2399999999999824,
+        "side": "N"
+      }
+    ]
+  },
+  "sim_fault_on_x85": {
+    "summary": "sim_fault_on_x85\\sim_hyb2m-direct-v2_20261203_135445\\summary.json",
+    "min_margin_cm": 1.1469692939733562,
+    "corrected_frames": 22,
+    "initial_pose": [
+      85.0,
+      39.0,
+      0.0
+    ],
+    "final_pose": [
+      21.409480542561795,
+      87.06139014402709,
+      -1.6481775313599814
+    ],
+    "simulated_corners": [
+      {
+        "t": 6.2399999999999824,
+        "side": "N"
+      }
+    ]
+  },
+  "sim_fault_on_x87": {
+    "summary": "sim_fault_on_x87\\sim_hyb2m-direct-v2_20261203_135445\\summary.json",
+    "min_margin_cm": 1.2940398661437236,
+    "corrected_frames": 22,
+    "initial_pose": [
+      87.0,
+      39.0,
+      0.0
+    ],
+    "final_pose": [
+      21.647742986738496,
+      87.06669640945711,
+      -1.646102482389398
+    ],
+    "simulated_corners": [
+      {
+        "t": 6.309333333333315,
+        "side": "N"
+      }
+    ]
+  }
+}

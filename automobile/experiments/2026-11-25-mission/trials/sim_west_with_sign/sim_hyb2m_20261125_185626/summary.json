@@ -1,0 +1,83 @@
+{
+  "output": "sim_hyb2m_20261125_185626",
+  "stop_reason": "max_seconds",
+  "frames": 275,
+  "mode": "sim",
+  "script": null,
+  "direction_changes": [],
+  "corners": [],
+  "side_fixes": [],
+  "vision": {
+    "model": "signs",
+    "frames_offered": 69
+  },
+  "frames_saved": 0,
+  "frames_dropped": 0,
+  "decisions": [
+    {
+      "t": 3.813333333333333,
+      "junction": "west",
+      "came_from": "N",
+      "move": "left",
+      "exit_arm": "E",
+      "source": "command",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "note": "",
+      "command": {
+        "t": 3.813333333333333,
+        "move": "left",
+        "source": "vision_approach",
+        "junction": "west",
+        "arm": "N",
+        "votes": {
+          "left": 13
+        }
+      }
+    }
+  ],
+  "policy_log": [
+    {
+      "t": 3.813333333333333,
+      "event": "junction_decision",
+      "junction": "west",
+      "came_from": "N",
+      "options": [
+        "straight",
+        "left"
+      ],
+      "move": "left",
+      "exit_arm": "E",
+      "source": "command",
+      "note": "",
+      "command": {
+        "t": 3.813333333333333,
+        "move": "left",
+        "source": "vision_approach",
+        "junction": "west",
+        "arm": "N",
+        "votes": {
+          "left": 13
+        }
+      }
+    }
+  ],
+  "interrupts": [],
+  "sim": {
+    "outcome": "stopped",
+    "min_margin_cm": 1.7272474777358013,
+    "passages": [
+      {
+        "junction": "west",
+        "came_from": "N",
+        "t": 5.358666666666656,
+        "exit_arm": "E",
+        "t_out": 15.689333333333243
+      }
+    ],
+    "stop_lines": [],
+    "orchestrator": []
+  }
+}

@@ -12,3 +12,9 @@ docs/recording/*.large.auto.json
 runs/
 *.pt
 *.onnx
+
+# automobile/은 원철님 저장소 원본이라 자체 .gitignore를 따른다. 위 규칙이 그쪽 추적 파일(모델·주행 기록)에 걸리지 않게 한다.
+!automobile/**/models/
+!automobile/**/runs/
+!automobile/**/*.pt
+!automobile/**/*.onnx

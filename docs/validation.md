@@ -13,7 +13,7 @@
 | 추가 설치(Isaac) | `requirements-sim.txt`: onnxruntime 1.31.1, opencv-python 4.11.0.86, protobuf 7.36.2, flatbuffers |
 | 학습 환경 | 별도 `.venv-train`(uv Python 3.11): torch 2.11.0+cu128(`sm_120` 인식, CUDA 텐서 연산 확인), ultralytics 8.4.192, onnx 1.23.2 |
 
-명령·로그·이미지는 `outputs/`(공개 제외)에 있다. GUI 수동 주행(`--mode manual`)은 사용자가 자리에 없어 **미실행**이다.
+명령·로그·이미지는 `outputs/`(공개 제외)에 있다. GUI 수동 주행(`--mode manual`)은 **미실행**이다.
 
 ### 실행 중 발견·수정한 문제
 
@@ -205,7 +205,7 @@ A는 합성 교사 습관대로 전진 0.97–0.99를 내어 같은 설정에서
 ### 공통 기반 교란 `--disturb` (2026-11-14, A6 학습용)
 
 원철님 시뮬레이터(Edwin29/AutoMobile `drive-v4-bench`의 `bench/vehicle.py`, `bench/disturb.py`, `bench/realcam.py`)의 조건을
-Isaac Sim으로 옮기고 사용자 요청 조건을 더했다. 모두 학습용 무작위화이며 seed의 기존 값은 바뀌지 않는다(테스트로 확인).
+Isaac Sim으로 옮기고 조건을 몇 가지 더했다. 모두 학습용 무작위화이며 seed의 기존 값은 바뀌지 않는다(테스트로 확인).
 
 | 분류 | 내용 (`configs/rtx.json` → `randomization.vehicle`, `camera_fx`, `people`) |
 |---|---|
@@ -276,7 +276,7 @@ A6c 가중치에서 출발(이전 프레임 필터 0), 같은 데이터, 6 epoch
 | 3 카메라 교란 / 사람 그림자 | 4/5, 2/5 | 4/5, 2/5 |
 | 3 차량 / 회전 효율 저하 | 0, 0 | 0, 0 (10001은 7.9 m까지 감) |
 
-관문 2는 메모리 부족으로 6건 실패(J 62·I 32건만 집계). 중간에 사용자 요청으로 멈췄다가 재개(`outputs/logs/a8-resume.sh`, 끝난 회차 건너뜀).
+관문 2는 메모리 부족으로 6건 실패(J 62·I 32건만 집계). 중간에 멈췄다가 재개(`outputs/logs/a8-resume.sh`, 끝난 회차 건너뜀).
 
 ### 회전 효율 저하(dynamics) 실패 원인 분석 (2026-11-15, 기존 기록)
 

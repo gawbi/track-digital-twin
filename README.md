@@ -75,11 +75,11 @@ git merge -X subtree=automobile/ FETCH_HEAD
 
 ```mermaid
 flowchart LR
-    subgraph ROOT["1부 · 루트: Isaac Sim (gawbi)"]
-        S["디지털 트윈<br/>교사 주행 + 무작위화"] --> L["차선 CNN<br/>A5b · A6c"]
+    subgraph ROOT["1부 루트: Isaac Sim (gawbi)"]
+        S["디지털 트윈<br/>교사 주행 + 무작위화"] --> L["차선 CNN<br/>A5b, A6c"]
     end
-    subgraph AM["2부 · automobile/ (원철님)"]
-        B["lab/bench 시뮬레이터<br/>실차 기반 카메라·차량 교란"] --> D["DAgger 미세조정<br/>direct_v2"]
+    subgraph AM["2부 automobile/ (원철님)"]
+        B["lab/bench 시뮬레이터<br/>실차 기반 카메라, 차량 교란"] --> D["DAgger 미세조정<br/>direct_v2"]
         D --> V["vehicle/ 실차 주행기<br/>CNN + 지도 + 교차로 + 표지"]
         V --> REC["records/<br/>실차 기록"]
     end
@@ -103,8 +103,8 @@ CNN을 학습해 같은 ONNX 파일을 Pi 실차에서 돌립니다.
 
 ```mermaid
 flowchart LR
-    T["실측 트랙<br/>줄자·원근 보정 사진"] --> S["Isaac Sim 6.2<br/>디지털 트윈"]
-    S -->|"교사 주행 + 무작위화<br/>(조명·반사·카메라·모터)"| SD["합성 데이터"]
+    T["실측 트랙<br/>줄자, 원근 보정 사진"] --> S["Isaac Sim 6.2<br/>디지털 트윈"]
+    S -->|"교사 주행 + 무작위화<br/>(조명, 반사, 카메라, 모터)"| SD["합성 데이터"]
     SD --> A["A: 합성만"]
     R["실차 키보드 주행<br/>세션 단위 고정 분할"] --> B["B: 실제만"]
     A -->|"실제 데이터로 미세조정"| C["C: 합성 → 실제"]
@@ -237,13 +237,13 @@ test는 최종 1회만 쓰기로 했고 아직 쓰지 않았습니다. 자세한
 export ISAAC_PY="$HOME/isaacsim62_env/bin/python"   # 6.2 (5.1은 현재 드라이버에서 시작 직후 종료)
 "$ISAAC_PY" run_sim.py --check
 python3 run_batch.py --python "$ISAAC_PY" --mode collect --count 30 --harsh \
-    --teacher-speed-scale 0.55 --output outputs/train-v5          # 반사·가혹 무작위화 수집
+    --teacher-speed-scale 0.55 --output outputs/train-v5          # 반사, 가혹 무작위화 수집
 
 # 학습 (별도 venv, Isaac의 torch를 건드리지 않음)
 python train_policy.py outputs/train-v5 --real-manifest outputs/real/manifest-1031.json \
     --train-on synthetic --select-on real --select-metric turning --output models/lane-v5
 python evaluate_lane_offline.py --split validation --real-manifest outputs/real/manifest-1031.json \
-    models/lane-v5/policy.onnx                                     # 직선·커브 분리 점수
+    models/lane-v5/policy.onnx                                     # 직선, 커브 분리 점수
 
 # CNN 단독 실차 시험 (모델: Release models-2026-11-15, 절차는 PI_TEST_PROMPT.md)
 wget https://github.com/gawbi/track-digital-twin/releases/download/models-2026-11-15/pi_models_2026-11-15.zip && unzip pi_models_2026-11-15.zip && cp -r pi_models_2026-11-15/models pi_models_2026-11-15/configs .
@@ -256,10 +256,10 @@ wget https://github.com/gawbi/track-digital-twin/releases/download/models-2026-1
 ```bash
 cd automobile/vehicle
 
-# 데스크탑 검사: 모터·카메라 연결 없이 실행 (Python 3.11, NumPy·SciPy·OpenCV)
+# 데스크탑 검사: 모터, 카메라 연결 없이 실행 (Python 3.11, NumPy, SciPy, OpenCV)
 python -m unittest discover -s bench -t . -p 'test*.py'
 
-# Pi 실행 (Raspberry Pi OS의 Picamera2·gpiozero·OpenCV·NCNN, 절차는 automobile/vehicle/README.md)
+# Pi 실행 (Raspberry Pi OS의 Picamera2, gpiozero, OpenCV, NCNN, 절차는 automobile/vehicle/README.md)
 .venv/bin/python -m bench.prepare_outer_routes                    # 최초 1회: 양방향 경로 사전 계산
 ./drive.sh --probe-dir ../hardware/straight30 --direction cw      # 일반판 (반시계는 ccw)
 ./run_demo_course.sh --drive --probe-dir ../hardware/straight30   # 지정 코스 시연판
